@@ -4,7 +4,7 @@
 
 **What this adds:**
 - the fifth essay, **Metrics, Not Just for Metrics’ Sake**, at `/writing/metrics-not-just-for-metrics-sake`;
-- four figures built from JobTrackr’s founder-only Insights module, with the numbers it showed on **30 November 2026**:
+- four figures built from JobTrackr’s Insights module, with the numbers it showed on **30 November 2026**:
   - **Media 01:** the top of the Insights Overview (six KPI cards), with a toggle that outlines the cards the 30-day range affects;
   - **Interactive 01:** the real Activation card (68 registered, 16 activated, 23.5%), with a short guided reading and a labelled what-if;
   - **Interactive 02:** Job URL extraction from 74 attempts to 53 saves that kept extracted values, one measure at a time;
@@ -75,9 +75,9 @@
 {
   slug: 'metrics-not-just-for-metrics-sake',
   title: 'Metrics, Not Just for Metrics’ Sake',
-  description: 'Why I built JobTrackr’s founder-only Insights module, and what I actually want to learn from the numbers.',
+  description: 'Why I built JobTrackr’s Insights module, and what I actually want to learn from the numbers.',
   published: '2026-11-30',
-  readingMinutes: 5, // 970 words of body copy, at about 200 words a minute.
+  readingMinutes: 5, // 968 words of body copy, at about 200 words a minute.
 },
 ```
 

@@ -1,6 +1,6 @@
 Add the fifth essay to this repo: "Metrics, Not Just for Metrics’ Sake", at `/writing/metrics-not-just-for-metrics-sake`.
 
-The essay has four figures built from JobTrackr's founder-only Insights module, with the numbers it showed on 30 November 2026:
+The essay has four figures built from JobTrackr's Insights module, with the numbers it showed on 30 November 2026:
 - **Media 01:** the top of the Insights Overview, with a toggle that outlines the cards the 30-day range affects;
 - **Interactive 01:** the real Activation card (68 / 16 / 23.5%), with a short guided reading and a labelled what-if;
 - **Interactive 02:** Job URL extraction from 74 attempts to 53 saves, one measure at a time;

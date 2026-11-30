@@ -11,9 +11,9 @@ export const posts: readonly Post[] = [
   {
     slug: 'metrics-not-just-for-metrics-sake',
     title: 'Metrics, Not Just for Metrics’ Sake',
-    description: 'Why I built JobTrackr’s founder-only Insights module, and what I actually want to learn from the numbers.',
+    description: 'Why I built JobTrackr’s Insights module, and what I actually want to learn from the numbers.',
     published: '2026-11-30',
-    readingMinutes: 5, // 970 words of body copy, at about 200 words a minute.
+    readingMinutes: 5, // 968 words of body copy, at about 200 words a minute.
   },
   {
     slug: 'the-challenge-of-explaining-what-i-do',
