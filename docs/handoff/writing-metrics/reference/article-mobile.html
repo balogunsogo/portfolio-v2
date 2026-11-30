@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Metrics, Not Just for Metrics’ Sake · reference, mobile (390)</title>
+<style>
+@font-face{font-family:'PP Neue Montreal';src:url('../../../../src/assets/fonts/PPNeueMontreal-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'PP Neue Montreal';src:url('../../../../src/assets/fonts/PPNeueMontreal-Regular.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist';src:url('../../../../src/assets/fonts/geist/Geist-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('../../../../src/assets/fonts/geist/GeistMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+*, ::before, ::after { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body { margin: 0; background: #FAFAF8; color: #111110; font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; }
+h1, h2, h3, p, dl, dd, figure, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; transition: color 0.15s; }
+a:hover { color: #65635D; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid currentcolor; outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.opt { position: relative; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: #65635D; cursor: pointer; transition: color 0.15s; text-align: left; }
+.opt:hover { color: #111110; }
+.opt.is-on { color: #111110; cursor: default; }
+.opt--ink { color: #111110; }
+.opt--ink:hover { color: #65635D; }
+.opt:disabled { color: #8F8C85; cursor: default; }
+.page { width: 390px; min-height: 0px; padding: 28px 20px 32px; display: flex; flex-direction: column; }
+.page--cont { padding-top: 56px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; line-height: 1.4; }
+.top__name { font-weight: 500; }
+.head { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; }
+.title { font-size: 40px; font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; margin-left: -0.071em; text-wrap: balance; }
+.sub { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; color: #65635D; text-wrap: pretty; }
+.meta { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; font-size: 15px; line-height: 1.4; }
+.meta div { display: flex; flex-direction: column; gap: 2px; }
+.meta dt { color: #65635D; }
+.body { display: flex; flex-direction: column; gap: 80px; }
+.row { display: flex; flex-direction: column; gap: 16px; }
+.head + .body { margin-top: 48px; }
+.sec { display: flex; flex-direction: column; gap: 16px; }
+.h2 { font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.h2--stem { margin-left: -0.071em; } .h2--round { margin-left: -0.036em; } .h2--w { margin-left: -0.014em; } .h2--s { margin-left: -0.024em; }
+.prose { display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.55; letter-spacing: -0.005em; text-wrap: pretty; }
+.after { margin-top: 32px; }
+.demo { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+.cap { font-size: 15px; line-height: 1.45; color: #65635D; text-wrap: pretty; }
+.vplate { padding: 12px 12px 4px; background: #ECEBE6; }
+.frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+.slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px; background: #D9D7D0; text-align: center; font-size: 12px; line-height: 1.4; color: #4A4843; }
+.slot__name { font-size: 14px; font-weight: 500; color: #111110; }
+.ctrl { display: flex; justify-content: flex-end; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.4; }
+.ctrl__label { display: none; }
+.group { display: flex; gap: 16px; }
+.opt::after { content: ""; position: absolute; inset: -12px -6px; }
+/* Visual 04 */
+.tl { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+.tl .row { display: flex; flex-direction: column; gap: 4px; }
+.tl__when { font-size: 14px; line-height: 1.4; color: #65635D; }
+.tl__what { font-size: 17px; line-height: 1.5; letter-spacing: -0.005em; text-wrap: pretty; }
+/* Visual 05 */
+.nums { margin-top: 32px; }
+.nums__body { display: flex; flex-direction: column; gap: 16px; }
+.nums__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; }
+.num { display: flex; flex-direction: column; gap: 6px; }
+.num__n { margin-left: -0.028em; font-size: 56px; font-weight: 500; line-height: 0.9; letter-spacing: -0.025em; font-variant-numeric: proportional-nums; }
+.num__n--one { margin-left: -0.013em; }
+.num__l { font-size: 13px; line-height: 1.4; color: #65635D; text-wrap: pretty; }
+.nums__note { font-size: 14px; line-height: 1.45; color: #65635D; text-wrap: pretty; }
+/* CTA */
+.cta__link { display: inline-flex; align-items: center; min-height: 44px; font-size: 28px; font-weight: 500; line-height: 1.1; letter-spacing: -0.022em; margin-left: -0.015em; }
+/* Footer */
+.foot { margin-top: auto; padding-top: 104px; display: flex; flex-direction: column; gap: 40px; }
+.foot__next { display: flex; flex-direction: column; gap: 8px; }
+.foot__label { font-size: 15px; line-height: 1.4; color: #65635D; }
+.foot__link { font-size: 40px; font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; margin-left: -0.015em; text-wrap: balance; }
+.aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: end; font-size: 15px; line-height: 1.4; }
+.clock { position: relative; width: 88px; height: 88px; color: #65635D; }
+.clock svg { display: block; width: 88px; height: 88px; fill: none; stroke-linecap: round; }
+.clock__face { stroke: currentcolor; stroke-width: 1; }
+.clock__readout { fill: currentcolor; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+.clock__hand { stroke: #111110; stroke-width: 1; }
+.clock__hand--hour { stroke-width: 2.25; }
+.clock__pivot { fill: #FAFAF8; stroke: #111110; stroke-width: 1; }
+.clock__time { position: absolute; left: 23px; top: 44px; transform: translate(-50%, -50%); font-size: 11px; line-height: 1; white-space: nowrap; pointer-events: none; }
+.links { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.links a { display: inline-block; padding: 6px 0; }
+.meta--head { margin-top: 16px; }
+.h2--t { margin-left: -0.015em; }
+.cta { margin-top: -40px; }
+
+/* Figures (final class names; see metrics.reference.css) */
+/* JobTrackr Insights replica (light tokens, apps/web/src/styles/_tokens.scss) */
+.mx-jt { min-width: 0; background: #FFFFFF; color: #171717; font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: normal; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+.mx-jt h1, .mx-jt h2, .mx-jt h3, .mx-jt p { margin: 0; }
+.mx-jt svg { fill: none; stroke: currentcolor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.mx-jt :focus-visible { outline: 2px solid #0B63E5; outline-offset: 2px; }
+.mx-jt__title { font-size: 32px; font-weight: 600; line-height: 36px; letter-spacing: -0.04em; }
+.mx-jt__q { margin-top: 8px !important; color: #6B6B6B; font-size: 15px; }
+.mx-jt__h2 { font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -0.02em; }
+.mx-jt__h3 { font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: -0.01em; }
+.mx-jt__notice { padding: 14px 16px; border: 1px solid #EBEBEB; border-radius: 8px; color: #4D4D4D; background: #FAFAFA; font-size: 13px; line-height: 20px; }
+.mx-jt__status { font-size: 14px; line-height: 20px; border-radius: 4px; }
+.mx-jt__kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mx-kpi { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; min-height: 116px; padding: 16px 16px 14px; border: 1px solid #EBEBEB; border-radius: 8px; background: #FFFFFF; box-sizing: border-box; transition: outline-color 0.2s; outline: 2px solid transparent; outline-offset: 4px; }
+.mx-kpi__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.mx-kpi__head h2 { color: #4D4D4D; font-size: 13px; font-weight: 500; line-height: 18px; }
+.mx-kpi__def button { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; color: #6B6B6B; background: transparent; cursor: pointer; }
+.mx-kpi__def button:hover, .mx-kpi__def button[aria-expanded="true"] { color: #171717; background: #F4F4F4; }
+.mx-kpi__def svg { width: 14px; height: 14px; }
+.mx-kpi__value { font-size: 32px; font-weight: 600; line-height: 32px; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.mx-kpi__missing { display: inline-flex; align-items: center; gap: 8px; color: #4D4D4D; font-size: 15px; font-weight: 500; line-height: 32px; }
+.mx-kpi__hatch { display: inline-block; flex-shrink: 0; width: 22px; height: 14px; border: 1px solid #DEDEDE; border-radius: 3px; background: repeating-linear-gradient(135deg, #FAFAFA 0 5px, #DEDEDE 5px 6px); box-sizing: border-box; }
+.mx-kpi__ctx { color: #6B6B6B; font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.mx-kpi__tip { position: absolute; z-index: 30; top: 46px; right: 10px; left: 10px; padding: 10px 12px; border-radius: 8px; color: #FFFFFF; background: #171717; box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 12px 32px -8px rgb(0 0 0 / 24%); font-size: 12px; font-weight: 400; line-height: 17px; text-align: left; }
+.mx-kpi__tiplabel { display: block; margin-bottom: 3px; color: #C2C2C2; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; }
+.is-ring { outline-color: #111110; }
+.mx-overview__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.mx-overview__tg { display: flex; flex-direction: column; }
+.mx-overview__ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.mx-overview__asof { color: #6B6B6B; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; }
+.mx-overview__ranges { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: #F0F0F0; outline: 2px solid transparent; outline-offset: 4px; transition: outline-color 0.2s; }
+.mx-overview__ranges span { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 7px; color: #6B6B6B; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; }
+.mx-overview__ranges span.is-on { color: #171717; background: #FFFFFF; box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 0 0 1px rgb(0 0 0 / 4%); font-weight: 500; }
+.mx-overview__ranges.is-ring { outline-color: #111110; }
+.mx-overview__refresh { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid #DEDEDE; border-radius: 6px; color: #171717; background: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: -0.005em; }
+.mx-overview__refresh svg { width: 14px; height: 14px; }
+.mx-overview__kpis { grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); }
+.mx-card { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 20px; border: 1px solid #EBEBEB; border-radius: 8px; background: #FFFFFF; box-sizing: border-box; outline: 2px solid transparent; outline-offset: 4px; transition: outline-color 0.2s; }
+.mx-card.is-ring { outline-color: #111110; }
+.mx-card h2 { font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: -0.015em; }
+.mx-card__q { margin-top: 3px !important; color: #6B6B6B; font-size: 13px; line-height: 18px; }
+.mx-card__foot { margin-top: auto; color: #6B6B6B; font-size: 12px; line-height: 18px; }
+.mx-card__foot strong { color: #171717; font-weight: 600; }
+.mx-activation { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.mx-activation strong { font-size: 36px; font-weight: 600; line-height: 40px; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.mx-activation span { color: #6B6B6B; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.mx-units-figure { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.mx-units { display: grid; grid-template-columns: repeat(10, 18px); gap: 6px; }
+.mx-unit { width: 18px; height: 18px; border: 1px solid #C2C2C2; border-radius: 3px; background: #FFFFFF; box-sizing: border-box; transition: background-color 0.3s, border-color 0.3s; }
+.mx-unit.is-on { border-color: #171717; background: #171717; }
+.mx-legend { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.mx-legend__row { display: flex; align-items: center; gap: 8px; border-radius: 4px; outline: 2px solid transparent; outline-offset: 4px; transition: outline-color 0.2s; }
+.mx-legend__row.is-ring { outline-color: #111110; }
+.mx-legend__row b { margin-left: auto; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 400; font-variant-numeric: tabular-nums; }
+.mx-mark { display: inline-block; flex-shrink: 0; width: 10px; height: 10px; border-radius: 2px; background: #171717; }
+.mx-mark--empty { border: 1px solid #C2C2C2; background: #FFFFFF; box-sizing: border-box; }
+.mx-cards { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; }
+.mx-cards > .mx-card { flex: 1 1 420px; }
+.mx-empty { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; min-height: 180px; color: #6B6B6B; }
+.mx-bars { display: flex; flex-direction: column; gap: 10px; }
+.mx-bar { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(60px, 1fr) auto; align-items: center; gap: 12px; font-size: 13px; }
+.mx-bar small { display: block; color: #6B6B6B; font-size: 11px; line-height: 17px; }
+.mx-bar b { min-width: 32px; text-align: right; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.mx-track { display: block; height: 8px; overflow: hidden; border-radius: 3px; background: #F0F0F0; }
+.mx-track > span { display: block; height: 100%; background: #171717; }
+@media (prefers-reduced-motion: reduce) { .mx-overview__ranges, .mx-card, .mx-unit, .mx-legend__row { transition: none; } }
+.mx-jt__title { font-size: 28px; line-height: 32px; }
+.mx-jt__q { font-size: 14px; line-height: 20px; }
+.mx-jt__h2 { font-size: 22px; line-height: 28px; }
+.mx-jt__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mx-kpi { gap: 6px; min-height: 96px; padding: 12px 14px; }
+.mx-kpi__head h2 { font-size: 12px; line-height: 16px; }
+.mx-kpi__def { position: relative; width: 14px; height: 16px; }
+.mx-kpi__def button { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); background: transparent !important; }
+.mx-kpi__value { font-size: 26px; line-height: 28px; }
+.mx-kpi__missing { font-size: 14px; line-height: 28px; }
+.mx-kpi__ctx { font-size: 11px; line-height: 14px; }
+.mx-jt { position: relative; }
+.mx-kpi { position: static; }
+.mx-kpi__tip { top: auto; right: 16px; bottom: 16px; left: 16px; }
+.mx-overview__head { align-items: stretch; gap: 12px; }
+.mx-overview__ctrls { gap: 8px; }
+.mx-overview__ranges span { padding: 0 9px; }
+.mx-overview__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mx-card { padding: 16px; }
+.mx-units { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+.mx-unit { width: 100%; height: auto; aspect-ratio: 1; }
+.mx-cards { flex-direction: column; }
+.mx-cards > .mx-card { flex: 1 1 auto; }
+.mx-bar { grid-template-columns: minmax(120px, 1.3fr) minmax(30px, 1fr) auto; gap: 8px; }
+/* Media 01 */
+.mx-overview { padding: 12px 0 4px; background: #ECEBE6; }
+.mx-overview__app { display: flex; flex-direction: column; gap: 20px; padding: 20px 16px; }
+.mx-overview .ctrl { padding: 0 16px; }
+/* Interactive 01 */
+.mx-rate { display: flex; flex-direction: column; gap: 20px; padding: 12px 0 24px; background: #ECEBE6; }
+.mx-rate__bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; margin: -6px 0 -12px; padding: 0 16px; font-size: 14px; line-height: 1.4; }
+.mx-rate__label { color: #65635D; }
+.mx-rate__reset { display: inline-flex; align-items: center; min-height: 44px; }
+.mx-rate__work { display: flex; flex-direction: column; gap: 24px; }
+.mx-rate__card { padding: 0 12px; background: transparent; }
+.mx-rate__steps { display: flex; flex-direction: column; gap: 24px; padding: 0 16px; font-size: 16px; line-height: 1.45; color: #65635D; text-wrap: pretty; }
+.mx-rate__step { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mx-rate__q { color: #111110; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.012em; }
+.mx-rate__ink { color: #111110; }
+.mx-rate__choices { display: flex; flex-direction: column; align-items: flex-start; margin: -4px 0; }
+.mx-rate__choice { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+.mx-rate__group { display: flex; flex-direction: column; align-items: flex-start; margin: -4px 0; }
+.mx-rate__group .opt { display: inline-flex; align-items: center; min-height: 44px; }
+.mx-rate__act { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0; font-size: 16px; }
+.mx-rate__lists { display: flex; flex-direction: column; gap: 20px; padding: 0 16px; }
+.mx-rate__list { display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.45; }
+.mx-rate__list ul { display: flex; flex-direction: column; gap: 4px; }
+.mx-rate__lh { font-size: 14px; line-height: 1.4; color: #65635D; }
+.mx-textbtn { position: relative; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: #111110; cursor: pointer; text-align: left; }
+/* Interactive 02 */
+.mx-ladder { display: flex; flex-direction: column; gap: 24px; padding: 12px 16px 24px; background: #ECEBE6; }
+.mx-ladder__rows { display: flex; flex-direction: column; }
+.mx-ladder__row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 64px; column-gap: 16px; row-gap: 10px; align-items: end; margin: 0; padding: 14px 0; border: 0; background: none; font: inherit; color: #65635D; text-align: left; cursor: pointer; }
+.mx-ladder__row.is-on { color: #111110; cursor: default; }
+.mx-ladder__name { grid-column: 1; grid-row: 1; font-size: 15px; line-height: 1.35; }
+.mx-ladder__n { grid-column: 2; grid-row: 1 / span 2; align-self: end; text-align: right; font-size: 36px; font-weight: 500; line-height: 0.86; letter-spacing: -0.03em; font-variant-numeric: proportional-nums; }
+.mx-ladder__track { grid-column: 1; grid-row: 2; display: block; height: 8px; background: #D9D7D0; }
+.mx-ladder__fill { display: block; height: 100%; background: #9C998F; }
+.mx-ladder__row.is-on .mx-ladder__fill { background: #111110; }
+.mx-ladder__row--none .mx-ladder__n { font-size: 14px; line-height: 1.2; }
+.mx-ladder__row--none .mx-ladder__track { background: repeating-linear-gradient(135deg, #ECEBE6 0 4px, #B5B2AA 4px 5px); }
+.mx-ladder__note { margin-top: 10px; font-size: 14px; line-height: 1.45; color: #65635D; }
+.mx-ladder__detail { display: flex; flex-direction: column; gap: 16px; }
+.mx-ladder__dh { font-size: 20px; font-weight: 500; line-height: 1.2; letter-spacing: -0.012em; }
+.mx-ladder__kv { display: flex; flex-direction: column; gap: 4px; }
+.mx-ladder__k { font-size: 14px; line-height: 1.4; color: #65635D; }
+.mx-ladder__v { font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.mx-ladder__def { font-size: 14px; line-height: 1.45; color: #65635D; text-wrap: pretty; }
+.mx-cap-link { color: #111110; }
+/* Media 02 */
+.mx-discover { display: flex; flex-direction: column; padding: 12px 0 20px; background: #ECEBE6; }
+.mx-discover__stand { margin: 0 16px 10px; font-size: 12px; line-height: 1.4; color: #8F8C85; }
+.mx-discover__app { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px; }
+.mx-discover__intro { display: flex; flex-direction: column; gap: 12px; }
+.mx-discover__status { align-self: flex-start; outline: 2px solid transparent; outline-offset: 4px; }
+.mx-discover__status.is-ring { outline-color: #111110; }
+.mx-discover__tabs { display: flex; flex-direction: column; gap: 0; margin: 16px 16px 0; font-size: 15px; line-height: 1.4; }
+.mx-discover__label { color: #65635D; margin-bottom: 2px; }
+.mx-discover__group { flex-direction: column; align-items: flex-start; gap: 0; }
+.mx-discover__group .opt { display: inline-flex; align-items: center; min-height: 44px; }
+.mx-discover__note { margin: 8px 16px 0; min-height: 132px; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.mx-discover__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mx-discover__note { min-height: 156px; }
+</style>
+</head>
+<body>
+<div style="width: 390px; background: #FAFAF8">
+<div>
+<div class="page"><header class="top"><a class="top__name" href="/">Balogun Oluwasogo</a><a href="/writing">Writing</a></header><article><header class="head"><h1 class="title">Metrics, Not Just for Metrics’ Sake</h1><p class="sub">Why I built JobTrackr’s founder-only Insights module, and what I actually want to learn from the numbers.</p><dl class="meta meta--head"><div><dt>Published</dt><dd><time datetime="2026-12-01">1 December 2026</time></dd></div><div><dt>Reading time</dt><dd>5 minutes</dd></div></dl></header><div class="body"><section class="sec" aria-labelledby="numbers-heading"><div class="row"><h2 class="rail h2 h2--stem" id="numbers-heading">I got tired of asking for numbers</h2><div class="prose"><p>For a while, whenever I wanted to know how JobTrackr was doing, I’d ask Codex to connect to my Supabase database and pull some metrics.</p><p>How many people had signed up? How many had started tracking applications? Were people coming back? Were they using the features I’d built?</p><p>It worked, but I kept finding myself doing it again.</p><p>At some point I thought, surely there’s a better way to check on my own product than starting another conversation with a coding agent and querying the database.</p><p>So I built a founder-only Insights module into JobTrackr.</p><p>It’s a private space where I can check registrations, activation, application activity, feature adoption, engagement, and product health. Most of the time, I just open the Overview, leave the date range on the last 30 days, and see how things are going.</p><p>I didn’t build it because I wanted another dashboard full of numbers. I wanted those numbers somewhere I could reach them when I had a question.</p></div></div><figure class="demo" aria-label="JobTrackr’s Insights Overview on 30 November 2026"><div class="mx-overview"><div class="mx-jt mx-overview__app"><header class="mx-overview__head"><div class="mx-overview__tg"><h1 class="mx-jt__title">Overview</h1><p class="mx-jt__q">Are sign-ups turning into active job searches, and which features do they use?</p></div><div class="mx-overview__ctrls"><time class="mx-overview__asof" datetime="2026-11-30">Data as of 30 Nov 2026</time><div class="mx-overview__ranges"><span class="vh">Date range: last 30 days</span><span aria-hidden="true" class="">7D</span><span aria-hidden="true" class="is-on">30D</span><span aria-hidden="true" class="">90D</span><span aria-hidden="true" class="">All</span><span aria-hidden="true" class="">Custom</span></div><span class="mx-overview__refresh" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg>Refresh</span></div></header><div class="mx-jt__kpis mx-overview__kpis"><section class="mx-kpi" aria-label="Registered accounts"><div class="mx-kpi__head"><h2>Registered accounts</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Registered accounts" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">68</span><span class="mx-kpi__ctx">All time</span></section><section class="mx-kpi" aria-label="New accounts"><div class="mx-kpi__head"><h2>New accounts</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: New accounts" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">7</span><span class="mx-kpi__ctx">Last 30 days</span></section><section class="mx-kpi" aria-label="Applications tracked"><div class="mx-kpi__head"><h2>Applications tracked</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Applications tracked" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">202</span><span class="mx-kpi__ctx">All time</span></section><section class="mx-kpi" aria-label="Applications added"><div class="mx-kpi__head"><h2>Applications added</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Applications added" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">55</span><span class="mx-kpi__ctx">Last 30 days</span></section><section class="mx-kpi" aria-label="Activation rate"><div class="mx-kpi__head"><h2>Activation rate</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Activation rate" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">23.5%</span><span class="mx-kpi__ctx">16 of 68 · current</span></section><section class="mx-kpi" aria-label="Activated accounts"><div class="mx-kpi__head"><h2>Activated accounts</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Activated accounts" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">16</span><span class="mx-kpi__ctx">52 without records</span></section></div></div><div class="ctrl"><p class="ctrl__label">The Insights Overview on 30 November 2026</p><div class="group"><button class="opt opt--ink" type="button" aria-pressed="false">Show what the 30-day range changes</button></div></div></div><figcaption class="row"><p class="cap">The top of the Overview as it looked on 30 November 2026, with the last 30 days selected. Only New accounts and Applications added follow that range. Everything else counts from the start. It’s rebuilt from JobTrackr’s own components, with that day’s numbers.</p></figcaption></figure></section><section class="sec" aria-labelledby="rate-heading"><div class="row"><h2 class="rail h2 h2--w" id="rate-heading">What does 20% actually tell me?</h2><div class="prose"><p>Say I open Insights and see ten registered accounts, but only two of them have added an application.</p><p>That’s a 20% activation rate. You could look at that and decide the onboarding needs fixing.</p><p>I wouldn’t jump there just yet.</p><p>I’ve had attempted bot signups in JobTrackr before. Some never complete the email verification step. So the first thing I’d want to know is whether those ten registrations represent ten genuine, confirmed accounts. I’d check that in Supabase before drawing conclusions from the rate.</p><p>And if they are all genuine accounts? Then I’d look more closely at what happens after signup. Maybe there’s some friction in the first few steps. Maybe people were just curious. Maybe the sample is too small to tell me much yet.</p><p>Two out of ten isn’t automatically good or bad. It gives me something to investigate.</p></div></div><figure class="demo" aria-label="What does 23.5% tell me? An interactive look at the Activation card from 30 November 2026"><div class="mx-rate"><div class="mx-rate__bar"><p class="mx-rate__label">The Activation card on 30 November 2026</p><button class="opt mx-rate__reset" type="button" disabled="">Reset</button></div><div class="mx-rate__work"><div class="mx-jt mx-rate__card"><section class="mx-card" aria-label="Activation"><div class="mx-card__head"><h2>Activation</h2><p class="mx-card__q">How many accounts have started tracking applications?</p></div><div class="mx-activation"><strong>23.5%</strong><span>16 of 68 accounts</span></div><figure class="mx-units-figure"><div class="mx-units" role="img" aria-label="16 of 68 accounts activated; 52 have no application records. One square per account."><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit is-on" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span><span class="mx-unit" aria-hidden="true"></span></div><figcaption class="mx-legend"><span class="mx-legend__row"><i class="mx-mark" aria-hidden="true"></i>Activated <b>16</b></span><span class="mx-legend__row"><i class="mx-mark mx-mark--empty" aria-hidden="true"></i>No application records <b>52</b></span></figcaption></figure><div class="mx-card__foot">Activated = owns at least one surviving application record. Median time from sign-up to that record: <strong>44 min</strong>.</div></section></div><div class="mx-rate__steps"><p class="mx-rate__ink">That was a made-up example. On 30 November, Insights showed 68 registered accounts, and 16 of them had added an application.</p><div class="mx-rate__step"><p class="mx-rate__q">What would you take from 23.5%?</p><div class="mx-rate__choices" role="group" aria-label="What would you take from 23.5%?"><button class="opt mx-rate__choice" type="button" aria-pressed="false">The onboarding needs work</button><button class="opt mx-rate__choice" type="button" aria-pressed="false">People were just looking around</button><button class="opt mx-rate__choice" type="button" aria-pressed="false">It’s too early to say much</button></div></div></div></div></div><figcaption class="row"><p class="cap">The Activation card from the Overview on 30 November 2026. The one-more-person version is a what-if, so the card goes back to the real numbers when you leave it.</p></figcaption></figure><div class="row after"><div class="prose"><p>I think that’s the part I find useful about metrics. A number can point me in a direction, but it doesn’t do the investigating for me.</p></div></div></section><section class="sec" aria-labelledby="use-heading"><div class="row"><h2 class="rail h2 h2--stem" id="use-heading">Did anyone actually use it?</h2><div class="prose"><p>I also look at feature adoption, especially after I ship something new.</p><p>Job URL extraction is a good example. The idea came from feedback from a colleague and an early user. Instead of filling in job details manually, why not paste a job posting link and let JobTrackr retrieve what it can?</p><p>I built it, tested it, and shipped it. But my own tests could only tell me so much.</p><p>I wanted to know if other people were trying it too, and whether those attempts were returning useful information.</p><p>Seeing that people were using the feature successfully was encouraging. It closed a small loop for me: someone suggested an improvement, I built it, and I could now see that it wasn’t just something I was using myself.</p><p>That doesn’t mean it’s perfect. I still want to make partial results more useful and potentially support more posting platforms. I might even consider AI-assisted extraction if there’s a genuine reason for it.</p><p>But I don’t see the point in adding complexity simply because I can.</p></div></div><figure class="demo" aria-label="Job URL extraction on 30 November 2026: attempts, usable results, saved applications and retained values"><div class="mx-ladder"><div class="mx-ladder__rows" role="group" aria-label="Pick a number"><button class="mx-ladder__row is-on" type="button" aria-pressed="true"><span class="mx-ladder__name">Total extraction attempts</span><span class="mx-ladder__n">74</span><span class="mx-ladder__track" aria-hidden="true"><span class="mx-ladder__fill" style="width: 100%;"></span></span></button><button class="mx-ladder__row" type="button" aria-pressed="false"><span class="mx-ladder__name">Successful / partial extractions</span><span class="mx-ladder__n">66</span><span class="mx-ladder__track" aria-hidden="true"><span class="mx-ladder__fill" style="width: 89.189%;"></span></span></button><button class="mx-ladder__row" type="button" aria-pressed="false"><span class="mx-ladder__name">Applications created after extraction</span><span class="mx-ladder__n">59</span><span class="mx-ladder__track" aria-hidden="true"><span class="mx-ladder__fill" style="width: 79.73%;"></span></span></button><button class="mx-ladder__row" type="button" aria-pressed="false"><span class="mx-ladder__name">Saved with extracted values</span><span class="mx-ladder__n">53</span><span class="mx-ladder__track" aria-hidden="true"><span class="mx-ladder__fill" style="width: 71.622%;"></span></span></button><button class="mx-ladder__row mx-ladder__row--none" type="button" aria-pressed="false"><span class="mx-ladder__name">Time saved</span><span class="mx-ladder__n">Not measured</span><span class="mx-ladder__track" aria-hidden="true"><span class="mx-ladder__fill" style="width: 0%;"></span></span></button><p class="mx-ladder__note">These count attempts, not people.</p></div><div class="mx-ladder__detail" aria-live="polite"><p class="mx-ladder__dh">Total extraction attempts</p><div class="mx-ladder__kv"><p class="mx-ladder__k">What it tells me</p><p class="mx-ladder__v">People are trying it. That’s 74 times someone gave it a job link while signed in.</p></div><div class="mx-ladder__kv"><p class="mx-ladder__k">What it doesn’t</p><p class="mx-ladder__v">How many people that was. The same person can try several links, and a retry counts again.</p></div><div class="mx-ladder__kv mx-ladder__kv--def"><p class="mx-ladder__k">How Insights defines it</p><p class="mx-ladder__def">Distinct attempt IDs observed by the API, including quota rejections. Invalid URLs are excluded.</p></div></div></div><figcaption class="row"><p class="cap">From Insights on 30 November 2026, covering extraction attempts in the 30 days before. There’s more on how the feature works in <a class="mx-cap-link" href="/writing/building-job-url-extraction-into-jobtrackr">Building Job URL Extraction into JobTrackr</a>.</p></figcaption></figure></section><section class="sec" aria-labelledby="okay-heading"><div class="row"><h2 class="rail h2 h2--s" id="okay-heading">Sometimes I just want to know things are okay</h2><div class="prose"><p>I don’t obsessively check the dashboard. It’s just nice knowing I can open JobTrackr and find the numbers when I need them, instead of going back into Supabase.</p><p>If things look relatively normal, I’m generally at ease. I’d like to see growth, of course, but I don’t need every check-in to reveal some big change.</p><p>And I’m not chasing signups just for the sake of a bigger number.</p><p>If I had 50 people genuinely using JobTrackr, returning to it, testing it, and telling me what could be better, I’d be quite happy. More people would be great, but people actually finding the product useful is already a win for me.</p></div></div></section><section class="sec" aria-labelledby="cant-heading"><div class="row"><h2 class="rail h2 h2--t" id="cant-heading">The things I still can’t see</h2><div class="prose"><p>There’s another example I’m working through right now: Discover, JobTrackr’s job-search feature.</p><p>I integrated job search a while back, but until recently I didn’t have much visibility into what happened after someone opened Discover. Were people searching? Opening job details? Saving jobs? Tracking applications they found there? Were searches failing or returning no results?</p><p>I wanted to be able to answer those questions, so I’ve now added Discover analytics to the founder-only Insights module.</p><p>It’s live, but I don’t have search data to learn from yet. Search tracking only started with this release; earlier searches weren’t recorded. Some saved-job outcomes can be read from existing application records, but that isn’t the same thing as having a history of searches.</p><p>So I’m going to keep an eye on it. Maybe I’ll spot something that needs attention. Maybe it’ll confirm that things are working as expected. For now, I just know what I can measure and what I can’t.</p></div></div><figure class="demo" aria-label="The Discover section of JobTrackr’s Insights on 30 November 2026, with notes on what each number means"><div class="mx-discover"><div class="mx-jt mx-discover__app"><div class="mx-discover__intro"><h2 class="mx-jt__h2">Discover</h2><p class="mx-jt__notice">Search tracking begins with this release; earlier searches were not recorded, and search data is kept for 90 days. Saved-job outcomes come from your application records and include earlier saves. All dates use Africa/Lagos. Percentages based on fewer than 30 records are marked as small samples.</p></div><p class="mx-jt__status mx-discover__status" role="status">No Discover searches recorded in this range.</p><h3 class="mx-jt__h3">Adoption and outcomes</h3><div class="mx-jt__kpis mx-discover__kpis"><section class="mx-kpi" aria-label="Accounts searching"><div class="mx-kpi__head"><h2>Accounts searching</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Accounts searching" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">0</span><span class="mx-kpi__ctx">0 of 16 activated · small sample · 0 on 2+ days</span></section><section class="mx-kpi" aria-label="Discover searches"><div class="mx-kpi__head"><h2>Discover searches</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Discover searches" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">0</span><span class="mx-kpi__ctx">0 reloads and revisits excluded</span></section><section class="mx-kpi is-ring" aria-label="Search-to-save rate"><div class="mx-kpi__head"><h2>Search-to-save rate</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Search-to-save rate" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__missing"><span class="mx-kpi__hatch" aria-hidden="true"></span>Not tracked</span><span class="mx-kpi__ctx">0 of 0 searches</span></section><section class="mx-kpi" aria-label="Saved-to-applied rate"><div class="mx-kpi__head"><h2>Saved-to-applied rate</h2><span class="mx-kpi__def"><button type="button" aria-label="Definition: Saved-to-applied rate" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button></span></div><span class="mx-kpi__value">100.0%</span><span class="mx-kpi__ctx">1 of 1 saved jobs · small sample</span></section></div><div class="mx-cards"><section class="mx-card" aria-label="Discover funnel"><div class="mx-card__head"><h2>Discover funnel</h2><p class="mx-card__q">Where do searches stop leading to action?</p></div><div class="mx-empty"><p>No data in this range.</p></div><div class="mx-card__foot">Each row counts searches that reached that step at least once. Jobs can be saved from the list without being opened, so steps need not shrink in order.</div></section><section class="mx-card" aria-label="Saved jobs to interviews"><div class="mx-card__head"><h2>Saved jobs to interviews</h2><p class="mx-card__q">Do saved jobs become real applications?</p></div><div class="mx-bars" role="img" aria-label="Saved jobs to interviews. Saved from Discover: 1; Applied or later: 1; Interview or later: 0."><div class="mx-bar"><span>Saved from Discover<small>100.0% of saved jobs</small></span><span class="mx-track" aria-hidden="true"><span style="width: 100%;"></span></span><b>1</b></div><div class="mx-bar"><span>Applied or later<small>100.0% of saved jobs</small></span><span class="mx-track" aria-hidden="true"><span style="width: 100%;"></span></span><b>1</b></div><div class="mx-bar"><span>Interview or later<small>0.0% of saved jobs</small></span><span class="mx-track" aria-hidden="true"><span style="width: 0%;"></span></span><b>0</b></div></div><div class="mx-card__foot">Includes saves from before tracking began. 1 accounts saved these jobs. Deleted applications are not included.</div></section></div></div><div class="mx-discover__tabs"><p class="mx-discover__label">What these mean</p><div class="group mx-discover__group" role="tablist" aria-label="What these mean"><button class="opt is-on" type="button" role="tab" aria-selected="true">Not tracked</button><button class="opt" type="button" role="tab" aria-selected="false">Zero searches</button><button class="opt" type="button" role="tab" aria-selected="false">100% of one</button></div></div><p class="mx-discover__note" role="tabpanel" aria-live="polite">Search-to-save divides by the number of searches, and there aren’t any yet. So Insights shows Not tracked instead of 0%. It doesn’t mean nobody is saving jobs. There’s just nothing to measure against yet.</p></div><figcaption class="row"><p class="cap">The Discover section of Insights on 30 November 2026, rebuilt from its code with the numbers it showed that day. I’ve left out the search quality cards further down.</p></figcaption></figure><div class="row after"><div class="prose"><p>JobTrackr has a separate Analytics module for the people using it to manage their job search. The questions are different, but I like the same principle there too: seeing how many applications you’ve submitted is one thing; understanding what’s happening across your search is more useful.</p></div></div></section><section class="sec" aria-labelledby="alone-heading"><div class="row"><h2 class="rail h2 h2--stem" id="alone-heading">Knowing when to leave things alone</h2><div class="prose"><p>I want Insights to help me decide where to pay attention, not make every decision for me.</p><p>If something is broken, I’ll want to fix it. But if a number looks unusual and I don’t yet know why, I’d rather investigate or watch it for a while than rush into a change I might have to roll back.</p><p>Sometimes a metric confirms something I suspected. Sometimes it gives me a new question. And sometimes it just tells me things appear to be ticking along.</p><p>That’s useful enough.</p><p>I don’t want to add features for the sake of features, complexity for the sake of complexity, or metrics for metrics’ sake.</p><p>I want them to mean something.</p></div></div></section><div class="row cta"><div class="prose"><p><a class="cta__link" href="https://jobtrackr.site">Explore JobTrackr<span class="vh"> (opens in a new tab)</span></a></p></div></div></div></article><footer class="foot"><div class="foot__next"><p class="foot__label">Next</p><a class="foot__link" href="/writing/the-challenge-of-explaining-what-i-do">The Challenge of Explaining What I Do</a></div><div class="aside"><div class="clock"><svg aria-hidden="true" focusable="false" viewBox="0 0 96 96"><circle class="clock__face" cx="48" cy="48" r="47.5"></circle><text class="clock__readout" x="71" y="48">GMT+1</text><line class="clock__hand clock__hand--hour" transform="rotate(332.5 48 48)" x1="48" x2="48" y1="48" y2="24"></line><line class="clock__hand" transform="rotate(30 48 48)" x1="48" x2="48" y1="48" y2="8"></line><circle class="clock__pivot" cx="48" cy="48" r="2.5"></circle></svg><span class="clock__time" aria-hidden="true">11:05</span><p class="vh">GMT+1 11:05, Lagos, Nigeria</p></div><nav aria-label="Elsewhere"><ul class="links"><li><a href="#">LinkedIn<span class="vh"> (opens in a new tab)</span></a></li><li><a href="#">GitHub<span class="vh"> (opens in a new tab)</span></a></li><li><a href="#">Contra<span class="vh"> (opens in a new tab)</span></a></li><li><a href="#">Email</a></li></ul></nav></div></footer></div>
+</div>
+</div>
+</body>
+</html>
