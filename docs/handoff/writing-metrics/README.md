@@ -76,7 +76,7 @@
   slug: 'metrics-not-just-for-metrics-sake',
   title: 'Metrics, Not Just for Metrics’ Sake',
   description: 'Why I built JobTrackr’s founder-only Insights module, and what I actually want to learn from the numbers.',
-  published: '2026-12-01',
+  published: '2026-11-30',
   readingMinutes: 5, // 970 words of body copy, at about 200 words a minute.
 },
 ```
@@ -95,12 +95,12 @@
   - Mirror `.dj-essay`'s page-level rules for `.mx-essay`, including its `[hidden] { display: none !important; }` guard and its below-desktop `.writing-body` margin.
 - **Title:** "Metrics, Not Just for Metrics’ Sake", `.writing-title.writing-title--stem` (it starts on an M). Two lines on desktop.
 - **Subtitle:** the registry description.
-- **Meta in the header, under the subtitle** (the essay opens with a titled section): `<dl class="writing-meta writing-meta--head">` with Published "1 December 2026" (`<time datetime="2026-12-01">`) and Reading time "5 minutes".
+- **Meta in the header, under the subtitle** (the essay opens with a titled section): `<dl class="writing-meta writing-meta--head">` with Published "30 November 2026" (`<time datetime="2026-11-30">`) and Reading time "5 minutes".
 - **Head:** copy the DOJANG essay's head and change the values:
   - title `Metrics, Not Just for Metrics’ Sake — Balogun Oluwasogo`; description: the subtitle;
   - canonical and `og:url` `https://www.balogunoluwasogo.com/writing/metrics-not-just-for-metrics-sake`;
   - `og:image` / `twitter:image` `https://www.balogunoluwasogo.com/assets/images/writing/metrics-og.jpg` (1200 × 630), alt `Metrics, Not Just for Metrics’ Sake, by Balogun Oluwasogo`;
-  - `article:published_time` `2026-12-01`; `BlogPosting` JSON-LD with `datePublished` and `dateModified` `2026-12-01`.
+  - `article:published_time` `2026-11-30`; `BlogPosting` JSON-LD with `datePublished` and `dateModified` `2026-11-30`.
   - Keep the Neue Montreal preload. **Don't preload Geist.** No IBM Plex.
 
 ### Body order
@@ -253,7 +253,7 @@ Port JobTrackr's `MetricDefinition` (`metric-definition.tsx` at `81be301`):
 ## 9. CLAUDE.md
 
 Under "Writing", add:
-- **Fifth essay:** "Metrics, Not Just for Metrics’ Sake", 1 December 2026, at `/writing/metrics-not-just-for-metrics-sake`. Spec and references: `docs/handoff/writing-metrics/`. Prose comes from `reference/article-desktop.html`. Meta in the header (`.writing-meta--head`).
+- **Fifth essay:** "Metrics, Not Just for Metrics’ Sake", 30 November 2026, at `/writing/metrics-not-just-for-metrics-sake`. Spec and references: `docs/handoff/writing-metrics/`. Prose comes from `reference/article-desktop.html`. Meta in the header (`.writing-meta--head`).
 - **Its code:** `src/ts/posts/metrics/` and `src/scss/posts/_metrics.scss`, loaded only by that essay. Four figures built on JobTrackr's Insights components at `81be301`, with the 30 November 2026 snapshot: the Overview (range toggle), the Activation card (guided reading, labelled what-if), the extraction ladder (74 / 66 / 59 / 53, Time saved not measured) and Discover (tabbed notes with rings). Definition tooltips port JobTrackr's `MetricDefinition`. They send, store and record nothing.
 - **Data rule:** the essay's numbers are a dated snapshot. Never present them as current, and never add metrics beyond spec §4 without the author's approval.
 - **Design rules:** extend the JobTrackr replica exception to "the JobTrackr replicas in the second and fifth essays" (the count of exceptions stays seven).
