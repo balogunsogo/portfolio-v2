@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync, watch } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { clean, copyStatic, dist, run, sassArgs, src } from './shared.mjs';
+import { prerender2026 } from './prerender-2026.mjs';
 
 const PORT = Number(process.env.PORT) || 5173;
 const shouldWatch = !process.argv.includes('--no-watch');
@@ -35,6 +36,7 @@ clean();
 copyStatic();
 await run('sass', [...sassArgs, '--embed-source-map']);
 await run('tsc', ['--project', 'tsconfig.json']);
+await prerender2026();
 
 if (shouldWatch) {
   run('sass', [...sassArgs, '--embed-source-map', '--watch'], { wait: false });

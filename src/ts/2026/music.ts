@@ -1,11 +1,36 @@
 // 01 · Music: listening time (Minutes / Hours / Days) beside the 100-square Asake grid, the
-// turntable panel (platform, list, a ranked list that swaps the record, scrub bar and
-// platform-matched links), the genre ladder and share bar, the comparison table and the
-// album sleeves. Album art is a placeholder gradient until media-prompts/01 lands.
+// turntable panel (platform, list, an unnumbered list that swaps the record, scrub bar,
+// platform-matched links and a 30-second preview player), the genre ladder and share bar,
+// the comparison table and the album sleeves.
+//
+// Artwork and previews come from src/2026/data/media.music.json (written by
+// scripts/fetch-2026-media.mjs). The build inlines it as <script type="application/json"
+// data-media="music">, and passes it to markup() when it prerenders, so the static page
+// carries the art too. Both load from Apple's URLs. Anything unknown keeps its placeholder
+// gradient and has no play control.
 
 import { derived, music, type MusicList, type MusicPlatform, type Track } from './content.js';
 import { ICON, esc, hero, foot, mount, on, pressed, reducedMotion, region, render, textBlock } from './ui.js';
 import { chapters } from './content.js';
+
+export interface MusicTrackMedia { trackId: number; previewUrl: string; appleUrl: string | null; artwork: string | null }
+export interface MusicMedia {
+  tracks: Record<string, MusicTrackMedia | null>;
+  albums: Record<string, { collectionId: number; artwork: string | null } | null>;
+  asake: { title: string; artwork: string }[];
+}
+
+let media: MusicMedia | null = null;
+/** Sets the media data that markup() renders with. The prerender calls it in Node. */
+export function setMedia(data: MusicMedia | null): void { media = data; }
+function readMedia(): MusicMedia | null {
+  const el = document.querySelector('script[data-media="music"]');
+  if (!el?.textContent) return null;
+  try {
+    const data = JSON.parse(el.textContent) as Partial<MusicMedia>;
+    return data.tracks && data.albums && Array.isArray(data.asake) ? data as MusicMedia : null;
+  } catch { return null; }
+}
 
 type Unit = 'min' | 'h' | 'd';
 interface State { unit: Unit; platform: MusicPlatform; list: MusicList; idx: number; genre: number; album: number; hoverAlbum: number; tuck: number }
@@ -13,10 +38,27 @@ interface State { unit: Unit; platform: MusicPlatform; list: MusicList; idx: num
 const initial = (): State => ({ unit: 'min', platform: 'spotify', list: 'artists', idx: 0, genre: 0, album: -1, hoverAlbum: -1, tuck: -1 });
 
 const color = (name: string): string => music.colors[name] ?? '#FF6A2A';
-function art(name: string, i: number): string {
+function gradient(name: string, i: number): string {
   const c2 = music.artShades[(i + name.length) % music.artShades.length];
   return `radial-gradient(circle at 28% 30%, ${color(name)} 0, transparent 58%), radial-gradient(circle at 76% 72%, ${c2} 0, transparent 62%), linear-gradient(135deg, ${c2}, #120B09)`;
 }
+const cover = (url: string): string => `url('${url}') center / cover no-repeat`;
+/** Apple artwork URLs carry their size; small squares ask for a smaller file. */
+const sized = (url: string, px: number): string => url.replace(/\/600x600bb\./, `/${px}x${px}bb.`);
+
+/** The real artwork for a row, if it is known: songs by title, albums by name. */
+function artworkFor(list: MusicList, name: string): string | null {
+  if (list === 'songs') return media?.tracks[name]?.artwork ?? null;
+  if (list === 'albums') return media?.albums[name]?.artwork ?? null;
+  return null;
+}
+const art = (list: MusicList, name: string, i: number): string => {
+  const url = artworkFor(list, name);
+  return url ? cover(url) : gradient(name, i);
+};
+const previewFor = (list: MusicList, name: string): MusicTrackMedia | null =>
+  (list === 'songs' ? media?.tracks[name] ?? null : null);
+
 const query = (t: Track): string => `${t.name} ${t.by}`.replace(/ and | ft /g, ' ').trim();
 function links(t: Track, platform: MusicPlatform): { label: string; href: string }[] {
   const sp = { label: 'Open in Spotify', href: `https://open.spotify.com/search/${encodeURIComponent(query(t))}` };
@@ -31,15 +73,17 @@ function big(unit: Unit, minutes: string): { v: string; u: string } {
   return { v: unit === 'min' ? minutes : unit === 'h' ? derived.hours : derived.days, u: label };
 }
 
-function cellColor(i: number, flips: number): { name: string; bg: string; ring: string } {
-  if (i < derived.asakeSquares) {
-    const a = music.gridAsake[(i + flips) % music.gridAsake.length];
-    return { name: a[0], bg: a[1], ring: 'rgba(34,9,12,.55)' };
+/** A grid square: Asake squares show a different Asake cover each (hover swaps it), or the
+ * placeholder record when no art is known; everyone else stays a muted square. */
+function cellBg(i: number, flips: number): string {
+  const covers = media?.asake ?? [];
+  if (i < derived.asakeSquares && covers.length) {
+    return cover(sized(covers[(i + flips * derived.asakeSquares) % covers.length].artwork, 200));
   }
-  const o = music.gridOthers[((i * 7) + flips) % music.gridOthers.length];
-  return { name: o[0], bg: o[2], ring: 'rgba(247,230,218,.28)' };
+  const ring = (bg: string, r: string): string => `radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, ${r} 17% 22%, transparent 23%), ${bg}`;
+  if (i < derived.asakeSquares) return ring(music.gridAsake[(i + flips) % music.gridAsake.length][1], 'rgba(34,9,12,.55)');
+  return ring(music.gridOthers[((i * 7) + flips) % music.gridOthers.length][2], 'rgba(247,230,218,.28)');
 }
-const cellBg = (bg: string, ring: string): string => `radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, ${ring} 17% 22%, transparent 23%), ${bg}`;
 
 // ---------- regions ----------
 
@@ -59,15 +103,22 @@ function record(s: State, rotation: number): string {
   return `<div class="mu-tt-in" data-mu-in>
             <span class="mu-glow"></span>
             <div class="mu-disc" data-mu-disc style="transform: rotate(${rotation}deg)"><span class="mu-sheen"></span><span class="mu-mark"></span></div>
-            <div class="mu-ticks">${[0, 1, 2, 3, 4].map((i) => `<span class="mu-tick" data-mu-tick="${i}" data-on="${i === s.idx}"><span style="--a: ${i * 72}deg">${i + 1}</span></span>`).join('')}</div>
-            <div class="mu-label" data-mu-label style="background: ${art(cur.name, s.idx)}"><b>${esc(cur.name)}</b></div>
-          </div>`;
+            <div class="mu-ticks">${[0, 1, 2, 3, 4].map((i) => `<span class="mu-tick" data-mu-tick="${i}" data-on="${i === s.idx}"><span style="--a: ${i * 72}deg"></span></span>`).join('')}</div>
+            <div class="mu-label" data-mu-label data-art="${!!artworkFor(s.list, cur.name)}" style="background: ${art(s.list, cur.name, s.idx)}"><b>${esc(cur.name)}</b></div>
+          </div>
+          <svg class="mu-ring" viewBox="0 0 100 100" data-mu-ring data-on="false"><circle cx="50" cy="50" r="48" pathLength="100" data-mu-ring-fill style="stroke-dashoffset: 100"></circle></svg>`;
+}
+
+/** The play button over the disc. Hidden on rows without a known preview. */
+function playButton(s: State): string {
+  const cur = rows(s)[s.idx];
+  const p = previewFor(s.list, cur.name);
+  return `<button class="mu-play" type="button" aria-pressed="false" data-mu-play aria-label="${esc(music.player.label(cur.name, cur.by))}"${p ? '' : ' hidden'}><span class="mu-play__icon" aria-hidden="true"></span></button>`;
 }
 
 function now(s: State): string {
   const cur = rows(s)[s.idx];
   return `<div class="w-swap">
-            <p class="mu-rank" aria-hidden="true">0${s.idx + 1}</p>
             <p class="mu-name">${esc(cur.name)}</p>${cur.by ? `
             <p class="mu-by">${esc(cur.by)}</p>` : ''}
             <p class="mu-meta">${esc(cur.meta)}</p>
@@ -77,8 +128,8 @@ function now(s: State): string {
 
 function list(s: State): string {
   const name = music.platforms[s.platform];
-  return `<ol class="mu-list" aria-label="${esc(`${name} top ${music.lists[s.list].toLowerCase()}`)}">${rows(s).map((r, i) =>
-    `<li><button type="button"${pressed(i === s.idx)} data-act="pick" data-arg="${i}"><span>${esc(r.name)}</span><span class="b">${esc(r.by)}</span></button></li>`).join('')}</ol>`;
+  return `<ul class="mu-list" aria-label="${esc(`${name} top ${music.lists[s.list].toLowerCase()}`)}">${rows(s).map((r, i) =>
+    `<li><button type="button"${pressed(i === s.idx)} data-act="pick" data-arg="${i}"><span>${esc(r.name)}</span><span class="b">${esc(r.by)}</span></button></li>`).join('')}</ul>`;
 }
 
 const facts = (s: State): string => music.facts[s.platform].map((f) => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join('');
@@ -90,19 +141,21 @@ function share(s: State): string {
 }
 
 function sleeves(): string {
-  return music.data.spotify.albums.map((a, i) => `<li><button class="mu-sleeve" type="button" aria-pressed="false" data-out="false" data-act="album" data-arg="${i}" aria-label="${esc(`Number ${i + 1}: ${a.name}`)}" style="--sb: ${music.albumColors[i][0]}; --sf: ${music.albumColors[i][1]}; --art: ${art(a.name, i + 2)}">
+  return music.data.spotify.albums.map((a, i) => {
+    const url = artworkFor('albums', a.name);
+    const front = url ? `linear-gradient(to top, rgba(0,0,0,.55), transparent 55%), ${cover(url)}` : gradient(a.name, i + 2);
+    const label = url ? cover(url) : gradient(a.name, i + 2);
+    return `<li><button class="mu-sleeve" type="button" aria-pressed="false" data-out="false" data-act="album" data-arg="${i}" aria-label="${esc(a.name)}" style="--sb: ${music.albumColors[i][0]}; --sf: ${music.albumColors[i][1]}; --art: ${front}; --vart: ${label}">
           <span class="mu-sleeve__v" aria-hidden="true" data-vinyl></span>
-          <span class="mu-sleeve__f"><small>No. ${i + 1}</small><b>${esc(a.name)}</b></span>
-        </button></li>`).join('');
+          <span class="mu-sleeve__f"><b>${esc(a.name)}</b></span>
+        </button></li>`;
+  }).join('');
 }
 
 export function markup(): string {
   const s = initial();
   const b = big(s.unit, derived.spotifyMinutes);
-  const cells = Array.from({ length: 100 }, (_, i) => {
-    const c = cellColor(i, 0);
-    return `<span class="mu-cell" data-cell="${i}" style="--i: ${i}; background: ${cellBg(c.bg, c.ring)}"></span>`;
-  }).join('');
+  const cells = Array.from({ length: 100 }, (_, i) => `<span class="mu-cell" data-cell="${i}" style="--i: ${i}; background: ${cellBg(i, 0)}"></span>`).join('');
   const cur = rows(s)[s.idx];
   const next = chapters[2];
   return `${hero('music', music.title, music.sub, music.meta)}
@@ -131,14 +184,18 @@ export function markup(): string {
 
     <figure class="cs-fig">
       <div class="cs-panel mu-deck-panel">
-        <div class="np-bg" aria-hidden="true" data-mu-bg style="--art: ${art(cur.name, 0)}"></div>
+        <div class="np-bg" aria-hidden="true" data-mu-bg style="--art: ${art(s.list, cur.name, 0)}"></div>
         <div class="mu-deck-panel__in">
           <div class="panel-head" data-region="deck-tabs">${deckTabs(s)}</div>
           <div class="mu-deck">
             <div>
-              <div class="mu-tt" aria-hidden="true" data-mu-tt data-drag="false" style="--ic: ${color(cur.name)}">${record(s, 0)}</div>
+              <div class="mu-tt-wrap">
+                <div class="mu-tt" aria-hidden="true" data-mu-tt data-drag="false" data-playing="false" style="--ic: ${color(cur.name)}">${record(s, 0)}</div>
+                ${playButton(s)}
+              </div>
               <label class="t-label mu-hint" for="mu-range" data-region="hint">${hint(s)}</label>
-              <input class="range" id="mu-range" type="range" min="1" max="5" step="1" value="1" aria-valuetext="${esc(`Number 1: ${cur.name}`)}" data-mu-range>
+              <input class="range" id="mu-range" type="range" min="1" max="5" step="1" value="1" aria-valuetext="${esc(cur.name)}" data-mu-range>
+              <p class="t-label mu-status" aria-live="polite" data-mu-status></p>
             </div>
             <div>
               <div aria-live="polite" data-region="now">${now(s)}</div>
@@ -148,14 +205,14 @@ export function markup(): string {
           <div class="mu-facts" data-region="facts">${facts(s)}</div>
         </div>
       </div>
-      <p class="t-cap cs-fig__cap mu-deck-cap">${esc(music.deckCaption)}</p>
+      <p class="t-cap cs-fig__cap mu-deck-cap">${esc(music.deckCaption)}${media ? `<span class="mu-attr">${esc(music.player.attribution)}</span>` : ''}</p>
     </figure>
 
     ${textBlock(music.genres)}
     <div class="g12 mu-genres">
       <div class="mu-genres__rank w-rv">
         <p class="t-label mu-genres__label">${esc(music.ladderLabel)}</p>
-        <ol class="mu-ladder">${music.ladder.map((g) => `<li><b>${esc(g)}</b></li>`).join('')}</ol>
+        <ul class="mu-ladder">${music.ladder.map((g) => `<li><b>${esc(g)}</b></li>`).join('')}</ul>
       </div>
       <div class="mu-genres__share w-rv">
         <p class="t-label">${esc(music.shareLabel)}</p>
@@ -179,7 +236,7 @@ export function markup(): string {
 
     <figure class="cs-fig">
       <p class="t-label">${esc(music.albumsLabel)}</p>
-      <ol class="mu-sleeves">${sleeves()}</ol>
+      <ul class="mu-sleeves">${sleeves()}</ul>
       <p class="t-cap cs-fig__cap">${esc(music.albumsCaption)}</p>
     </figure>
 
@@ -193,6 +250,7 @@ export function markup(): string {
 }
 
 export function init(root: HTMLElement): void {
+  setMedia(readMedia());
   mount(root, markup());
   const s = initial();
   const bigEl = root.querySelector<HTMLElement>('[data-mu-big]');
@@ -201,6 +259,10 @@ export function init(root: HTMLElement): void {
   const tt = root.querySelector<HTMLElement>('[data-mu-tt]');
   const range = root.querySelector<HTMLInputElement>('[data-mu-range]');
   const bg = root.querySelector<HTMLElement>('[data-mu-bg]');
+  const playBtn = root.querySelector<HTMLButtonElement>('[data-mu-play]');
+  const status = root.querySelector<HTMLElement>('[data-mu-status]');
+  const ring = root.querySelector<SVGElement>('[data-mu-ring]');
+  const ringFill = root.querySelector<SVGElement>('[data-mu-ring-fill]');
   let count = derived.spotifyMinutes;
   let rotation = 0;
   let dragging = false;
@@ -232,34 +294,134 @@ export function init(root: HTMLElement): void {
     io.observe(heroPanel);
   }
 
-  // Grid: hovering a square flips it to another record.
+  // Grid: hovering a square swaps it for another cover (another record without art).
   const flips = new Map<number, number>();
   on(root, 'mouseover', '[data-cell]', (cell) => {
     const i = Number(cell.dataset.cell);
     const f = (flips.get(i) ?? 0) + 1;
     flips.set(i, f);
-    const c = cellColor(i, f);
-    cell.style.background = cellBg(c.bg, c.ring);
+    cell.style.background = cellBg(i, f);
     cell.classList.remove('is-flip');
     void cell.offsetWidth;
     cell.classList.add('is-flip');
   });
 
+  // ---------- preview player: one shared audio element, created on first play ----------
+  let audio: HTMLAudioElement | null = null;
+  let fadeFrame = 0;
+  let statusKey: 'playing' | 'paused' | 'unavailable' | '' = '';
+  const setStatus = (key: typeof statusKey): void => {
+    statusKey = key;
+    if (status) status.textContent = key ? music.player[key] : '';
+  };
+  const setPlaying = (playing: boolean): void => {
+    if (tt) tt.dataset.playing = String(playing);
+    playBtn?.setAttribute('aria-pressed', String(playing));
+  };
+  const setProgress = (fraction: number): void => {
+    ringFill?.style.setProperty('stroke-dashoffset', String(100 - Math.max(0, Math.min(1, fraction)) * 100));
+    ring?.setAttribute('data-on', String(fraction > 0));
+  };
+  // Volume follows animation frames; the end runs on a timer, so a pause still lands when
+  // frames are throttled.
+  let fadeTimer = 0;
+  const cancelFade = (): void => { cancelAnimationFrame(fadeFrame); clearTimeout(fadeTimer); };
+  const fade = (to: number, ms: number, done?: () => void): void => {
+    cancelFade();
+    if (!audio) return;
+    const el = audio;
+    const from = el.volume;
+    const t0 = performance.now();
+    const setVolume = (v: number): void => { try { el.volume = v; } catch { /* iOS: volume is read-only */ } };
+    const step = (t: number): void => {
+      setVolume(from + (to - from) * Math.min(1, (t - t0) / ms));
+      if (t - t0 < ms) fadeFrame = requestAnimationFrame(step);
+    };
+    fadeFrame = requestAnimationFrame(step);
+    fadeTimer = window.setTimeout(() => { cancelAnimationFrame(fadeFrame); setVolume(to); done?.(); }, ms);
+  };
+  const ensureAudio = (): HTMLAudioElement => {
+    if (audio) return audio;
+    const el = new Audio();
+    el.preload = 'none';
+    el.addEventListener('playing', () => { setPlaying(true); setStatus('playing'); });
+    el.addEventListener('pause', () => { setPlaying(false); if (statusKey === 'playing') setStatus('paused'); });
+    el.addEventListener('ended', () => { setPlaying(false); setProgress(0); setStatus(''); });
+    el.addEventListener('timeupdate', () => { if (el.duration > 0) setProgress(el.currentTime / el.duration); });
+    el.addEventListener('error', () => { if (el.getAttribute('src')) { setPlaying(false); setStatus('unavailable'); } });
+    audio = el;
+    return el;
+  };
+  // Called inside the click handler, so iOS treats play() as part of the gesture.
+  const play = (): void => {
+    const cur = rows(s)[s.idx];
+    const p = previewFor(s.list, cur.name);
+    if (!p) return;
+    const el = ensureAudio();
+    cancelFade();
+    if (el.getAttribute('src') !== p.previewUrl) { el.src = p.previewUrl; setProgress(0); }
+    try { el.volume = 0; } catch { /* iOS */ }
+    const started = el.play();
+    playBtn?.setAttribute('aria-pressed', 'true');
+    Promise.resolve(started).then(() => fade(1, 300)).catch((error: unknown) => {
+      // A stop or pause before playback starts rejects with AbortError: not a failure.
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setPlaying(false);
+      setStatus('unavailable');
+    });
+  };
+  const pause = (): void => {
+    if (!audio || audio.paused) return;
+    const el = audio;
+    playBtn?.setAttribute('aria-pressed', 'false');
+    fade(0, 400, () => el.pause());
+  };
+  /** Stops at once and forgets the track: on a new row, a hidden tab or leaving the chapter. */
+  const stop = (): void => {
+    cancelFade();
+    if (audio) {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    setPlaying(false);
+    setProgress(0);
+    setStatus('');
+  };
+  playBtn?.addEventListener('click', () => {
+    if (audio && !audio.paused && playBtn.getAttribute('aria-pressed') === 'true') pause();
+    else play();
+  });
+  // The button sits over the disc; pressing it must not start a drag.
+  playBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => { if (entries.some((e) => !e.isIntersecting)) stop(); }).observe(root);
+  }
+  const updatePlayButton = (): void => {
+    if (!playBtn) return;
+    const cur = rows(s)[s.idx];
+    playBtn.hidden = !previewFor(s.list, cur.name);
+    playBtn.setAttribute('aria-label', music.player.label(cur.name, cur.by));
+  };
+
   // Deck.
   const drawDeck = (lists = false): void => {
     const cur = rows(s)[s.idx];
     rotation = s.idx * 72;
+    stop();
     if (lists) render(region(root, 'deck-tabs'), deckTabs(s));
     updateRecord(cur);
+    updatePlayButton();
     render(region(root, 'now'), now(s));
     render(region(root, 'list'), list(s));
     render(region(root, 'facts'), facts(s));
     render(region(root, 'hint'), hint(s));
     tt?.style.setProperty('--ic', color(cur.name));
-    bg?.style.setProperty('--art', art(cur.name, s.idx));
+    bg?.style.setProperty('--art', art(s.list, cur.name, s.idx));
     if (range) {
       range.value = String(s.idx + 1);
-      range.setAttribute('aria-valuetext', `Number ${s.idx + 1}: ${cur.name}`);
+      range.setAttribute('aria-valuetext', cur.name);
     }
   };
   // The record is updated in place so the disc keeps its rotation transition.
@@ -274,7 +436,8 @@ export function init(root: HTMLElement): void {
     tt?.querySelectorAll<HTMLElement>('[data-mu-tick]').forEach((tick) => { tick.dataset.on = String(Number(tick.dataset.muTick) === s.idx); });
     const label = tt?.querySelector<HTMLElement>('[data-mu-label]');
     if (label) {
-      label.style.background = art(cur.name, s.idx);
+      label.style.background = art(s.list, cur.name, s.idx);
+      label.dataset.art = String(!!artworkFor(s.list, cur.name));
       const name = label.querySelector('b');
       if (name) name.textContent = cur.name;
     }
@@ -315,10 +478,10 @@ export function init(root: HTMLElement): void {
     const a = Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * 180 / Math.PI;
     return (a + 360) % 360;
   };
-  const turn = (deg: number): void => {
+  function turn(deg: number): void {
     const disc = tt?.querySelector<HTMLElement>('[data-mu-disc]');
     if (disc) disc.style.transform = `rotate(${deg}deg)`;
-  };
+  }
   tt?.addEventListener('pointerdown', (e) => {
     try { tt.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     dragging = true;

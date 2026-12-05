@@ -121,7 +121,7 @@ export const music = {
       ],
     },
   } as { spotify: Record<MusicList, Track[]>; ytm: Record<'artists' | 'songs', Track[]> },
-  /** Placeholder art colour per name, until the real art lands (media-prompts/01). */
+  /** Placeholder art colour per name, used where no real artwork is known. */
   colors: {
     'Asake': '#FF6A2A', 'BNXN': '#E8C34A', 'BNXN fka Buju': '#E8C34A', 'Seyi Vibez': '#8FDCBE', 'Omah Lay': '#A9B8FF', 'Victony': '#FF9BB3', 'Ayra Starr': '#FFB8C8',
     'Back Outside': '#E8C34A', 'Ordinary Things': '#D9B8A8', 'Jogodo': '#8FDCBE', 'Tornado': '#A9B8FF', 'WORSHIP': '#FF6A2A',
@@ -161,6 +161,14 @@ export const music = {
   albumsLabel: 'Top albums on Spotify',
   albumColors: [['#FF6A2A', '#22090C'], ['#F7E6DA', '#22090C'], ['#4A1219', '#F7E6DA'], ['#C98B74', '#22090C'], ['#FFB8C8', '#22090C']] as [string, string][],
   albumsCaption: 'Hover or tap a sleeve to pull the record out.',
+  /** The 30-second preview player on the record (media-prompts/01). */
+  player: {
+    label: (title: string, artist: string): string => (artist ? `Play preview of ${title} by ${artist}` : `Play preview of ${title}`),
+    playing: 'Playing',
+    paused: 'Paused',
+    unavailable: 'Preview unavailable',
+    attribution: 'Previews and artwork from Apple Music',
+  },
   rightNow: {
     label: 'Right now',
     heading: 'For what I’m playing today, there’s a thing I built.',
@@ -244,7 +252,7 @@ const netflix: [string, Genre, string][] = [
 /** Library titles in library order, then Netflix-only titles; shared titles merge their sources. */
 function mergeTitles(): Title[] {
   const map = new Map<string, Title>();
-  library.forEach(([title, tag], i) => map.set(title, { title, tag, sources: [`Library · No. ${i + 1}`], lib: true, nf: false }));
+  library.forEach(([title, tag]) => map.set(title, { title, tag, sources: ['Library'], lib: true, nf: false }));
   netflix.forEach(([title, tag, source]) => {
     const known = map.get(title);
     if (known) { known.sources.push(source); known.nf = true; } else map.set(title, { title, tag, sources: [source], lib: false, nf: true });
@@ -274,7 +282,7 @@ export const screen = {
   shownOf: (shown: number, total: number): string => `${shown} of ${total} · tap a poster for details`,
   scrollLeft: 'Scroll shelf left',
   scrollRight: 'Scroll shelf right',
-  caption: 'Library snapshots from December, not a full watch history. “No. 3” is third by most watched in my library. Genre tags are mine.',
+  caption: 'Library snapshots from December, not a full watch history. Genre tags are mine.',
   reading: { label: 'Reading the shelf', heading: 'Sci-fi wins, if you don’t count “everything else.”', body: ['Eight sci-fi titles, seven anime and animation, seven about crime or money.'], tldrHides: 'block' } as TextBlock,
   watchHeading: 'Where to watch',
   watchNetflix: 'It’s on my Netflix. Every official option for Nigeria loads live on the site.',
@@ -694,25 +702,25 @@ export const opening = {
   previews: [
     { id: 'music', title: 'Music', bg: '#22090C', fg: '#F7E6DA', dot: '#FF6A2A', v: derived.spotifyMinutes, l: `minutes on Spotify. Asake got ${asakeMinutes.toLocaleString('en-US')} of them.`,
       scenes: [{ cap: 'Top albums and songs', tiles: [
-        T('1/4', '1/4', 'art', 'No. 1 album', 'M$NEY', '#FF6A2A', '#22090C', true),
-        T('4/7', '1/3', 'art', 'No. 2 album', 'CLARITY OF MIND', '#F7E6DA', '#22090C'),
+        T('1/4', '1/4', 'art', 'Album', 'M$NEY', '#FF6A2A', '#22090C', true),
+        T('4/7', '1/3', 'art', 'Album', 'CLARITY OF MIND', '#F7E6DA', '#22090C'),
         T('4/6', '3/4', 'text', `Top song · ${music.topSong.plays} plays`, music.topSong.name, '#E8C34A', '#22090C'),
         T('6/7', '3/4', 'text', 'Both apps', 'WORSHIP', '#4A1219', '#F7E6DA'),
-        T('1/3', '4/7', 'art', 'No. 3 album', 'M$NEY Live in London', '#4A1219', '#F7E6DA'),
-        T('3/5', '4/7', 'art', 'No. 4 album', 'Work of Art', '#C98B74', '#22090C'),
-        T('5/7', '4/7', 'art', 'No. 5 album', 'Starrgirl', '#FFB8C8', '#22090C')] }] },
+        T('1/3', '4/7', 'art', 'Album', 'M$NEY Live in London', '#4A1219', '#F7E6DA'),
+        T('3/5', '4/7', 'art', 'Album', 'Work of Art', '#C98B74', '#22090C'),
+        T('5/7', '4/7', 'art', 'Album', 'Starrgirl', '#FFB8C8', '#22090C')] }] },
     { id: 'watching', title: 'Watching', bg: '#1531F5', fg: '#FFFFFF', dot: '#1531F5', v: 'Top 0.2%', l: 'of Marques Brownlee viewers. Phones and visual effects, mostly.',
       scenes: [{ cap: 'Top channels and interests', tiles: [
-        T('1/5', '1/4', 'text', 'CH 01 · top 0.2% of viewers', 'Marques Brownlee', '#1531F5', '#FFFFFF', true),
-        T('5/7', '1/3', 'text', 'CH 02', 'Corridor Crew', '#FFD43B', '#0A1CA8'),
-        T('5/7', '3/5', 'text', 'CH 03', 'Cruise', '#0A1CA8', '#FFFFFF'),
-        T('1/3', '4/7', 'text', 'CH 04', 'Mrwhosetheboss', '#AEB8FF', '#0A1CA8'),
-        T('3/5', '4/6', 'text', 'CH 05', 'Orion Taraban', '#FFFFFF', '#1531F5'),
+        T('1/5', '1/4', 'text', 'Top 0.2% of viewers', 'Marques Brownlee', '#1531F5', '#FFFFFF', true),
+        T('5/7', '1/3', 'text', 'Channel', 'Corridor Crew', '#FFD43B', '#0A1CA8'),
+        T('5/7', '3/5', 'text', 'Channel', 'Cruise', '#0A1CA8', '#FFFFFF'),
+        T('1/3', '4/7', 'text', 'Channel', 'Mrwhosetheboss', '#AEB8FF', '#0A1CA8'),
+        T('3/5', '4/6', 'text', 'Channel', 'Orion Taraban', '#FFFFFF', '#1531F5'),
         T('3/5', '6/7', 'text', 'Interest', 'VFX breakdowns', I, W),
         T('5/7', '5/7', 'text', 'Interest', 'Smartphone reviews', '#FFD43B', '#0A1CA8')] }] },
     { id: 'screen', title: 'Film & TV', bg: '#0C0A09', fg: '#F4EDE1', dot: '#F6C44A', v: String(derived.titleCount), l: 'titles across Netflix and my library. A lot of sci-fi.',
       scenes: [{ cap: 'Off the shelf', tiles: [
-        T('1/3', '1/5', 'text', 'No. 1 most watched', 'Solo Leveling', '#4A2AA8', '#FFF5E6', true),
+        T('1/3', '1/5', 'text', 'Most watched', 'Solo Leveling', '#4A2AA8', '#FFF5E6', true),
         T('3/5', '1/4', 'text', 'Sci-fi', 'Severance', '#A4461A', '#FFF5E6'),
         T('5/7', '1/5', 'text', 'Sci-fi', 'Dune: Part Two', '#A4461A', '#FFF5E6'),
         T('3/5', '4/7', 'text', 'Library and Netflix', 'Jujutsu Kaisen', '#4A2AA8', '#FFF5E6'),

@@ -1,0 +1,83 @@
+// Writes the no-JS copy of the 2026 experience: each chapter's markup(), from the compiled
+// modules in dist/assets/js/2026, goes between its <!-- gen:id --> markers in
+// src/2026/index.html, with data-gen set to the hash the controllers compare against. The music
+// media data (src/2026/data/media.music.json) is inlined between <!-- media:music --> markers.
+// The same changes are applied to dist/2026/index.html, so a build always ships HTML that
+// matches content.ts. Runs after tsc in `npm run build` and `npm run dev`; also by hand:
+//   node scripts/prerender-2026.mjs
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CHAPTERS = ['opening', 'music', 'watching', 'screen', 'fitness', 'built', 'work', 'writing', 'rabbit-holes', 'closing'];
+
+/** Every list on the page is unnumbered by design: no ranks ("No. 3", "01") and no chapter
+ * numbers ("CH 02"). The build fails if one comes back. */
+const RANKS = [
+  [/\bNo\.\s*\d/, 'a "No. N" rank'],
+  [/\bCH\s*\d/, 'a "CH 0x" label'],
+  [/\bNumber\s+\d/, 'a "Number N" label'],
+  [/class="[^"]*\bmu-rank\b/, 'the "01" rank'],
+];
+
+function apply(html, sections, mediaBlock) {
+  let out = html;
+  for (const [id, markup, gen] of sections) {
+    const re = new RegExp(String.raw`(<section id="${id}"[^>]*?)(?: data-gen="[^"]*")?>\r?\n<!-- gen:${id} -->[\s\S]*?<!-- /gen:${id} -->`);
+    if (!re.test(out)) throw new Error(`src/2026/index.html has no <!-- gen:${id} --> slot`);
+    out = out.replace(re, (_, open) => `${open} data-gen="${gen}">\n<!-- gen:${id} -->\n${markup}\n<!-- /gen:${id} -->`);
+  }
+  const media = /<!-- media:music -->[\s\S]*?<!-- \/media:music -->/;
+  if (!media.test(out)) throw new Error('src/2026/index.html has no <!-- media:music --> slot');
+  return out.replace(media, () => mediaBlock);
+}
+
+export async function prerender2026() {
+  const js = join(root, 'dist/assets/js/2026');
+  if (!existsSync(join(js, 'ui.js'))) throw new Error('Compile the TypeScript before prerendering the 2026 page');
+  // A query string defeats Node's module cache when dev runs this more than once.
+  const load = (name) => import(`${pathToFileURL(join(js, `${name}.js`)).href}?t=${Date.now()}`);
+
+  const mediaFile = join(root, 'src/2026/data/media.music.json');
+  const media = existsSync(mediaFile) ? JSON.parse(readFileSync(mediaFile, 'utf8')) : null;
+  const pageMedia = media && { tracks: media.tracks, albums: media.albums, asake: media.asake };
+
+  const { hash } = await load('ui');
+  const sections = [];
+  for (const id of CHAPTERS) {
+    const chapter = await load(id);
+    if (id === 'music') chapter.setMedia(pageMedia);
+    const markup = chapter.markup();
+    for (const [pattern, what] of RANKS) {
+      if (pattern.test(markup)) throw new Error(`The ${id} chapter renders ${what}: lists on the 2026 page are unnumbered`);
+    }
+    sections.push([id, markup, hash(markup)]);
+  }
+  // "<" is escaped so the JSON can never close its script element.
+  const mediaBlock = pageMedia
+    ? `<!-- media:music -->\n  <script type="application/json" data-media="music">${JSON.stringify(pageMedia).replace(/</g, '\\u003c')}</script>\n  <!-- /media:music -->`
+    : '<!-- media:music -->\n  <!-- /media:music -->';
+
+  const written = [];
+  for (const file of [join(root, 'src/2026/index.html'), join(root, 'dist/2026/index.html')]) {
+    if (!existsSync(file)) continue;
+    const before = readFileSync(file, 'utf8');
+    const after = apply(before, sections, mediaBlock);
+    if (after !== before) {
+      writeFileSync(file, after);
+      written.push(file.slice(root.length + 1).replace(/\\/g, '/'));
+    }
+  }
+  console.log(`[2026] prerendered ${sections.length} chapters${written.length ? `, updated ${written.join(', ')}` : ', already current'}`);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  try {
+    await prerender2026();
+  } catch (error) {
+    console.error(`prerender-2026: ${error.message}`);
+    process.exit(1);
+  }
+}
