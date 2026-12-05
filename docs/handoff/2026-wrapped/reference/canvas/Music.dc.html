@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>01 Music — 2026, in retrospect</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0}
+</style>
+</helmet>
+<section id="music" class="w-root cs mu" aria-labelledby="music-title" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8">
+  <div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker">
+        
+        <button class="copy-btn" type="button" onClick="{{ copy }}"><span aria-live="polite">{{ copyLabel }}</span></button>
+      </div>
+      <h2 class="t-display" id="music-title">Music</h2>
+      <p class="t-sub">Quite a lot of Asake.</p>
+    </div>
+    <dl class="cs-meta">
+      <div><dt>Sources</dt><dd>Spotify, YouTube Music</dd></div>
+      <div><dt>Top artist</dt><dd>Asake, on both</dd></div>
+      <div><dt>Top song</dt><dd>Back Outside, 157 plays</dd></div>
+      <div><dt>First play</dt><dd>Jan 1, Blacka Rhythm</dd></div>
+    </dl>
+  </div>
+
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel" ref="{{ setHero }}">
+        <div class="panel-head">
+          <p class="t-label">Spotify listening time</p>
+          <div class="tabs mu-units" role="group" aria-label="Show as">
+            <sc-for list="{{ units }}" as="u" hint-placeholder-count="3">
+              <button class="tab" type="button" aria-pressed="{{ u.on }}" onClick="{{ u.pick }}">{{ u.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div class="mu-split">
+          <div class="mu-big">
+            <p class="mu-big__v" aria-live="polite" style="font-size: clamp(2.5rem, 6.5vw, 6.5rem)">{{ bigValue }}</p>
+            <p class="mu-big__u">{{ bigUnit }}</p>
+          </div>
+          <div>
+            <p class="t-mid" style="margin-bottom: 20px">Asake got 4,350 of them.</p>
+            <div class="mu-grid" data-lit="{{ lit }}" role="img" aria-label="100 squares, 12 highlighted: Asake is about 12% of my Spotify minutes">
+              <sc-for list="{{ cells }}" as="cell" hint-placeholder-count="100">
+                <span class="mu-cell" data-on="{{ cell.on }}" onMouseEnter="{{ cell.flip }}" style="--i: {{ cell.i }}; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, {{ cell.ring }} 17% 22%, transparent 23%), {{ cell.bg }}; animation: {{ cell.anim }} .45s cubic-bezier(0.22, 1, 0.36, 1) both; cursor: crosshair"></span>
+              </sc-for>
+            </div>
+            
+            <p class="t-label" style="margin-top: 14px; height: 32px">Top 0.5% of Asake listeners, no. 126,825.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="cs-text tl-x">
+      <p class="t-label cs-text__label">Two apps</p>
+      <h3 class="t-h cs-text__h">Counted separately, on purpose.</h3>
+      <div class="cs-text__b">
+        <p class="t-body">I listen on both Spotify and YouTube Music, so I’ve kept their numbers apart. Asake and BNXN came out on top on both anyway.</p>
+      </div>
+    </div>
+
+    <figure class="cs-fig">
+      <div class="cs-panel" style="background: #160709">
+        <div class="np-bg" aria-hidden="true" style="--art: {{ current.art }}"></div>
+        <div style="position: relative; z-index: 1">
+        <div class="panel-head">
+          <div class="tabs" role="group" aria-label="Platform">
+            <button class="tab" type="button" aria-pressed="{{ isSpotify }}" onClick="{{ toSpotify }}">Spotify</button>
+            <button class="tab" type="button" aria-pressed="{{ isYtm }}" onClick="{{ toYtm }}">YouTube Music</button>
+          </div>
+          <div class="tabs" role="group" aria-label="List">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+              <button class="tab" type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div class="mu-deck">
+          <div>
+            <div class="mu-tt" ref="{{ setTT }}" data-drag="{{ dragging }}" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" aria-hidden="true" style="--ic: {{ current.color }}">
+              <div class="mu-tt-in" style="animation-name: {{ drop }}">
+              <span class="mu-glow"></span>
+              <div class="mu-disc" style="transform: rotate({{ rot }}deg)"><span class="mu-sheen"></span><span class="mu-mark"></span></div>
+              <div class="mu-ticks">
+                <sc-for list="{{ ticks }}" as="tk" hint-placeholder-count="5">
+                  <span class="mu-tick" data-on="{{ tk.on }}"><span style="--a: {{ tk.a }}deg">{{ tk.n }}</span></span>
+                </sc-for>
+              </div>
+              <div class="mu-label" style="background: {{ current.art }}; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.45)"><b>{{ current.name }}</b></div>
+              </div>
+            </div>
+            <label class="t-label" for="mu-range" style="display: flex; justify-content: space-between; margin-top: 16px"><span>Tap a row, drag the record, or scrub</span><span>{{ platformName }} · {{ listName }}</span></label>
+            <input class="range" id="mu-range" type="range" min="1" max="5" step="1" value="{{ rank }}" onChange="{{ scrub }}" aria-valuetext="{{ valueText }}">
+          </div>
+          <div>
+            <div class="w-swap" style="animation-name: {{ anim }}" aria-live="polite">
+              <p class="mu-rank" aria-hidden="true">{{ rankPad }}</p>
+              <p class="mu-name">{{ current.name }}</p>
+              <sc-if value="{{ current.hasBy }}" hint-placeholder-val="{{ true }}"><p class="mu-by">{{ current.by }}</p></sc-if>
+              <p class="mu-meta">{{ current.meta }}</p>
+              <div class="mu-listen">
+                <sc-for list="{{ current.links }}" as="l" hint-placeholder-count="3">
+                  <a class="btn" href="{{ l.href }}" target="_blank" rel="noopener">{{ l.label }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                </sc-for>
+              </div>
+            </div>
+            <ol class="mu-list" aria-label="{{ listAria }}">
+              <sc-for list="{{ items }}" as="it" hint-placeholder-count="5">
+                <li><button type="button" aria-pressed="{{ it.on }}" onClick="{{ it.pick }}" style="grid-template-columns: minmax(0, 1fr) auto"><span>{{ it.name }}</span><span class="b">{{ it.by }}</span></button></li>
+              </sc-for>
+            </ol>
+          </div>
+        </div>
+        <div class="mu-facts">
+          <sc-for list="{{ facts }}" as="f" hint-placeholder-count="5">
+            <div><b>{{ f.v }}</b><span>{{ f.l }}</span></div>
+          </sc-for>
+        </div>
+        </div>
+      </div>
+      <p class="t-cap cs-fig__cap" style="width: 838px">Each pick opens the track on the platform you’re viewing first, with the others beside it. Play counts only appear where the apps showed them.</p>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Genres</p>
+      <h3 class="t-h cs-text__h">Mostly Afrobeats, wherever I listened.</h3>
+      <p class="t-body cs-text__b tl-x">Spotify only gives a ranking, out of 234 genres. YouTube Music gives shares, so that one gets a bar. Tap a segment.</p>
+    </div>
+    <div class="g12" style="row-gap: 48px">
+      <div style="grid-column: 1 / span 5" class="w-rv">
+        <p class="t-label" style="margin-bottom: 12px">Spotify, ranked</p>
+        <ol class="mu-ladder">
+          <li style="grid-template-columns: minmax(0, 1fr)"><b>Afrobeats</b></li>
+          <li style="grid-template-columns: minmax(0, 1fr)"><b>Pop Rap</b></li>
+          <li style="grid-template-columns: minmax(0, 1fr)"><b>Art Pop</b></li>
+          <li style="grid-template-columns: minmax(0, 1fr)"><b>Score</b></li>
+          <li style="grid-template-columns: minmax(0, 1fr)"><b>Trap Soul</b></li>
+        </ol>
+      </div>
+      <div style="grid-column: 7 / span 6" class="w-rv">
+        <p class="t-label">YouTube Music, by share</p>
+        <p style="font-weight: 500; font-size: clamp(3rem, 5vw, 5rem); line-height: 0.9; letter-spacing: -0.045em; margin-top: 16px" aria-live="polite">{{ genre.pct }}%</p>
+        <p class="t-mid" style="margin-top: 8px">{{ genre.name }}</p>
+        <div class="mu-bar" role="group" aria-label="YouTube Music genre shares">
+          <sc-for list="{{ genres }}" as="g" hint-placeholder-count="6">
+            <button class="mu-seg" type="button" aria-pressed="{{ g.on }}" aria-label="{{ g.aria }}" onClick="{{ g.pick }}" onMouseEnter="{{ g.pick }}" style="flex: {{ g.pct }} 1 0px; background: {{ g.color }}"></button>
+          </sc-for>
+        </div>
+        <p class="t-label" style="margin-top: 12px">Afrobeats 62 · Nigerian Street Music 9 · Hip hop 5 · Pop 4 · Afroswing 4 · everything else 16</p>
+      </div>
+    </div>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Top five artists, side by side</p>
+      <h3 class="t-h cs-text__h">Both apps agree on the top two.</h3>
+      <p class="t-body cs-text__b tl-x">After that they drift. Seyi Vibez only shows up on Spotify, Ayra Starr only on YouTube Music, and the top songs don’t match at all.</p>
+    </div>
+    <div class="g12">
+      <table class="mu-cmp w-rv" style="grid-column: 1 / span 8">
+        <caption class="sr-only">Top five artists on each platform</caption>
+        <thead><tr><th scope="col">Artist</th><th scope="col">Spotify</th><th scope="col">YouTube Music</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ compare }}" as="r" hint-placeholder-count="6">
+            <tr>
+              <th scope="row">{{ r.name }}</th>
+              <td><span class="mu-rk" data-top="{{ r.sTop }}" data-none="{{ r.sNone }}">{{ r.s }}</span></td>
+              <td><span class="mu-rk" data-top="{{ r.yTop }}" data-none="{{ r.yNone }}">{{ r.y }}</span></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="cs-fig">
+      <p class="t-label">Top albums on Spotify</p>
+      <ol class="mu-sleeves">
+        <sc-for list="{{ albums }}" as="a" hint-placeholder-count="5">
+          <li style="z-index: {{ a.z }}"><button class="mu-sleeve" type="button" aria-pressed="{{ a.on }}" data-out="{{ a.out }}" onClick="{{ a.pick }}" onMouseEnter="{{ a.enter }}" onMouseLeave="{{ a.leave }}" onFocus="{{ a.enter }}" onBlur="{{ a.leave }}" aria-label="{{ a.aria }}" style="--sb: {{ a.bg }}; --sf: {{ a.fg }}; --art: {{ a.art }}">
+            <span class="mu-sleeve__v" aria-hidden="true" style="animation-name: {{ a.anim }}"></span>
+            <span class="mu-sleeve__f"><small>No. {{ a.rank }}</small><b>{{ a.name }}</b></span>
+          </button></li>
+        </sc-for>
+      </ol>
+      <p class="t-cap cs-fig__cap">Hover or tap a sleeve to pull the record out.</p>
+    </figure>
+
+    <div class="cs-text tl-x">
+      <p class="t-label cs-text__label">Right now</p>
+      <h3 class="t-h cs-text__h">For what I’m playing today, there’s a thing I built.</h3>
+      <p class="t-body cs-text__b"><a class="link-u" href="https://now-playing.balogunoluwasogo.com/" target="_blank" rel="noopener">Spotify Now Playing ↗</a> shows my current track, live. It has nothing to do with these Wrapped numbers. It’s in <a class="link-u" href="#built">chapter 05</a>.</p>
+    </div>
+  </div>
+
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#watching" style="--c: #1531F5"><span class="cs-foot__dot" aria-hidden="true"></span>Watching</a>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5750}}'>
+class Component extends DCLogic {
+  copyLink(id) {
+    const url = location.href.split('#')[0] + '#' + id;
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); };
+    try { navigator.clipboard.writeText(url).then(done, done); } catch (e) { done(); }
+  }
+  reduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  componentDidMount() {
+    const start = () => {
+      if (this.started) return; this.started = true;
+      if (this.reduced()) { this.setState({ count: 35865, lit: true }); return; }
+      this.setState({ lit: true });
+      const t0 = performance.now(), dur = 1500;
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        this.setState({ count: Math.round(35865 * e) });
+        if (p < 1) this.raf = requestAnimationFrame(step);
+      };
+      this.raf = requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window && this.heroEl) {
+      this.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { start(); this.io.disconnect(); } }, { threshold: 0.35 });
+      this.io.observe(this.heroEl);
+    } else start();
+  }
+  componentWillUnmount() { clearTimeout(this.ct); if (this.io) this.io.disconnect(); if (this.raf) cancelAnimationFrame(this.raf); }
+  angleFrom(e) {
+    const r = this.ttEl.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    let a = Math.atan2(dx, -dy) * 180 / Math.PI;
+    return (a + 360) % 360;
+  }
+  renderVals() {
+    const s = this.state || {};
+    if (!this.setHero) this.setHero = (el) => { this.heroEl = el; };
+    if (!this.setTT) this.setTT = (el) => { this.ttEl = el; };
+    const platform = s.platform || 'spotify';
+    let list = s.list || 'artists';
+    if (platform === 'ytm' && list === 'albums') list = 'artists';
+    const idx = s.idx || 0;
+    const n = s.n || 0;
+    const D = {
+      spotify: {
+        artists: [
+          { name: 'Asake', by: '', meta: '4,350 minutes · top 0.5% of listeners' },
+          { name: 'BNXN', by: '', meta: '' }, { name: 'Seyi Vibez', by: '', meta: '' },
+          { name: 'Omah Lay', by: '', meta: '' }, { name: 'Victony', by: '', meta: '' }
+        ],
+        songs: [
+          { name: 'Back Outside', by: 'BNXN, Sarz', meta: '157 plays' },
+          { name: 'Ordinary Things', by: 'Victony', meta: '' },
+          { name: 'Jogodo', by: 'Wizkid, Asake', meta: '' },
+          { name: 'Tornado', by: 'Ayra Starr', meta: '' },
+          { name: 'WORSHIP', by: 'Asake, DJ Snake', meta: '' }
+        ],
+        albums: [
+          { name: 'M$NEY', by: '', meta: '' }, { name: 'CLARITY OF MIND', by: '', meta: '' },
+          { name: 'M$NEY Live in London', by: '', meta: '' }, { name: 'Work of Art', by: '', meta: '' },
+          { name: 'Starrgirl', by: '', meta: '' }
+        ]
+      },
+      ytm: {
+        artists: [
+          { name: 'Asake', by: '', meta: '210 minutes · played on 23 days · moved up' },
+          { name: 'BNXN fka Buju', by: '', meta: 'Moved down' }, { name: 'Omah Lay', by: '', meta: '' },
+          { name: 'Victony', by: '', meta: '' }, { name: 'Ayra Starr', by: '', meta: '' }
+        ],
+        songs: [
+          { name: 'COPING MECHANISM', by: 'Omah Lay and ELMAH', meta: '34 minutes' },
+          { name: 'Aimoye', by: 'Kayode', meta: '' },
+          { name: 'WORSHIP', by: 'Asake and DJ Snake', meta: '' },
+          { name: 'Fi Kan We Kan', by: 'BNXN and Rema', meta: '' },
+          { name: 'Buju - Italy (Refix) ft Blaq Diamond', by: 'BNXN fka Buju', meta: '' }
+        ]
+      }
+    };
+    const AM = {
+      'Asake': 'https://music.apple.com/us/artist/asake/1436064480',
+      'Ordinary Things': 'https://music.apple.com/us/album/ordinary-things/1851616439?i=1851616770',
+      'Jogodo': 'https://music.apple.com/us/album/jogodo/1867908237?i=1867908454',
+      'Tornado': 'https://music.apple.com/us/album/tornado/6774511484?i=6774511486',
+      'WORSHIP': 'https://music.apple.com/us/album/worship/1882144646?i=1882144650',
+      'COPING MECHANISM': 'https://music.apple.com/us/album/coping-mechanism/1880890112?i=1880890120',
+      'Fi Kan We Kan': 'https://music.apple.com/us/album/fi-kan-we-kan/1769509835?i=1769509836'
+    };
+    const COL = {
+      'Asake': '#FF6A2A', 'BNXN': '#E8C34A', 'BNXN fka Buju': '#E8C34A', 'Seyi Vibez': '#8FDCBE', 'Omah Lay': '#A9B8FF', 'Victony': '#FF9BB3', 'Ayra Starr': '#FFB8C8',
+      'Back Outside': '#E8C34A', 'Ordinary Things': '#D9B8A8', 'Jogodo': '#8FDCBE', 'Tornado': '#A9B8FF', 'WORSHIP': '#FF6A2A',
+      'COPING MECHANISM': '#A9B8FF', 'Aimoye': '#8FDCBE', 'Fi Kan We Kan': '#E8C34A', 'Buju - Italy (Refix) ft Blaq Diamond': '#FF9BB3',
+      'M$NEY': '#FF6A2A', 'CLARITY OF MIND': '#F7E6DA', 'M$NEY Live in London': '#FF9A6B', 'Work of Art': '#D9B8A8', 'Starrgirl': '#FFB8C8'
+    };
+    const q = (r) => (r.name + ' ' + (r.by || '')).replace(/ and | ft /g, ' ').trim();
+    const appleFor = (r) => AM[r.name] || ('https://music.apple.com/us/search?term=' + encodeURIComponent(q(r)));
+    const spotifyFor = (r) => 'https://open.spotify.com/search/' + encodeURIComponent(q(r));
+    const ytmFor = (r) => 'https://music.youtube.com/search?q=' + encodeURIComponent(q(r));
+    const ALT = ['#2A1A4A', '#0E3B3A', '#4A1219', '#3A2A10', '#1A2A4A', '#3B0E2E'];
+    const artFor = (r, i) => { const c = COL[r.name] || '#FF6A2A'; const c2 = ALT[(i + r.name.length) % ALT.length]; return 'radial-gradient(circle at 28% 30%, ' + c + ' 0, transparent 58%), radial-gradient(circle at 76% 72%, ' + c2 + ' 0, transparent 62%), linear-gradient(135deg, ' + c2 + ', #120B09)'; };
+    const linksFor = (r) => { const sp = { label: 'Open in Spotify', href: spotifyFor(r) }, yt = { label: 'Open in YouTube Music', href: ytmFor(r) }, am = { label: 'Apple Music', href: appleFor(r) }; return platform === 'ytm' ? [yt, sp] : [sp, yt]; };
+    const rows = D[platform][list];
+    const cur = rows[idx];
+    const names = { artists: 'Artists', songs: 'Songs', albums: 'Albums' };
+    const keys = platform === 'spotify' ? ['artists', 'songs', 'albums'] : ['artists', 'songs'];
+    const set = (patch) => this.setState(Object.assign({ n: n + 1 }, patch));
+    const unit = s.unit || 'min';
+    const count = typeof s.count === 'number' ? s.count : 0;
+    const big = unit === 'min' ? { v: count.toLocaleString('en-US'), u: 'minutes on Spotify' }
+      : unit === 'h' ? { v: '597h 45m', u: 'hours and minutes on Spotify' }
+      : { v: '24d 21h 45m', u: 'days, hours and minutes, back to back' };
+    const facts = platform === 'spotify'
+      ? [{ v: '234', l: 'genres' }, { v: '300', l: 'artists played for the first time' }, { v: '1,327', l: 'artists in total' }, { v: '3,389', l: 'songs' }, { v: '20', l: 'Spotify’s guess at my listening age' }]
+      : [{ v: '1,755', l: 'minutes, or 29h 15m' }, { v: '216', l: 'artists' }, { v: '3 days', l: 'longest streak' }, { v: '23', l: 'days I played Asake' }];
+    const gc = ['#111110', '#65635D', '#95979B', '#B5B2AA', '#D9D7D0', '#ECEBE6'];
+    const gsel = typeof s.g === 'number' ? s.g : 0;
+    const G = [['Afrobeats', 62], ['Nigerian Street Music', 9], ['Hip hop', 5], ['Pop', 4], ['Afroswing', 4], ['Everything else', 16]];
+    const cmp = [['Asake', 1, 1], ['BNXN', 2, 2], ['Seyi Vibez', 3, 0], ['Omah Lay', 4, 3], ['Victony', 5, 4], ['Ayra Starr', 0, 5]]
+      .map(([name, sp, yt]) => ({ name, s: sp || '—', y: yt || '—', sTop: sp > 0 && sp <= 2, yTop: yt > 0 && yt <= 2, sNone: !sp, yNone: !yt }));
+    const AS = [['#FF6A2A', '#22090C'], ['#F7E6DA', '#22090C'], ['#4A1219', '#F7E6DA'], ['#C98B74', '#22090C'], ['#FFB8C8', '#22090C']];
+    const rot = s.dragging && typeof s.dragRot === 'number' ? s.dragRot : idx * 72;
+    const ASK = [['M$NEY', '#FF6A2A'], ['WORSHIP', '#FF8F3F'], ['Jogodo', '#E8552A'], ['Work of Art', '#FFB15C'], ['M$NEY Live in London', '#D9471F']];
+    const OTH = [['Back Outside', 'BNXN, Sarz', '#8C6F2E'], ['Fi Kan We Kan', 'BNXN, Rema', '#6F5A2A'], ['Ordinary Things', 'Victony', '#7A5A55'],
+      ['Tornado', 'Ayra Starr', '#6E5A7E'], ['Starrgirl', 'Ayra Starr', '#8A5A6A'], ['CLARITY OF MIND', 'Omah Lay', '#4E5A7A'],
+      ['COPING MECHANISM', 'Omah Lay, ELMAH', '#3E4A6A'], ['Blacka Rhythm', 'Seyi Vibez', '#3F6A5C'], ['Aimoye', 'Kayode', '#556B4A']];
+    const flips = s.flips || {};
+    const lit = !!s.lit;
+    const pick = (i) => {
+      const f = flips[i] || 0;
+      if (i < 12) { const a = ASK[(i + f) % ASK.length]; return { name: a[0], by: 'Asake', bg: a[1], ring: 'rgba(34,9,12,.55)' }; }
+      const o = OTH[((i * 7) + f) % OTH.length]; return { name: o[0], by: o[1], bg: o[2], ring: 'rgba(247,230,218,.28)' };
+    };
+    const cells = Array.from({ length: 100 }, (_, i) => {
+      const it = pick(i);
+      const f = flips[i] || 0;
+      return {
+        i, on: i < 12,
+        bg: lit ? it.bg : 'rgba(247,230,218,.12)',
+        ring: lit ? it.ring : 'transparent',
+        anim: f === 0 ? 'none' : (f % 2 ? 'w-in-a' : 'w-in-b'),
+        flip: () => this.setState({ flips: Object.assign({}, flips, { [i]: f + 1 }), hov: i })
+      };
+    });
+    const hv = typeof s.hov === 'number' ? pick(s.hov) : null;
+    const cellCap = hv ? (s.hov < 12 ? 'Asake · ' : '') + hv.name + (s.hov < 12 ? '' : ' · ' + hv.by) : 'Hover the squares. Orange ones are Asake.';
+    return {
+      copy: () => this.copyLink('music'),
+      copyLabel: s.copied ? 'Link copied' : 'Copy link',
+      units: [['min', 'Minutes'], ['h', 'Hours'], ['d', 'Days']].map(([k, label]) => ({ label, on: k === unit, pick: () => this.setState({ unit: k, count: 35865 }) })),
+      bigValue: big.v, bigUnit: big.u,
+      lit: !!s.lit,
+      cells: cells,
+      cellCap: cellCap,
+      isSpotify: platform === 'spotify', isYtm: platform === 'ytm',
+      toSpotify: () => set({ platform: 'spotify', idx: 0 }),
+      toYtm: () => set({ platform: 'ytm', idx: 0 }),
+      platformName: platform === 'spotify' ? 'Spotify' : 'YouTube Music',
+      listName: names[list],
+      listAria: (platform === 'spotify' ? 'Spotify' : 'YouTube Music') + ' top ' + names[list].toLowerCase(),
+      tabs: keys.map((k) => ({ label: names[k], on: k === list, pick: () => set({ list: k, idx: 0 }) })),
+      rank: idx + 1, rankPad: '0' + (idx + 1),
+      current: { name: cur.name, by: cur.by, hasBy: !!cur.by, meta: cur.meta, color: COL[cur.name] || '#FF6A2A', apple: appleFor(cur), spotify: spotifyFor(cur), links: linksFor(cur), art: artFor(cur, idx) },
+      drop: n === 0 ? 'none' : (n % 2 ? 'mu-drop-a' : 'mu-drop-b'),
+      valueText: 'Number ' + (idx + 1) + ': ' + cur.name,
+      rot, dragging: !!s.dragging,
+      ticks: [0, 1, 2, 3, 4].map((i) => ({ n: i + 1, a: i * 72, on: i === idx })),
+      down: (e) => { if (!this.ttEl) return; try { this.ttEl.setPointerCapture(e.pointerId); } catch (x) {} const a = this.angleFrom(e); this.setState({ dragging: true, dragRot: a }); },
+      move: (e) => { if (!s.dragging || !this.ttEl) return; const a = this.angleFrom(e); const i = Math.round(a / 72) % 5; const patch = { dragRot: a }; if (i !== idx) { patch.idx = i; } this.setState(patch); },
+      up: () => { if (s.dragging) this.setState({ dragging: false }); },
+      anim: n % 2 ? 'w-in-a' : 'w-in-b',
+      scrub: (e) => { const v = parseInt(e.target.value, 10) - 1; if (v !== idx) set({ idx: v }); },
+      items: rows.map((r, i) => ({ rank: i + 1, name: r.name, by: r.by, color: COL[r.name] || '#FF6A2A', on: i === idx, pick: () => set({ idx: i }) })),
+      facts,
+      genre: { name: G[gsel][0], pct: G[gsel][1] },
+      genres: G.map(([name, pct], i) => ({ pct, color: gc[i], on: i === gsel, aria: name + ', ' + pct + '%', pick: () => { if (gsel !== i) this.setState({ g: i }); } })),
+      compare: cmp,
+      albums: D.spotify.albums.map((a, i) => ({
+        name: a.name, rank: i + 1, bg: AS[i][0], fg: AS[i][1], art: artFor(a, i + 2), on: s.album === i,
+        out: s.sl === i || s.album === i,
+        anim: (s.sl === i || s.album === i) ? 'mu-pull' : (s.tuck === i ? 'mu-tuck' : 'none'),
+        z: (s.sl === i || s.album === i || s.tuck === i) ? 3 : 1,
+        aria: 'Number ' + (i + 1) + ': ' + a.name,
+        enter: () => { if (s.sl !== i) this.setState({ sl: i, tuck: s.tuck === i ? -1 : s.tuck }); },
+        leave: () => { if (s.sl === i && s.album !== i) this.setState({ sl: -1, tuck: i }); },
+        pick: () => { const was = s.album === i; this.setState({ album: was ? -1 : i, sl: was ? -1 : i, tuck: was ? i : s.tuck }); }
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

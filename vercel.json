@@ -6,6 +6,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/((?!assets/|2026).*)", "has": [{ "type": "host", "value": "2026.balogunoluwasogo.com" }], "destination": "/2026/$1" }
+  ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",

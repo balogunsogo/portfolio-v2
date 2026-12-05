@@ -220,6 +220,19 @@ Spec and visual references: `docs/handoff/writing/README.md` and `reference/`. T
 - **Fifth essay’s code:** `src/ts/posts/metrics/` and `src/scss/posts/_metrics.scss` (under `.mx-essay`), loaded only by that essay. Four figures built on JobTrackr’s Insights components at `81be301`, with the 30 November 2026 snapshot: the Overview (range toggle), the Activation card (guided reading, labelled what-if), the extraction ladder (74 / 66 / 59 / 53, Time saved not measured) and Discover (tabbed notes with rings). Definition tooltips port JobTrackr’s `MetricDefinition`. They send, store and record nothing.
 - **Data rule:** the fifth essay’s numbers are a dated snapshot. Never present them as current, and never add metrics beyond spec §4 without the author’s approval.
 
+## 2026 experience (`/2026`, served at 2026.balogunoluwasogo.com)
+
+Spec and references: `docs/handoff/2026-wrapped/` (the `reference/canvas/*.dc.html` files are the source of truth for words, data and interaction; `wrapped.reference.css` for styles; `screens/` for renders at 1440 and 390).
+
+- **Files:** `src/2026/index.html`, `src/scss/2026.scss` with `src/scss/2026/` partials, `src/ts/2026/` (`main.ts`, `config.ts`, `content.ts`, `ui.ts` and one controller per chapter) and `src/assets/2026/`. The page loads only `2026.css`, never `main.css`, and existing pages never load the 2026 files. The one shared-file change is its `sassArgs` entry in `scripts/shared.mjs`.
+- **Content:** every word, number and date lives in `content.ts`. The section markup in `index.html` is a prerender of each controller's `markup()`, so the page reads fully without JS. Each section's `data-gen` is a hash of that markup; at boot `mount()` re-renders a section whose hash differs, so `content.ts` stays authoritative. After changing copy or markup, regenerate the static copy so the no-JS page matches.
+- **Dates:** `config.ts` holds `status` (`draft` | `live`), `asOf` (the snapshot date, shown as "Numbers as of …" only when set) and `recapDate` (adds "This recap" to the calendar). Hardcode no snapshot or publish date anywhere else.
+- **Hosting:** `vercel.json` rewrites every path on the host `2026.balogunoluwasogo.com` (except `/assets/` and `/2026`) to `/2026/$1`. The canonical is `https://2026.balogunoluwasogo.com/`.
+- **Draft:** the page carries a static `<meta name="robots" content="noindex" data-draft>`, is linked from nowhere on the main site and is left out of the sitemap because it is noindex. To launch: set `status: 'live'`, delete the static meta, and teach `scripts/discovery.mjs` to accept the subdomain canonical, which it currently rejects for indexable pages.
+- **Scoped design-rule exceptions (this page only):** chapter palettes and dark panels (tokens in `src/scss/2026/_tokens.scss`); hairline rules and borders on lists, tables, panels and footers; the calendar's selection ring and event dots; round pill buttons; and illustrative decoration (the film strip, vinyl records and sleeves, TV static, Rabbit-holes wires, run route). The canvas's ranks ("01", "No. 1") are kept as data. No italics, no list numbers, no "CH 0x" labels and no research section.
+- **Behaviour:** hover reveals also open on tap and keyboard focus. Film and Fitness viewers trap focus, close on Escape and scrim, return focus and lock scroll. Reduced motion removes the motion in README §5. Mobile tap targets are 44px or more, except links inside sentences.
+- **Media:** the Fitness media are placeholders. Add files under `src/assets/2026/fitness/` (WebP images, `.mp4` video with a poster) and set `src`/`poster`/`alt` on the item in `content.ts`. Nothing is fetched from third parties except the site-wide Google tag the build injects.
+
 ## Open items
 
 None right now.

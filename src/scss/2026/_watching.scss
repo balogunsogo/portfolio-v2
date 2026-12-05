@@ -1,0 +1,76 @@
+// 02 · Watching. The TV static and scan lines are decoration exceptions.
+
+@use 'sass:map';
+@use 'tokens' as *;
+
+.wa {
+  --pbg: #{map.get($watching, panel)}; --pfg: #{map.get($watching, fg)}; --accent: #{map.get($watching, accent)};
+  --tab-on: #{map.get($watching, tab-on)}; --tab-off: #{map.get($watching, tab-off)};
+  --btn-h: #{map.get($watching, btn-h)}; --btn-hc: #{map.get($watching, btn-hc)}; --pmuted: #{map.get($watching, muted)};
+}
+.wa-tv { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; }
+.wa-screen { grid-column: 1 / span 8; position: relative; min-height: 440px; background: map.get($watching, screen); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.wa-screen::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 4px); pointer-events: none; }
+.wa-static { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .18) 0 2px, transparent 2px 5px), repeating-linear-gradient(0deg, rgba(255, 255, 255, .12) 0 1px, transparent 1px 3px); opacity: 0; animation-duration: .35s; animation-timing-function: steps(4); animation-fill-mode: both; z-index: 2; }
+.wa-static[data-flash='a'] { animation-name: wa-st-a; }
+.wa-static[data-flash='b'] { animation-name: wa-st-b; }
+@keyframes wa-st-a { 0% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes wa-st-b { 0% { opacity: .9; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wa-static { display: none; } }
+.wa-screen__in { position: relative; z-index: 1; }
+.wa-show { display: flex; flex-direction: column; gap: 24px; }
+.wa-slot-video { aspect-ratio: 16 / 9; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); display: grid; place-items: center; text-align: center; padding: 24px; }
+.cs-panel .wa-slot-video__text { color: map.get($watching, muted); max-width: 30ch; }
+.wa-name { font-weight: 500; font-size: clamp(3rem, 6.4vw, 6.5rem); line-height: .9; letter-spacing: -.045em; text-wrap: balance; }
+.wa-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: .9375rem; color: map.get($watching, screen); background: var(--accent); padding: 6px 12px; border-radius: 999px; }
+.wa-open { margin-top: 20px; }
+.w-root .wa-open a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; min-height: 44px; align-items: center; }
+.wa-remote { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 12px; }
+.wa-remote__btns { display: flex; gap: 8px; align-items: center; }
+.wa-chlist { border-top: 1px solid rgba(255, 255, 255, .22); }
+.wa-chlist button { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: baseline; width: 100%; text-align: left; min-height: 56px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .22); font-size: 1.25rem; letter-spacing: -.01em; color: map.get($watching, tab-off); transition: color .2s, padding .35s var(--ease); }
+.wa-chlist button:hover, .wa-chlist button[aria-pressed='true'] { color: #ffffff; padding-left: 8px; }
+
+.wa-ticker { overflow: hidden; padding: 20px 0; border-block: 1px solid var(--line); }
+.wa-ticker__in { display: flex; gap: 48px; width: max-content; animation: wa-tick 40s linear infinite; }
+.wa-ticker:hover .wa-ticker__in { animation-play-state: paused; }
+.wa-ticker span { display: inline-flex; align-items: center; gap: 48px; font-weight: 500; font-size: clamp(1.75rem, 3vw, 3rem); letter-spacing: -.025em; white-space: nowrap; }
+.wa-ticker span::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: map.get($watching, panel); }
+@keyframes wa-tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .wa-ticker__in { animation: none; flex-wrap: wrap; width: auto; gap: 8px 32px; }
+  .wa-ticker span { white-space: normal; }
+  .wa-dup { display: none !important; }
+}
+
+.wa-era { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 24px; align-items: end; }
+.wa-era__t { grid-column: 1 / span 7; }
+.wa-era__title { font-weight: 500; font-size: clamp(3rem, 6vw, 6rem); line-height: .9; letter-spacing: -.045em; margin-top: 12px; }
+.wa-era__l { grid-column: 9 / span 4; }
+.wa-era__l li { font-size: 1.25rem; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+.wa-range { margin-top: 8px; }
+.wa-range__input { accent-color: map.get($watching, panel); }
+.wa-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.wa-m { display: grid; place-items: center; min-height: 44px; font-size: .875rem; color: var(--faint); border-top: 2px solid var(--line2); transition: color .2s, border-color .2s; }
+.wa-m[data-era='true'] { color: var(--muted); border-color: map.get($watching, tab-off); }
+.wa-m[data-on='true'] { color: var(--ink); border-color: map.get($watching, panel); }
+
+.wa-day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.wa-slot { border-top: 1px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.wa-slot[data-now='true'] { border-top-color: map.get($watching, panel); }
+.wa-slot__head { display: flex; justify-content: space-between; }
+.wa-slot__text { font-size: 1.75rem; letter-spacing: -.02em; }
+
+.wa-quiz { row-gap: 48px; }
+.wa-quiz__q { grid-column: span 6; display: flex; flex-direction: column; gap: 16px; }
+.wa-quiz__q .wa-quiz__opt { background: transparent; color: var(--ink); border-color: var(--ink); }
+.wa-quiz__q .wa-quiz__opt[data-state='right'] { background: map.get($watching, panel); color: #ffffff; border-color: map.get($watching, panel); }
+.wa-quiz__q .wa-quiz__opt[data-state='wrong'] { color: #95979b; border-color: #d9d7d0; }
+.wa-quiz__q .wa-quiz__opt[data-state='other'] { color: #b5b2aa; border-color: #ecebe6; }
+
+@media (max-width: #{$bp-desktop - 1px}) {
+  .wa-screen, .wa-remote, .wa-era__t, .wa-era__l { grid-column: 1 / -1; }
+  .wa-screen { min-height: 320px; }
+  .wa-day { grid-template-columns: minmax(0, 1fr); }
+  .wa-months { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>03 Film &amp; TV — 2026, in retrospect</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0}
+</style>
+</helmet>
+<section id="screen" class="w-root cs sc" aria-labelledby="screen-title" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8">
+  <div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker">
+        
+        <button class="copy-btn" type="button" onClick="{{ copy }}"><span aria-live="polite">{{ copyLabel }}</span></button>
+      </div>
+      <h2 class="t-display" id="screen-title">Film &amp; TV</h2>
+      <p class="t-sub">A little anime, a lot of sci-fi, and apparently quite a few people making questionable decisions.</p>
+    </div>
+    <dl class="cs-meta">
+      <div><dt>Sources</dt><dd>Netflix, my media library</dd></div>
+      <div><dt>Titles</dt><dd>{{ total }}</dd></div>
+      <div><dt>Most watched</dt><dd>Solo Leveling</dd></div>
+      <div><dt>Still going</dt><dd>The Mentalist, The Gentlemen</dd></div>
+    </dl>
+  </div>
+
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="sc-marquee" aria-live="polite">
+          <p class="sc-now">Now showing · {{ sel.tagName }}</p>
+          <div style="aspect-ratio: 16 / 9; max-width: 820px; margin: 24px auto 0; background: #000; box-shadow: 0 0 0 1px rgba(246,196,74,.35), 0 30px 80px rgba(246,196,74,.12); display: grid; place-items: center; padding: 24px">
+            <p style="font-size: 1rem; color: #ABA396; max-width: 32ch">The official trailer for {{ sel.title }} plays here on the live site</p>
+          </div>
+          <p class="sc-title" data-rolling="{{ rolling }}">{{ sel.title }}</p>
+          <div class="sc-src">
+            <sc-for list="{{ sel.sources }}" as="src" hint-placeholder-count="1"><span>{{ src }}</span></sc-for>
+          </div>
+          <a class="sc-trailer" href="{{ sel.trailer }}" target="_blank" rel="noopener">Find the trailer on YouTube ↗</a>
+        </div>
+
+        <div class="sc-bar">
+          <div class="tabs" role="group" aria-label="Filter by genre">
+            <sc-for list="{{ tagChips }}" as="t" hint-placeholder-count="6">
+              <button class="tab" type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }} <small>{{ t.count }}</small></button>
+            </sc-for>
+          </div>
+          <div class="tabs" role="group" aria-label="Filter by source">
+            <sc-for list="{{ srcChips }}" as="t" hint-placeholder-count="3">
+              <button class="tab" type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <ul class="sc-shelf" ref="{{ setShelf }}" aria-label="Titles. Open one for details.">
+          <sc-for list="{{ shown }}" as="p" hint-placeholder-count="8">
+            <li style="display: contents">
+              <button class="sc-poster" type="button" data-tag="{{ p.tag }}" aria-pressed="{{ p.on }}" aria-haspopup="dialog" onClick="{{ p.open }}">
+                <b>{{ p.title }}</b>
+                <span class="sc-g">{{ p.tagShort }}</span>
+              </button>
+            </li>
+          </sc-for>
+        </ul>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid rgba(244,237,225,.12)">
+          <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+            <button class="btn" type="button" onClick="{{ shuffle }}" disabled="{{ rolling }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+              Pick one for me
+            </button>
+            <span class="t-label" aria-live="polite">{{ shownCount }} of {{ total }} · tap a poster for details</span>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button class="ibtn" type="button" onClick="{{ left }}" aria-label="Scroll shelf left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button class="ibtn" type="button" onClick="{{ right }}" aria-label="Scroll shelf right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+
+        <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="sc-modal" onClick="{{ backdrop }}">
+            <div class="sc-dlg" role="dialog" aria-modal="true" aria-labelledby="sc-dlg-title" tabindex="-1" ref="{{ setDlg }}" onKeyDown="{{ dlgKeys }}">
+              <button class="ibtn sc-dlg__close" type="button" onClick="{{ closeModal }}" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg></button>
+              <div class="sc-poster sc-big w-swap" data-tag="{{ md.tag }}" style="animation-name: {{ mdAnim }}" aria-hidden="true">
+                <b>{{ md.title }}</b>
+                <span class="sc-g">{{ md.tagName }}</span>
+              </div>
+              <div class="sc-dlg__body">
+                <div class="w-swap" style="animation-name: {{ mdAnim }}; display: flex; flex-direction: column; gap: 20px">
+                  <div class="sc-dlg__kick">
+                    <sc-for list="{{ md.sources }}" as="src" hint-placeholder-count="1"><span>{{ src }}</span></sc-for>
+                  </div>
+                  <h3 class="sc-dlg__t" id="sc-dlg-title">{{ md.title }}</h3>
+                  <p class="sc-dlg__p">{{ md.blurb }}</p>
+                  <div>
+                    <p class="sc-dlg__h">Where to watch</p>
+                    <sc-if value="{{ md.hasWatch }}" hint-placeholder-val="{{ true }}">
+                      <div class="sc-watch" style="margin-top: 12px">
+                        <sc-for list="{{ md.watch }}" as="w" hint-placeholder-count="1">
+                          <a href="{{ w.href }}" target="_blank" rel="noopener">{{ w.label }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <p class="t-label" style="margin-top: 10px; color: #ABA396">{{ md.watchNote }}</p>
+                  </div>
+                </div>
+                <div class="sc-dlg__nav">
+                  <button type="button" onClick="{{ mdPrev }}"><small>Previous</small><b>← {{ md.prevTitle }}</b></button>
+                  <span class="sc-dlg__count">{{ md.pos }} of {{ md.len }}</span>
+                  <button type="button" onClick="{{ mdNext }}"><small>Next</small><b>{{ md.nextTitle }} →</b></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+      <p class="t-cap cs-fig__cap">Library snapshots from December, not a full watch history. “No. 3” is third by most watched in my library. Genre tags are mine.</p>
+    </figure>
+
+    <div class="cs-text tl-x">
+      <p class="t-label cs-text__label">Reading the shelf</p>
+      <h3 class="t-h cs-text__h">Sci-fi wins, if you don’t count “everything else.”</h3>
+      <p class="t-body cs-text__b">Eight sci-fi titles, seven anime and animation, seven about crime or money.&nbsp;</p>
+    </div>
+  </div>
+
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#fitness" style="--c: #D23A22"><span class="cs-foot__dot" aria-hidden="true"></span>Fitness &amp; sports</a>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2550}}'>
+class Component extends DCLogic {
+  copyLink(id) {
+    const url = location.href.split('#')[0] + '#' + id;
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); };
+    try { navigator.clipboard.writeText(url).then(done, done); } catch (e) { done(); }
+  }
+  componentWillUnmount() { clearTimeout(this.ct); clearInterval(this.roll); this.lock(false); }
+  titles() {
+    if (this._t) return this._t;
+    const lib = [
+      ['Solo Leveling', 'anime'], ['Jujutsu Kaisen', 'anime'], ['Severance', 'scifi'], ['Dark Matter', 'scifi'],
+      ['Common Side Effects', 'anime'], ['Atlanta', 'other'], ['Wonder Man', 'heroes'], ['Agatha All Along', 'heroes'],
+      ['A Knight of the Seven Kingdoms', 'other'], ['Daredevil: Born Again', 'heroes'], ['The Boys', 'heroes'], ['The Gorge', 'scifi'],
+      ['Mortal Kombat II', 'other'], ['The Wild Robot', 'anime'], ['Crime 101', 'crime'], ['Margin Call', 'crime'],
+      ['Project Hail Mary', 'scifi'], ['The Gentlemen', 'crime'], ['F1: The Movie', 'other'], ['Dune: Part Two', 'scifi'],
+      ['Star Wars: The Mandalorian and Grogu', 'scifi'], ['Marty Supreme', 'other'], ['Obsession', 'other'], ['The Big Short', 'crime'],
+      ['Wolfs', 'crime'], ['Dune', 'scifi'], ['The Summit of the Gods', 'anime'], ['Jerry Maguire', 'other']
+    ];
+    const nf = [
+      ['The Mentalist', 'crime', 'Netflix · continue watching'], ['The Gentlemen', 'crime', 'Netflix · continue watching'],
+      ['Jujutsu Kaisen', 'anime', 'Netflix · liked'], ['GOAT', 'other', 'Netflix · liked'], ['Swapped', 'other', 'Netflix · liked'],
+      ['Furiosa: A Mad Max Saga', 'scifi', 'Netflix · liked'], ['Troll 2', 'other', 'Netflix · liked'], ['War Machine', 'other', 'Netflix · liked'],
+      ['His & Hers', 'other', 'Netflix · liked'], ['Splinter Cell: Deathwatch', 'anime', 'Netflix · liked'], ['Vinland Saga', 'anime', 'Netflix · liked'],
+      ['No Country for Old Men', 'crime', 'Netflix · liked'], ['The Diplomat', 'other', 'Netflix · liked']
+    ];
+    const map = new Map();
+    lib.forEach(([title, tag], i) => map.set(title, { title, tag, sources: ['Library · No. ' + (i + 1)], rank: i + 1, lib: true, nf: false }));
+    nf.forEach(([title, tag, src]) => {
+      const t = map.get(title);
+      if (t) { t.sources.push(src); t.nf = true; } else map.set(title, { title, tag, sources: [src], rank: 0, lib: false, nf: true });
+    });
+    this._t = Array.from(map.values());
+    return this._t;
+  }
+  componentDidUpdate() {
+    const s = this.state || {};
+    if (s.md && this.dlg && !this.focused) { this.focused = true; try { this.dlg.focus(); } catch (e) {} }
+    if (!s.md) this.focused = false;
+  }
+  lock(on) { try { document.documentElement.style.overflow = on ? 'hidden' : ''; } catch (e) {} }
+  renderVals() {
+    const s = this.state || {};
+    const tag = s.tag || 'all';
+    const src = s.src || 'all';
+    if (!this.setShelf) this.setShelf = (el) => { this.shelf = el; };
+    if (!this.setDlg) this.setDlg = (el) => { this.dlg = el; };
+    const BL = {"Solo Leveling": "The weakest hunter in a world of monster-filled dungeons gets a second chance, and a way to level up nobody else has.", "Jujutsu Kaisen": "A high-schooler swallows a cursed finger to save his friends and ends up training with jujutsu sorcerers.", "Severance": "Office workers have their work memories surgically split from their personal lives. Then they start asking questions.", "Dark Matter": "A physicist is abducted into an alternate version of his own life and has to find his way back.", "Common Side Effects": "Two old classmates find a mushroom that might cure anything, and quickly learn who doesn’t want it found.", "Atlanta": "Earn tries to manage his cousin’s rising rap career in Atlanta, one strange episode at a time.", "Wonder Man": "An aspiring actor goes after the lead in a remake of a superhero film.", "Agatha All Along": "Agatha Harkness pulls together a coven of witches to walk the Witches’ Road.", "A Knight of the Seven Kingdoms": "A hedge knight and his young squire, a century before Game of Thrones.", "Daredevil: Born Again": "Matt Murdock, back in Hell’s Kitchen, with Wilson Fisk now running for (and running) New York.", "The Boys": "A group of vigilantes takes on superheroes who abuse their power.", "The Gorge": "Two elite snipers guard opposite sides of a mysterious gorge, and what lives inside it.", "Mortal Kombat II": "The fighters return to the tournament that decides the fate of Earthrealm.", "The Wild Robot": "A robot stranded on a wild island learns to survive, and raises an orphaned gosling.", "Crime 101": "A jewel thief working the Pacific Coast Highway, and the detective closing in.", "Margin Call": "Twenty-four hours inside an investment bank on the eve of the 2008 financial crisis.", "Project Hail Mary": "A science teacher wakes up alone on a spaceship with a mission to save Earth, and no memory of how he got there.", "The Gentlemen": "An aristocrat inherits the family estate and finds it sits on top of a cannabis empire.", "F1: The Movie": "A veteran driver returns to Formula 1 to mentor a rookie on a struggling team.", "Dune: Part Two": "Paul Atreides joins the Fremen and sets out for revenge on the people who destroyed his family.", "Star Wars: The Mandalorian and Grogu": "Din Djarin and Grogu, on the big screen.", "Marty Supreme": "A table-tennis hustler in 1950s New York, chasing greatness at any cost.", "The Big Short": "A handful of outsiders bet against the housing market before the 2008 crash.", "Wolfs": "Two fixers get hired for the same job on the same night.", "Dune": "A young heir and his family take control of Arrakis, the most valuable and dangerous planet in the universe.", "The Summit of the Gods": "A photographer tracks a vanished climber obsessed with conquering Everest.", "Jerry Maguire": "A sports agent has a crisis of conscience and starts over with one client.", "The Mentalist": "A former fake psychic uses his eye for detail to help solve crimes.", "Furiosa: A Mad Max Saga": "The young Furiosa’s story, years before Fury Road.", "Splinter Cell: Deathwatch": "Sam Fisher, pulled back into one more mission.", "Vinland Saga": "A young Viking warrior lives for revenge, until he has to find something else to live for.", "No Country for Old Men": "A hunter finds a bag of drug money, and a killer comes looking for it.", "The Diplomat": "A career diplomat lands a high-profile post as the US ambassador to the UK, in the middle of an international crisis."};
+    const all = this.titles();
+    const names = { all: 'All', anime: 'Anime & animation', scifi: 'Sci-fi', heroes: 'Heroes', crime: 'Crime & money', other: 'Everything else' };
+    const shorts = { anime: 'Anime', scifi: 'Sci-fi', heroes: 'Heroes', crime: 'Crime', other: 'Other' };
+    const bySrc = all.filter((t) => src === 'all' || (src === 'netflix' ? t.nf : t.lib));
+    const shownRaw = bySrc.filter((t) => tag === 'all' || t.tag === tag);
+    const selTitle = s.rollTitle || s.sel || 'Solo Leveling';
+    const sel = all.find((t) => t.title === selTitle) || all[0];
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scroll = (dir) => { const el = this.shelf; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }); };
+    const reveal = (title) => {
+      const el = this.shelf; if (!el) return;
+      const i = shownRaw.findIndex((t) => t.title === title);
+      const node = el.children[i] && el.children[i].firstElementChild;
+      if (node) el.scrollTo({ left: node.offsetLeft - el.offsetLeft - 8, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const shuffle = () => {
+      const pool = shownRaw.length ? shownRaw : all;
+      const final = pool[Math.floor(Math.random() * pool.length)].title;
+      if (reduce) { this.setState({ sel: final }); reveal(final); return; }
+      let k = 0; clearInterval(this.roll);
+      this.setState({ rolling: true });
+      this.roll = setInterval(() => {
+        k++;
+        if (k > 12) { clearInterval(this.roll); this.setState({ rolling: false, rollTitle: null, sel: final }); reveal(final); return; }
+        this.setState({ rollTitle: pool[Math.floor(Math.random() * pool.length)].title });
+      }, 70);
+    };
+    const resetShelf = () => { if (this.shelf) this.shelf.scrollLeft = 0; };
+    const md = s.md || null;
+    const navList = shownRaw.some((t) => t.title === md) ? shownRaw : all;
+    const openMd = (title) => { this.lastFocus = document.activeElement; this.lock(true); this.setState({ sel: title, md: title, mn: (s.mn || 0) + 1 }); };
+    const closeMd = () => { this.lock(false); this.setState({ md: null }); const f = this.lastFocus; if (f && f.focus) setTimeout(() => { try { f.focus(); } catch (e) {} }, 0); };
+    const step = (d) => { const i = navList.findIndex((t) => t.title === md); const nx = navList[(i + d + navList.length) % navList.length]; this.setState({ md: nx.title, sel: nx.title, mn: (s.mn || 0) + 1 }); };
+    let mdView = { title: '', tag: 'other', tagName: '', sources: [], blurb: '', watch: [], hasWatch: false, watchNote: '', prevTitle: '', nextTitle: '', pos: 0, len: 0 };
+    if (md) {
+      const t = all.find((x) => x.title === md) || all[0];
+      const i = navList.findIndex((x) => x.title === t.title);
+      const watch = t.nf ? [{ label: 'Netflix', href: 'https://www.netflix.com/search?q=' + encodeURIComponent(t.title) }] : [];
+      mdView = {
+        title: t.title, tag: t.tag, tagName: names[t.tag], sources: t.sources,
+        blurb: BL[t.title] || 'A short synopsis loads from TMDB on the live site.',
+        watch, hasWatch: watch.length > 0,
+        watchNote: t.nf ? 'It’s on my Netflix. Every official option for Nigeria loads live on the site.' : 'Official streaming and rental options for Nigeria load live on the site.',
+        prevTitle: navList[(i - 1 + navList.length) % navList.length].title,
+        nextTitle: navList[(i + 1) % navList.length].title,
+        pos: i + 1, len: navList.length
+      };
+    }
+    return {
+      copy: () => this.copyLink('screen'),
+      copyLabel: s.copied ? 'Link copied' : 'Copy link',
+      sel: { title: sel.title, sources: sel.sources, tagName: names[sel.tag], trailer: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(sel.title + ' official trailer') },
+      rolling: !!s.rolling,
+      total: all.length,
+      shownCount: shownRaw.length,
+      shuffle,
+      tagChips: ['all', 'anime', 'scifi', 'heroes', 'crime', 'other'].map((k) => ({
+        label: names[k], on: k === tag, count: bySrc.filter((t) => k === 'all' || t.tag === k).length,
+        pick: () => { this.setState({ tag: k }); resetShelf(); }
+      })),
+      srcChips: [['all', 'Both'], ['netflix', 'Netflix'], ['library', 'Library']].map(([k, label]) => ({ label, on: k === src, pick: () => { this.setState({ src: k }); resetShelf(); } })),
+      shown: shownRaw.map((t) => ({ title: t.title, tag: t.tag, tagShort: shorts[t.tag], mark: t.rank ? 'No. ' + t.rank : 'Netflix', on: t.title === sel.title, pick: () => this.setState({ sel: t.title }), open: () => openMd(t.title) })),
+      modalOpen: !!md,
+      md: mdView,
+      mdAnim: (s.mn || 0) % 2 ? 'w-in-a' : 'w-in-b',
+      closeModal: closeMd,
+      backdrop: (e) => { if (e.target === e.currentTarget) closeMd(); },
+      dlgKeys: (e) => { if (e.key === 'Escape') { e.preventDefault(); closeMd(); } else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } },
+      mdPrev: () => step(-1),
+      mdNext: () => step(1),
+      left: () => scroll(-1),
+      right: () => scroll(1)
+    };
+  }
+}
+</script>
+</body>
+</html>

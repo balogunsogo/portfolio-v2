@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>09 Recap — 2026, in retrospect</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0}
+</style>
+</helmet>
+<section id="closing" class="w-root cs cl" aria-labelledby="close-title" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8">
+  <div class="cs-hero">
+    <div class="cs-hero__head">
+      
+      <h2 class="t-display" id="close-title">That’s the year, roughly.</h2>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <nav class="cl-index" aria-label="Recap by chapter">
+      <sc-for list="{{ recap }}" as="r" hint-placeholder-count="8">
+        <a class="cl-row" href="{{ r.href }}" style="--c: {{ r.c }}"><span class="v">{{ r.v }}</span><span class="l">{{ r.l }}</span></a>
+      </sc-for>
+    </nav>
+
+    <div class="cs-section">
+      <div class="cs-text">
+        <p class="t-label cs-text__label">Some dates worth keeping</p>
+        <h3 class="t-h cs-text__h">Selected, not everything.</h3>
+        <p class="t-body cs-text__b">Click a marked day, or a month with a dot, to read it.</p>
+      </div>
+      <div class="cl-cal">
+        <div class="cl-months">
+          <sc-for list="{{ months }}" as="m" hint-placeholder-count="12">
+            <div class="cl-month" data-on="{{ m.on }}">
+              <sc-if value="{{ m.hasEv }}">
+                <button class="cl-month__h" type="button" data-ev="true" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" aria-label="{{ m.label }}">{{ m.name }}</button>
+              </sc-if>
+              <sc-if value="{{ m.noEv }}">
+                <p class="cl-month__h">{{ m.name }}</p>
+              </sc-if>
+              <div class="cl-days">
+                <sc-for list="{{ wd }}" as="w" hint-placeholder-count="7">
+                  <span class="cl-wd" aria-hidden="true">{{ w }}</span>
+                </sc-for>
+                <sc-for list="{{ m.cells }}" as="c" hint-placeholder-count="35">
+                  <sc-if value="{{ c.isEv }}">
+                    <button class="cl-ev" type="button" data-k="{{ c.k }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" aria-label="{{ c.label }}">{{ c.d }}</button>
+                  </sc-if>
+                  <sc-if value="{{ c.plain }}">
+                    <span class="cl-day">{{ c.d }}</span>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div class="cl-detail">
+          <div class="cl-legend" aria-hidden="true">
+            <span class="cl-key">Date</span>
+            <span class="cl-key" data-k="hl">Highlight</span>
+            <span class="cl-key" data-k="post">Posted</span>
+            <span class="cl-key" data-k="month">Whole month</span>
+          </div>
+          <div class="cl-detail__in w-swap" style="animation-name: {{ anim2 }}" aria-live="polite">
+            <p class="cl-detail__date">{{ ev.date }}</p>
+            <p class="cl-detail__t">{{ ev.t }}</p>
+            <a class="cl-detail__link" href="{{ ev.href }}" target="{{ ev.target }}" rel="noopener"><span>{{ ev.go }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          </div>
+          <div class="cl-detail__nav">
+            <button class="ibtn" type="button" onClick="{{ evPrev }}" aria-label="Previous date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button class="ibtn" type="button" onClick="{{ evNext }}" aria-label="Next date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Start again</p>
+      <a class="cs-foot__link t-sub" href="#top" style="--c: #FF6A2A"><span class="cs-foot__dot" aria-hidden="true"></span>Back to the top ↑</a>
+    </div>
+    <div class="cs-foot__aside">
+      <p class="t-label">Lagos, Nigeria · {{ time }}</p>
+      <p class="cs-foot__links">
+        <a href="https://www.balogunoluwasogo.com" target="_blank" rel="noopener">Portfolio</a>
+        <a href="https://www.linkedin.com/in/sogobalogun/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/balogunsogo" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://contra.com/balogun_oluwasogo" target="_blank" rel="noopener">Contra</a>
+      </p>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.tick = () => { let t = ''; try { t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' }); } catch (e) {} if (!this.state || this.state.time !== t) this.setState({ time: t }); };
+    this.tick(); this.iv = setInterval(this.tick, 15000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tcardCopied); clearTimeout(this.tpageCopied); }
+  flash(key, text) {
+    const done = () => { this.setState({ [key]: true }); clearTimeout(this['t' + key]); this['t' + key] = setTimeout(() => this.setState({ [key]: false }), 2200); };
+    try { navigator.clipboard.writeText(text).then(done, done); } catch (e) { done(); }
+  }
+  renderVals() {
+    const s = this.state || {};
+    const ci = s.ci || 0;
+    const n = s.n || 0;
+    const base = location.href.split('#')[0];
+    const C = [
+      { label: 'Spotify', v: '35,865', l: 'minutes on Spotify this year.', bg: '#22090C', fg: '#F7E6DA', id: 'music' },
+      { label: 'Asake', v: '4,350', l: 'of those minutes were Asake.', bg: '#FF6A2A', fg: '#22090C', id: 'music' },
+      { label: 'YouTube', v: 'Top 0.2%', l: 'of Marques Brownlee viewers.', bg: '#1531F5', fg: '#FFFFFF', id: 'watching' },
+      { label: 'Running', v: '33:16', l: 'for 5.03 km. A new PR, in November.', bg: '#ECEBE6', fg: '#111110', id: 'fitness' },
+      { label: 'JobTrackr', v: '50 → 63', l: 'JobTrackr accounts, Sep to Nov.', bg: '#C6F432', fg: '#111110', id: 'built' }
+    ];
+    const card = C[ci];
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const TT = 'https://www.tiktok.com/@balogun_sogo/video/';
+    const IG = 'https://www.instagram.com/balogunoluwasogo/reel/';
+    const EV = [
+      { m: 0, d: 1, t: 'First Spotify play: Blacka Rhythm', k: 'date', href: '#music', go: 'Music' },
+      { m: 0, d: 8, t: '“Day one again” at the gym', k: 'post', href: TT + '7592926828608752917', go: 'Watch on TikTok' },
+      { m: 0, d: 14, t: 'Two squat posts in one day', k: 'post', href: TT + '7595342589306375444', go: 'Watch on TikTok' },
+      { m: 1, d: 13, t: 'A squat session about depth', k: 'post', href: TT + '7606119077936893205', go: 'Watch on TikTok' },
+      { m: 2, d: 11, t: 'Barbell bench press', k: 'post', href: IG + 'DVwldCjAiJ4/', go: 'Watch on Instagram' },
+      { m: 3, d: 1, t: 'Back to deadlifts after a break', k: 'post', href: IG + 'DWlUkNTAink/', go: 'Watch on Instagram' },
+      { m: 3, d: 27, t: 'Admission to Miva comes through, for the May cohort', k: 'date', href: '#work', go: 'Work & learning' },
+      { m: 4, d: 0, t: 'Started my master’s', k: 'date', href: '#work', go: 'Work & learning' },
+      { m: 4, d: 19, t: 'My most-watched gym clip of the year: 705 views on TikTok', k: 'hl', href: TT + '7641727529308540181', go: 'Watch on TikTok' },
+      { m: 6, d: 4, t: 'Passed HackerRank’s Software Engineer and Angular (Intermediate) certifications, an hour apart', k: 'date', href: '#work', go: 'Work & learning' },
+      { m: 7, d: 17, t: 'JobTrackr sends its first welcome email', k: 'date', href: '#built', go: 'Things I built' },
+      { m: 7, d: 21, t: 'Incline barbell bench press', k: 'post', href: IG + 'DcTMWQwCDLM/', go: 'Watch on Instagram' },
+      { m: 8, d: 0, t: 'Promoted to Intermediate Software Engineer', k: 'hl', href: '#work', go: 'Work & learning' },
+      { m: 8, d: 1, t: '200 kg beltless deadlift goal, written down', k: 'post', href: IG + 'Dcwl6mli5kN/', go: 'Watch on Instagram' },
+      { m: 8, d: 8, t: 'A gym check-in, the first of two this year', k: 'post', href: TT + '7682938940801781012', go: 'Watch on TikTok' },
+      { m: 8, d: 23, t: 'JobTrackr reaches 50 users', k: 'hl', href: '#built', go: 'Things I built' },
+      { m: 9, d: 0, t: 'Case studies go up on my portfolio, starting with JobTrackr', k: 'date', href: 'https://www.balogunoluwasogo.com', go: 'balogunoluwasogo.com' },
+      { m: 9, d: 1, t: 'JobTrackr import wizard ships', k: 'date', href: '#built', go: 'Things I built' },
+      { m: 9, d: 16, t: 'Started the Google AI certificate, then Google Cybersecurity two days later', k: 'date', href: '#work', go: 'Work & learning' },
+      { m: 9, d: 19, t: 'JobTrackr moves to jobtrackr.site', k: 'date', href: '#built', go: 'Things I built' },
+      { m: 10, d: 0, t: 'Dojang’s roster grows to six fighters', k: 'date', href: 'https://dojang.balogunoluwasogo.com', go: 'Play Dojang' },
+      { m: 10, d: 2, t: 'Finished the Google AI Professional Certificate. Dojang went up on itch.io the same day', k: 'hl', href: '#work', go: 'Work & learning' },
+      { m: 10, d: 4, t: 'First essay on the site', k: 'date', href: '#writing', go: 'Writing' },
+      { m: 10, d: 14, t: 'The Dojang essay', k: 'date', href: '#writing', go: 'Writing' },
+      { m: 10, d: 22, t: 'Running PR: 5.03 km in 33:16. That night I finished the Google Cybersecurity certificate too', k: 'hl', href: IG + 'DgCiFPiCyXV/', go: 'Watch on Instagram' },
+      { m: 10, d: 29, t: 'Gym check-in number two', k: 'post', href: 'https://www.instagram.com/balogunoluwasogo/p/DgVeg0lAhSK/', go: 'See it on Instagram' },
+      { m: 10, d: 30, t: 'Fifth essay: Metrics, Not Just for Metrics’ Sake', k: 'date', href: '#writing', go: 'Writing' },
+      { m: 11, d: 2, t: 'Dojang gets new arenas: Championship Arena, Courtyard, Community Gym', k: 'date', href: 'https://dojang.balogunoluwasogo.com', go: 'Play Dojang' },
+      { m: 11, d: 3, t: 'This recap', k: 'date', href: '#top', go: 'Back to the top' }
+    ];
+    const ei = s.ei || 0;
+    const ne = s.ne || 0;
+    const cur = EV[ei];
+    const pickEv = (k) => { const j = (k + EV.length) % EV.length; if (j !== ei) this.setState({ ei: j, ne: ne + 1 }); };
+    return {
+      time: s.time || '',
+      recap: [
+        ['#music', '01', '35,865', 'minutes on Spotify', '#FF6A2A'],
+        ['#music', '01', '157', 'plays of Back Outside', '#FF6A2A'],
+        ['#watching', '02', 'Top 0.2%', 'of Marques Brownlee viewers', '#1531F5'],
+        ['#screen', '03', '39', 'titles across Netflix and my library', '#F6C44A'],
+        ['#fitness', '04', '33:16', 'for 5.03 km, my November PR', '#D23A22'],
+        ['#built', '05', '63', 'JobTrackr accounts at the Nov 11 snapshot', '#8FB51F'],
+        ['#work', '06', 'Sep', 'promoted to Intermediate Software Engineer', '#111110'],
+        ['#writing', '07', '5', 'essays in November', '#B5B2AA']
+      ].map(([href, nn, v, l, c]) => ({ href, n: nn, v, l, c })),
+      months: MONTHS.map((name, m) => {
+        const first = (new Date(2026, m, 1).getDay() + 6) % 7;
+        const len = new Date(2026, m + 1, 0).getDate();
+        const cells = [];
+        for (let i = 0; i < first; i++) cells.push({ d: '', isEv: false, plain: true });
+        for (let d = 1; d <= len; d++) {
+          const k = EV.findIndex((e) => e.m === m && e.d === d);
+          cells.push(k < 0 ? { d, isEv: false, plain: true } : { d, isEv: true, plain: false, k: EV[k].k, on: k === ei, label: d + ' ' + name + ': ' + EV[k].t, pick: () => pickEv(k) });
+        }
+        const mk = EV.findIndex((e) => e.m === m && !e.d);
+        return { name: name.slice(0, 3), label: name + ': ' + (mk < 0 ? '' : EV[mk].t), hasEv: mk >= 0, noEv: mk < 0, on: mk >= 0 && mk === ei, pick: () => pickEv(mk), cells };
+      }),
+      wd: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+      ev: { date: cur.d ? cur.d + ' ' + MONTHS[cur.m] : MONTHS[cur.m], t: cur.t, href: cur.href, go: cur.go, target: cur.href.charAt(0) === '#' ? '_self' : '_blank' },
+      evPrev: () => pickEv(ei - 1),
+      evNext: () => pickEv(ei + 1),
+      anim2: ne % 2 ? 'w-in-a' : 'w-in-b',
+      cardChips: C.map((c, i) => ({ label: c.label, on: i === ci, pick: () => this.setState({ ci: i, n: n + 1 }) })),
+      card,
+      anim: n % 2 ? 'w-in-a' : 'w-in-b',
+      copyCard: () => this.flash('cardCopied', card.v + ' ' + card.l + ' My 2026, in retrospect: ' + base + '#' + card.id),
+      copyPage: () => this.flash('pageCopied', base),
+      cardCopyLabel: s.cardCopied ? 'Copied' : 'Copy this card',
+      pageCopyLabel: s.pageCopied ? 'Link copied' : 'Copy page link'
+    };
+  }
+}
+</script>
+</body>
+</html>

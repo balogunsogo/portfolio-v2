@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>08 Rabbit holes — 2026, in retrospect</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0}
+</style>
+</helmet>
+<section id="rabbit-holes" class="w-root cs ra" aria-labelledby="rabbit-title" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8">
+  <div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker">
+        
+        <button class="copy-btn" type="button" onClick="{{ copy }}"><span aria-live="polite">{{ copyLabel }}</span></button>
+      </div>
+      <h2 class="t-display" id="rabbit-title">Rabbit holes</h2>
+      <p class="t-sub">Things I went looking into this year. Most of them turned into something in chapter 05.</p>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="ra-map" onMouseLeave="{{ unhover }}">
+          <p class="t-label ra-map__head">Rabbit hole</p>
+          <p class="t-label ra-map__head ra-map__head--out">Where it went</p>
+          <ul class="ra-col ra-col--in" role="list">
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+              <li class="ra-row" data-on="{{ t.on }}" data-dim="{{ t.dim }}">
+                <button class="ra-row__btn" type="button" aria-pressed="{{ t.sel }}" onClick="{{ t.pick }}" onMouseEnter="{{ t.hover }}" onFocus="{{ t.hover }}">
+                  <span class="ra-row__name">{{ t.name }}</span>
+                  <span class="ra-row__meta">{{ t.tools }}</span>
+                </button>
+                <sc-if value="{{ t.sel }}">
+                  <div class="ra-row__note">
+                    <p>{{ t.text }}</p>
+                    <a href="{{ t.href }}">{{ t.became }} <span aria-hidden="true">→</span></a>
+                  </div>
+                </sc-if>
+              </li>
+            </sc-for>
+          </ul>
+          <svg class="ra-wire" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+            <sc-for list="{{ wires }}" as="w" hint-placeholder-count="6">
+              <path class="ra-wire__base" vector-effect="non-scaling-stroke" d="{{ w.d }}" data-on="{{ w.on }}"></path>
+            </sc-for>
+            <sc-for list="{{ wires }}" as="w" hint-placeholder-count="6">
+              <path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="{{ w.d }}" data-on="{{ w.on }}"></path>
+            </sc-for>
+          </svg>
+          <ul class="ra-col ra-col--out" role="list">
+            <sc-for list="{{ outs }}" as="o" hint-placeholder-count="6">
+              <li class="ra-row ra-row--out" data-on="{{ o.on }}" data-dim="{{ o.dim }}">
+                <a class="ra-row__btn" href="{{ o.href }}" onMouseEnter="{{ o.hover }}" onFocus="{{ o.hover }}">
+                  <span class="ra-row__name">{{ o.became }}</span>
+                  <span class="ra-row__meta">{{ o.what }}</span>
+                </a>
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+        <div class="ra-detail w-swap" style="animation-name: {{ anim }}" aria-live="polite">
+          <div class="ra-detail__head">
+            <span class="ra-tag">{{ cur.kind }}</span>
+            <h3>{{ cur.title }}</h3>
+          </div>
+          <div class="ra-detail__body">
+            <p>{{ cur.text }}</p>
+            <a class="ra-detail__link" href="{{ cur.href }}"><span>Open {{ cur.became }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          </div>
+        </div>
+      </div>
+      <p class="t-cap cs-fig__cap">Areas I spent time in, not a bookmarks list. Hover or tap one to see where it went.</p>
+    </figure>
+  </div>
+
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#closing" style="--c: #111110"><span class="cs-foot__dot" aria-hidden="true"></span>Recap</a>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  copyLink(id) {
+    const url = location.href.split('#')[0] + '#' + id;
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); };
+    try { navigator.clipboard.writeText(url).then(done, done); } catch (e) { done(); }
+  }
+  componentWillUnmount() { clearTimeout(this.ct); }
+  renderVals() {
+    const s = this.state || {};
+    const sel = s.sel || 0;
+    const n = s.n || 0;
+    const hov = (s.hov === 0 || s.hov) ? s.hov : null;
+    const T = [
+      { name: 'Motion', tools: 'GSAP, ScrollTrigger, Lenis', kind: 'Code', title: 'Motion and interaction', text: 'Scroll-driven motion, smooth scrolling and interaction patterns. A lot of it ended up in Artifacts.', href: '#built', became: 'Artifacts', what: 'Interaction archive' },
+      { name: 'Three.js', tools: 'Browser games', kind: 'Code', title: 'Browser game development', text: 'Making a fighting game run and feel right in a browser tab meant learning Three.js properly. Dojang is where it went.', href: '#built', became: 'Dojang', what: '3D Taekwondo game' },
+      { name: 'Sanity', tools: 'Structured content, live previews', kind: 'Code', title: 'Structured content with Sanity', text: 'Structured content, reusable components and live previews. I built Morrow Studio to learn it.', href: '#built', became: 'Morrow Studio', what: 'Studio site, Next.js and Sanity' },
+      { name: 'Spotify API', tools: 'Live listening data', kind: 'Code', title: 'Spotify API-driven UI', text: 'Pulling live listening data into an interface. That became Spotify Now Playing.', href: '#built', became: 'Spotify Now Playing', what: 'Live listening UI' },
+      { name: 'Supabase', tools: 'Auth, row-level security', kind: 'Code', title: 'Supabase auth and row-level security', text: 'Auth and row-level security: the plumbing under JobTrackr.', href: '#built', became: 'JobTrackr', what: 'Job application tracker' },
+      { name: 'VFX & phones', tools: 'Breakdowns, reviews', kind: 'Off-screen', title: 'VFX breakdowns and phone reviews', text: 'The non-code rabbit hole. Visual effects breakdowns topped my YouTube interests, with smartphone reviews right behind.', href: '#watching', became: 'Watching', what: 'My year on YouTube' }
+    ];
+    const O = [4, 0, 3, 1, 5, 2];
+    const focus = hov === null ? sel : hov;
+    const pick = (i) => { const j = (i + 6) % 6; if (j !== sel) this.setState({ sel: j, n: n + 1 }); };
+    const hover = (i) => { if (hov !== i) this.setState({ hov: i }); };
+    const cur = T[sel];
+    return {
+      copy: () => this.copyLink('rabbit-holes'),
+      copyLabel: s.copied ? 'Link copied' : 'Copy link',
+      anim: n % 2 ? 'w-in-a' : 'w-in-b',
+      unhover: () => { if (hov !== null) this.setState({ hov: null }); },
+      topics: T.map((t, i) => ({ name: t.name, tools: t.tools, text: t.text, href: t.href, became: t.became, sel: i === sel, on: i === focus, dim: i !== focus, pick: () => pick(i), hover: () => hover(i) })),
+      outs: O.map((i) => ({ became: T[i].became, what: T[i].what, href: T[i].href, on: i === focus, dim: i !== focus, hover: () => hover(i) })),
+      wires: T.map((t, i) => {
+        const y1 = i * 10 + 5, y2 = O.indexOf(i) * 10 + 5;
+        return { d: 'M0 ' + y1 + ' C50 ' + y1 + ' 50 ' + y2 + ' 100 ' + y2, on: i === focus };
+      }),
+      cur: { kind: cur.kind, title: cur.title, text: cur.text, href: cur.href, became: cur.became }
+    };
+  }
+}
+</script>
+</body>
+</html>

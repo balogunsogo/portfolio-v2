@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>04 Fitness &amp; sports — 2026, in retrospect</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0}
+</style>
+</helmet>
+<section id="fitness" class="w-root cs fi" aria-labelledby="fit-title" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8">
+  <div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker">
+        
+        <button class="copy-btn" type="button" onClick="{{ copy }}"><span aria-live="polite">{{ copyLabel }}</span></button>
+      </div>
+      <h2 class="t-display" id="fit-title">Day one again</h2>
+      <p class="t-sub">I called it that in January. By November I had a new running PR. The 200 kg beltless deadlift is still a number to chase.</p>
+    </div>
+    <dl class="cs-meta">
+      <div><dt>Running PR</dt><dd>5.03 km in 33:16</dd></div>
+      <div><dt>Pace</dt><dd>6:36 per km</dd></div>
+      <div><dt>Lifting goal</dt><dd>200 kg beltless, set Sep 1</dd></div>
+      <div><dt>Taekwondo</dt><dd>Since 2015</dd></div>
+    </dl>
+  </div>
+
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="panel-head">
+          <p class="t-label">Nov 22 · morning run · new PR</p>
+          <button class="btn" type="button" onClick="{{ replay }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+            Replay the run
+          </button>
+        </div>
+        <div class="fi-pr">
+          <div class="fi-pr__l">
+            <p class="fi-clock" aria-live="off">{{ clock }}</p>
+            <div class="fi-split">
+              <div><span class="t-label">Distance</span><b>{{ kmText }} km</b></div>
+              <div><span class="t-label">Pace</span><b>6:36 /km</b></div>
+              <div><span class="t-label">Finish</span><b>33:16</b></div>
+            </div>
+            <label class="t-label" for="fi-km" style="display: block; margin-top: 28px">Scrub the run · time shown at my average pace</label>
+            <input class="range" id="fi-km" type="range" min="0" max="503" step="1" value="{{ kmVal }}" onChange="{{ onKm }}" aria-valuetext="{{ kmText }} kilometres, {{ clock }}" style="accent-color: #D23A22">
+          </div>
+          <div class="fi-pr__r">
+            <svg class="fi-track" viewBox="0 0 400 260" aria-hidden="true">
+              <rect class="lane" x="24" y="24" width="352" height="212" rx="106"></rect>
+              <rect class="done" x="24" y="24" width="352" height="212" rx="106" pathLength="1000" style="stroke-dasharray: {{ dash }} 1000"></rect>
+              <circle class="fi-runner" cx="{{ rx }}" cy="{{ ry }}" r="11"></circle>
+              <text x="200" y="136" text-anchor="middle" style="font-family: 'PP Neue Montreal', Helvetica, sans-serif; font-size: 15px; fill: #65635D">Lagos · 5.03 km</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="cs-fig__cap" style="display: flex; gap: 24px; flex-wrap: wrap">
+        <a class="t-label link-u" href="https://www.instagram.com/balogunoluwasogo/reel/DgCiFPiCyXV/" target="_blank" rel="noopener">Instagram post ↗</a>
+        <a class="t-label link-u" href="https://www.tiktok.com/@balogun_sogo/video/7710930834722770228" target="_blank" rel="noopener">TikTok post ↗</a>
+      </div>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">The gallery</p>
+      <h3 class="t-h cs-text__h">Squat depth, back to deadlifts, a lot of pull-up bar.</h3>
+      <p class="t-body cs-text__b tl-x">Clips and photos from the year. Tap one to see it properly.</p>
+    </div>
+    <figure class="cs-fig">
+      <div class="tabs" role="group" aria-label="Filter">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+          <button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }} <small>{{ f.count }}</small></button>
+        </sc-for>
+      </div>
+      <ul class="fi-gal" aria-label="Training clips and photos" style="list-style: none; margin: 0; padding: 0 0 16px; grid-auto-flow: column; grid-template-columns: none; grid-template-rows: 440px; grid-auto-rows: auto; grid-auto-columns: clamp(200px, 18vw, 250px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: #111110 transparent">
+        <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="8">
+          <li style="display: contents">
+            <button class="fi-tile" type="button" style="grid-row: 1; grid-column: {{ g.span }}; scroll-snap-align: start" data-kind="{{ g.kind }}" data-hl="{{ g.hl }}" aria-haspopup="dialog" aria-label="{{ g.aria }}" onClick="{{ g.open }}">
+              <span class="fi-tile__m">
+                <span class="fi-tile__ph">{{ g.ph }}</span>
+                <span class="fi-tile__badge">{{ g.kindLabel }}</span>
+              </span>
+              <span class="fi-tile__c"><b>{{ g.title }}</b><span>{{ g.date }} · {{ g.typeLabel }}</span></span>
+            </button>
+          </li>
+        </sc-for>
+      </ul>
+      <div class="fi-social">
+        <p class="t-label">More on my socials. Not everything’s here.</p>
+        <div class="fi-social__links">
+          <a class="btn" href="https://www.instagram.com/balogunoluwasogo/" target="_blank" rel="noopener">Instagram · @balogunoluwasogo ↗</a>
+          <a class="btn" href="https://www.tiktok.com/@balogun_sogo" target="_blank" rel="noopener">TikTok · @balogun_sogo ↗</a>
+        </div>
+      </div>
+    </figure>
+
+    <sc-if value="{{ viewOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="sc-modal" onClick="{{ backdrop }}">
+        <div class="sc-dlg fi-dlg" role="dialog" aria-modal="true" aria-labelledby="fi-dlg-title" tabindex="-1" ref="{{ setDlg }}" onKeyDown="{{ dlgKeys }}">
+          <button class="ibtn sc-dlg__close" type="button" onClick="{{ closeView }}" aria-label="Close" style="color: #F3F2EE; background: rgba(20,20,18,.6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg></button>
+          <div class="fi-mm w-swap" data-kind="{{ vw.kind }}" style="animation-name: {{ vwAnim }}">
+            <span class="fi-tile__ph" style="font-size: 0.9375rem">{{ vw.ph }}</span>
+          </div>
+          <div class="sc-dlg__body">
+            <div class="w-swap" style="animation-name: {{ vwAnim }}; display: flex; flex-direction: column; gap: 20px">
+              <div class="sc-dlg__kick"><span>{{ vw.date }}</span><span>{{ vw.typeLabel }}</span><span>{{ vw.kindLabel }}</span></div>
+              <h3 class="sc-dlg__t" id="fi-dlg-title">{{ vw.title }}</h3>
+              <div>
+                <p class="sc-dlg__h" style="color: #A8A69F">Original post</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
+                  <sc-for list="{{ vw.links }}" as="l" hint-placeholder-count="1">
+                    <a class="link-u" href="{{ l.href }}" target="_blank" rel="noopener" style="color: #F3F2EE; min-height: 44px; display: inline-flex; align-items: center">{{ l.label }} ↗</a>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            <div class="sc-dlg__nav" style="border-top-color: rgba(243,242,238,.14)">
+              <button type="button" onClick="{{ vwPrev }}" style="color: #F3F2EE"><small>Previous</small><b>← {{ vw.prevTitle }}</b></button>
+              <span class="sc-dlg__count">{{ vw.pos }} of {{ vw.len }}</span>
+              <button type="button" onClick="{{ vwNext }}" style="color: #F3F2EE"><small>Next</small><b>{{ vw.nextTitle }} →</b></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">The goal</p>
+      <h3 class="t-h cs-text__h">200 kg beltless. A target, not a lift.</h3>
+      <p class="t-body cs-text__b tl-x">I got back to deadlifts in April and wrote the number down on Sep 1. Load the bar yourself: a 20 kg bar, plates added in pairs.</p>
+    </div>
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="fi-load">
+          <div class="fi-load__l">
+            <p class="t-label">On the bar</p>
+            <p class="fi-total" aria-live="polite">{{ total }}<small>kg</small></p>
+            <p class="fi-msg">{{ msg }}</p>
+          </div>
+          <div class="fi-load__r">
+            <div class="fi-bar" role="img" aria-label="{{ barAria }}">
+              <div class="fi-side fi-side--l">
+                <sc-for list="{{ platesL }}" as="p" hint-placeholder-count="0"><span class="fi-plate" data-kg="{{ p.kg }}"><span>{{ p.kg }}</span></span></sc-for>
+              </div>
+              <span class="fi-sleeve"></span>
+              <span class="fi-gap"></span>
+              <span class="fi-sleeve"></span>
+              <div class="fi-side">
+                <sc-for list="{{ platesR }}" as="p" hint-placeholder-count="0"><span class="fi-plate" data-kg="{{ p.kg }}"><span>{{ p.kg }}</span></span></sc-for>
+              </div>
+            </div>
+            <div class="fi-adds" role="group" aria-label="Add plates">
+              <sc-for list="{{ adds }}" as="a" hint-placeholder-count="5">
+                <button class="btn" type="button" onClick="{{ a.add }}" disabled="{{ a.off }}" aria-label="{{ a.aria }}" style="opacity: {{ a.op }}">+{{ a.kg }}</button>
+              </sc-for>
+              <button class="btn" type="button" onClick="{{ undo }}" disabled="{{ empty }}">Undo</button>
+              <button class="btn" type="button" onClick="{{ goal }}">Load the goal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Taekwondo</p>
+      <h3 class="t-h cs-text__h">Since 2015. Less of it lately.</h3>
+      <div class="cs-text__b">
+        <div class="fi-belt" aria-hidden="true"><span class="t-label">2015</span><span class="fi-belt__line"></span></div>
+        <p class="t-body tl-x" style="margin-top: 20px">It turned into something else this year: a fighting game in the browser. That’s in <a class="link-u" href="#built">the next chapter</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#built" style="--c: #8FB51F"><span class="cs-foot__dot" aria-hidden="true"></span>Things I built</a>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3750}}'>
+class Component extends DCLogic {
+  copyLink(id) {
+    const url = location.href.split('#')[0] + '#' + id;
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); };
+    try { navigator.clipboard.writeText(url).then(done, done); } catch (e) { done(); }
+  }
+  componentWillUnmount() { clearTimeout(this.ct); if (this.raf) cancelAnimationFrame(this.raf); this.lock(false); }
+  lock(on) { try { document.documentElement.style.overflow = on ? 'hidden' : ''; } catch (e) {} }
+  componentDidUpdate() {
+    const s = this.state || {};
+    const open = typeof s.vi === 'number' && s.vi >= 0;
+    if (open && this.dlg && !this.focused) { this.focused = true; try { this.dlg.focus(); } catch (e) {} }
+    if (!open) this.focused = false;
+  }
+  point(f) {
+    const r = 106, sx = 140, arc = Math.PI * r, P = 2 * sx + 2 * arc;
+    let d = ((f % 1) + 1) % 1 * P;
+    if (d < sx) return [130 + d, 24];
+    d -= sx;
+    if (d < arc) { const a = -Math.PI / 2 + d / r; return [270 + r * Math.cos(a), 130 + r * Math.sin(a)]; }
+    d -= arc;
+    if (d < sx) return [270 - d, 236];
+    d -= sx;
+    const a = Math.PI / 2 + d / r; return [130 + r * Math.cos(a), 130 + r * Math.sin(a)];
+  }
+  renderVals() {
+    const s = this.state || {};
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!this.setStrip) this.setStrip = (el) => { this.strip = el; };
+    if (!this.setDlg) this.setDlg = (el) => { this.dlg = el; };
+    const km = typeof s.km === 'number' ? s.km : 503;
+    const secs = Math.round(km / 503 * 1996);
+    const clock = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
+    const f = km / 503;
+    const pt = this.point(f * 0.999);
+    const replay = () => {
+      if (reduce) { this.setState({ km: 503 }); return; }
+      if (this.raf) cancelAnimationFrame(this.raf);
+      const t0 = performance.now(), dur = 3300;
+      const step = (t) => { const p = Math.min(1, (t - t0) / dur); this.setState({ km: Math.round(503 * p) }); if (p < 1) this.raf = requestAnimationFrame(step); };
+      this.raf = requestAnimationFrame(step);
+    };
+
+    const filter = s.filter || 'all';
+    const IG = (id, p) => ({ label: 'Instagram', href: 'https://www.instagram.com/balogunoluwasogo/' + (p || 'reel') + '/' + id + '/' });
+    const TT = (id) => ({ label: 'TikTok', href: 'https://www.tiktok.com/@balogun_sogo/video/' + id });
+    const E = [
+      [1, 'Jan 8', '“Day one again.”', 'gym', [TT('7592926828608752917')]],
+      [1, 'Jan 9', 'Squat session', 'squat', [TT('7593448485068786965')]],
+      [1, 'Jan 14', 'Two squat posts in one day', 'squat', [TT('7595342589306375444'), TT('7595344942755613973')]],
+      [1, 'Jan 16', '“Evolve”', 'gym', [TT('7595880559860043029')]],
+      [1, 'Jan 28', '“Consistency”', 'gym', [TT('7600350118570872084')]],
+      [2, 'Feb 13', 'Squats, working on depth', 'squat', [TT('7606119077936893205')]],
+      [3, 'Mar 2', 'Upper body', 'upper', [TT('7612781158312447252')]],
+      [3, 'Mar 3', 'Bulgarian split squats', 'legs', [TT('7613150910059007253')]],
+      [3, 'Mar 11', 'Barbell bench press', 'upper', [IG('DVwldCjAiJ4')]],
+      [3, 'Mar 15', 'Squats', 'squat', [IG('DV6o13OjOcO')]],
+      [3, 'Mar 22', 'Pull-up bar', 'upper', [IG('DWNHTgQAke7')]],
+      [4, 'Apr 1', 'Back to deadlifts after a break', 'deadlift', [IG('DWlUkNTAink'), TT('7623716557931253012')]],
+      [4, 'Apr 3', 'Pull-up bar', 'upper', [IG('DWq97eHgg97')]],
+      [4, 'Apr 4', 'Upper body', 'upper', [IG('DWuSzSwAqky'), TT('7624993243301743892')]],
+      [4, 'Apr 5', 'Barbell squat', 'squat', [IG('DWvt62xAq-r'), TT('7625205949757672724')]],
+      [4, 'Apr 16', 'Incline dumbbell press', 'upper', [IG('DXMXQ4oAk6w'), TT('7629325203989941524')]],
+      [5, 'May 19', 'Barbell session', 'gym', [IG('DYiVhsTiqVQ'), TT('7641727529308540181')]],
+      [8, 'Aug 21', 'Incline barbell bench press', 'upper', [IG('DcTMWQwCDLM')]],
+      [8, 'Aug 29', 'Leg day highlights', 'legs', [IG('DcoE_1lCFIw'), TT('7679445817060592917')]],
+      [9, 'Sep 1', 'Beltless deadlifts. Goal written down: 200 kg', 'deadlift', [IG('Dcwl6mli5kN'), TT('7680653144237378836')]],
+      [9, 'Sep 6', 'Pull-up bar', 'upper', [IG('Dc87tJgCaII'), TT('7682450742787018005')]],
+      [10, 'Oct 28', 'Barbell squat', 'squat', [IG('DfDHcwMCJbq'), TT('7701790845325905173')]],
+      [11, 'Nov 22', 'Running PR · 5.03 km in 33:16', 'run', [IG('DgCiFPiCyXV'), TT('7710930834722770228')]],
+      [11, 'Nov 29', 'Gym portrait set', 'gym', [IG('DgVeg0lAhSK', 'p')], 'photo'],
+      [11, 'Nov 29', 'Incline barbell press', 'upper', [TT('7713686797355814196')]]
+    ];
+    const types = { gym: 'Gym', squat: 'Squat', deadlift: 'Deadlift', upper: 'Upper body', legs: 'Legs', run: 'Run' };
+    const shown = E.filter((e) => filter === 'all' || e[3] === filter);
+    const L = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    const full = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const jump = (m) => {
+      const el = this.strip && this.strip.querySelector('[data-m="' + m + '"]');
+      if (el) this.strip.scrollTo({ left: el.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    // Media for the repo: add { src, poster } per entry key ('Mon D|Title'), e.g. MEDIA['Nov 22|Running PR · 5.03 km in 33:16'] = { src: '/media/fitness/run-pr.mp4', poster: '/media/fitness/run-pr.jpg' }
+    const vi = typeof s.vi === 'number' && s.vi < shown.length ? s.vi : -1;
+    const openView = (i) => { this.lastFocus = document.activeElement; this.lock(true); this.setState({ vi: i, vn: (s.vn || 0) + 1 }); };
+    const closeView = () => { this.lock(false); this.setState({ vi: -1 }); const f = this.lastFocus; if (f && f.focus) setTimeout(() => { try { f.focus(); } catch (x) {} }, 0); };
+    const stepView = (d) => { const n = shown.length; if (!n) return; this.setState({ vi: (vi + d + n) % n, vn: (s.vn || 0) + 1 }); };
+    let vwView = { title: '', date: '', typeLabel: '', kind: 'video', kindLabel: '', ph: '', links: [], prevTitle: '', nextTitle: '', pos: 0, len: 0 };
+    if (vi >= 0) {
+      const e = shown[vi]; const kind = e[5] || 'video'; const n = shown.length;
+      vwView = { title: e[2], date: e[1], typeLabel: types[e[3]], kind, kindLabel: kind === 'photo' ? 'Photos' : 'Clip',
+        ph: (kind === 'photo' ? 'Photos' : 'The clip') + ' from ' + e[1] + ' goes here', links: e[4].map((l) => ({ label: l.label, href: l.href })),
+        prevTitle: shown[(vi - 1 + n) % n][2], nextTitle: shown[(vi + 1) % n][2], pos: vi + 1, len: n };
+    }
+    const plates = s.plates || [];
+    const sum = plates.reduce((a, b) => a + b, 0);
+    const total = 20 + 2 * sum;
+    const left = 200 - total;
+    const msg = total === 200 ? '200 kg. That’s the number I’m chasing. Not lifted yet.' : total === 20 ? 'Empty bar. Add some plates.' : left + ' kg to go.';
+    return {
+      copy: () => this.copyLink('fitness'),
+      copyLabel: s.copied ? 'Link copied' : 'Copy link',
+      clock, kmVal: km, kmText: (km / 100).toFixed(2),
+      dash: Math.round(f * 1000),
+      rx: pt[0].toFixed(1), ry: pt[1].toFixed(1),
+      onKm: (e) => { if (this.raf) cancelAnimationFrame(this.raf); this.setState({ km: parseInt(e.target.value, 10) }); },
+      replay,
+      filters: ['all', 'squat', 'deadlift', 'upper', 'legs', 'run'].map((k) => ({
+        label: k === 'all' ? 'All' : types[k], on: k === filter,
+        count: k === 'all' ? E.length : E.filter((e) => e[3] === k).length,
+        pick: () => { this.setState({ filter: k, vi: -1 }); }
+      })),
+      months: L.map((l, i) => {
+        const inM = shown.filter((e) => e[0] === i + 1);
+        return { label: l, empty: inM.length === 0, aria: full[i] + ': ' + inM.length + (inM.length === 1 ? ' post' : ' posts'), ticks: inM.map((e) => ({ run: e[3] === 'run' })), jump: () => jump(i + 1) };
+      }),
+      gallery: shown.map((e, i) => {
+        const kind = e[5] || 'video';
+        return { title: e[2], date: e[1], typeLabel: types[e[3]], kind, kindLabel: kind === 'photo' ? 'Photos' : 'Clip', hl: e[3] === 'run', span: e[3] === 'run' ? 'span 2' : 'auto',
+          ph: (kind === 'photo' ? 'Photos' : 'Clip') + ' goes here', aria: e[1] + ', ' + e[2] + '. Open viewer.', open: () => openView(i) };
+      }),
+      viewOpen: vi >= 0,
+      vw: vwView,
+      vwAnim: (s.vn || 0) % 2 ? 'w-in-a' : 'w-in-b',
+      closeView: closeView,
+      backdrop: (e) => { if (e.target === e.currentTarget) closeView(); },
+      dlgKeys: (e) => { if (e.key === 'Escape') { e.preventDefault(); closeView(); } else if (e.key === 'ArrowRight') { e.preventDefault(); stepView(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stepView(-1); } },
+      vwPrev: () => stepView(-1),
+      vwNext: () => stepView(1),
+      entries: shown.map((e) => ({
+        m: e[0], date: e[1], title: e[2], typeLabel: types[e[3]], hl: e[3] === 'run',
+        links: e[4].map((l) => ({ label: l.label, href: l.href, aria: e[1] + ' post on ' + l.label }))
+      })),
+      total, msg,
+      barAria: 'Bar loaded to ' + total + ' kilograms',
+      platesL: plates.slice().reverse().map((kg) => ({ kg })),
+      platesR: plates.map((kg) => ({ kg })),
+      adds: [25, 20, 15, 10, 5].map((kg) => {
+        const off = total + 2 * kg > 200;
+        return { kg, off, op: off ? 0.35 : 1, aria: 'Add a pair of ' + kg + ' kg plates', add: () => { if (!off) this.setState({ plates: plates.concat([kg]) }); } };
+      }),
+      empty: plates.length === 0,
+      undo: () => this.setState({ plates: plates.slice(0, -1) }),
+      goal: () => this.setState({ plates: [25, 25, 25, 15] })
+    };
+  }
+}
+</script>
+</body>
+</html>

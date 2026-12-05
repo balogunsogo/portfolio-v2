@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2026, in retrospect · Balogun Oluwasogo</title>
+  <!-- Draft: keeps the page out of search and out of the sitemap. Remove at launch (src/ts/2026/config.ts). -->
+  <meta name="robots" content="noindex" data-draft>
+  <meta name="description" content="A few things I built, a few things I watched, and quite a lot of Asake.">
+  <meta name="theme-color" content="#FAFAF8">
+  <link rel="canonical" href="https://2026.balogunoluwasogo.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2026, in retrospect · Balogun Oluwasogo">
+  <meta property="og:description" content="A few things I built, a few things I watched, and quite a lot of Asake.">
+  <meta property="og:url" content="https://2026.balogunoluwasogo.com/">
+  <meta property="og:image" content="https://2026.balogunoluwasogo.com/assets/2026/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026, in retrospect · Balogun Oluwasogo">
+  <meta name="twitter:description" content="A few things I built, a few things I watched, and quite a lot of Asake.">
+  <meta name="twitter:image" content="https://2026.balogunoluwasogo.com/assets/2026/og.png">
+
+  <link rel="icon" href="/assets/favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/PPNeueMontreal-Regular.otf" as="font" type="font/otf" crossorigin>
+  <!-- Reading mode, before the first paint (see src/ts/2026/main.ts). -->
+  <script>(function(r){try{if(localStorage.getItem('tldr-2026')==='1')r.classList.add('is-tldr')}catch(e){}})(document.documentElement)</script>
+  <link rel="stylesheet" href="/assets/css/2026.css">
+  <script type="module" src="/assets/js/2026/main.js"></script>
+</head>
+<body>
+  <!-- Copy, data and dates live in src/ts/2026/content.ts. Each section below holds a no-JS
+       copy of its first state, written from the chapter's markup(); the controllers re-render
+       a section whose copy is out of date (its data-gen hash no longer matches). -->
+  <div class="w-root" id="top" data-w26>
+    <header class="tb" data-top-bar data-hidden="false">
+      <a class="tb__name" href="#top">Balogun Oluwasogo</a>
+      <div class="tb__right" role="group" aria-label="Reading mode" data-reading>
+        <button class="tb__opt" type="button" aria-pressed="true" data-reading-option="full">Full story</button>
+        <button class="tb__opt" type="button" aria-pressed="false" data-reading-option="tldr">TL;DR</button>
+        <span class="tb__year">2026</span>
+      </div>
+    </header>
+
+    <nav class="rail" aria-label="Chapters" data-rail>
+      <div class="rail__marks" aria-hidden="true">
+      <span class="rail__mark" data-rail-mark="opening" data-on="true"></span>
+      <span class="rail__mark" data-rail-mark="music" data-on="false"></span>
+      <span class="rail__mark" data-rail-mark="watching" data-on="false"></span>
+      <span class="rail__mark" data-rail-mark="screen" data-on="false"></span>
+      <span class="rail__mark" data-rail-mark="fitness" data-on="false"></span>
+      <span class="rail__mark" data-rail-mark="built" data-on="false"></span>
+      <span class="rail__mark" data-rail-mark="work" data-on="false"></span>
+      <span class="rail__mark" data-rail-mark="writing" data-on="false"></span>
+      <span class="rail__mark" data-rail-mark="rabbit-holes" data-on="false"></span>
+      <span class="rail__mark" data-rail-mark="closing" data-on="false"></span>
+      </div>
+      <ol class="rail__panel">
+      <li><a class="rail__link" href="#opening" data-rail-link="opening" aria-current="true"><span>Opening</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#music" data-rail-link="music"><span>Music</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#watching" data-rail-link="watching"><span>Watching</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#screen" data-rail-link="screen"><span>Film &amp; TV</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#fitness" data-rail-link="fitness"><span>Fitness &amp; sports</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#built" data-rail-link="built"><span>Things I built</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#work" data-rail-link="work"><span>Work &amp; learning</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#writing" data-rail-link="writing"><span>Writing</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#rabbit-holes" data-rail-link="rabbit-holes"><span>Rabbit holes</span><span class="rail__mark"></span></a></li>
+      <li><a class="rail__link" href="#closing" data-rail-link="closing"><span>Recap</span><span class="rail__mark"></span></a></li>
+      </ol>
+    </nav>
+
+    <main>
+    <section id="opening" class="cs op" aria-labelledby="op-title" data-gen="1xkcwv4">
+<!-- gen:opening -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <p class="t-label">A year in review</p>
+      <h1 class="op-year" id="op-title">
+        <span class="sr-only">2026, in retrospect</span>
+        <span class="op-digit" style="--i: 0" aria-hidden="true">2</span>
+        <button class="op-disc" type="button" data-paused="false" data-disc aria-label="Stop the record"><i aria-hidden="true"></i></button>
+        <span class="op-digit" style="--i: 2" aria-hidden="true">2</span>
+        <span class="op-digit" style="--i: 3" aria-hidden="true">6</span>
+      </h1>
+      <p class="t-sub op-sub">A few things I built, a few things I watched, and quite a lot of Asake.</p>
+    </div>
+  </div>
+  <div class="op-index">
+    <ol class="op-list" aria-label="Chapters" data-op-list>
+      <li><a class="op-row" href="#music" style="--c: #FF6A2A" data-op-row="0"><span>Music</span><span class="d" aria-hidden="true"></span></a></li>
+      <li><a class="op-row" href="#watching" style="--c: #1531F5" data-op-row="1"><span>Watching</span><span class="d" aria-hidden="true"></span></a></li>
+      <li><a class="op-row" href="#screen" style="--c: #F6C44A" data-op-row="2"><span>Film &amp; TV</span><span class="d" aria-hidden="true"></span></a></li>
+      <li><a class="op-row" href="#fitness" style="--c: #D23A22" data-op-row="3"><span>Fitness &amp; sports</span><span class="d" aria-hidden="true"></span></a></li>
+      <li><a class="op-row" href="#built" style="--c: #8FB51F" data-op-row="4"><span>Things I built</span><span class="d" aria-hidden="true"></span></a></li>
+      <li><a class="op-row" href="#work" style="--c: #111110" data-op-row="5"><span>Work &amp; learning</span><span class="d" aria-hidden="true"></span></a></li>
+      <li><a class="op-row" href="#writing" style="--c: #B5B2AA" data-op-row="6"><span>Writing</span><span class="d" aria-hidden="true"></span></a></li>
+      <li><a class="op-row" href="#rabbit-holes" style="--c: #A9B8FF" data-op-row="7"><span>Rabbit holes</span><span class="d" aria-hidden="true"></span></a></li>
+      <li><a class="op-row" href="#closing" style="--c: #111110" data-op-row="8"><span>Recap</span><span class="d" aria-hidden="true"></span></a></li>
+    </ol>
+    <aside class="op-aside" aria-hidden="true" data-region="aside"><div class="op-clock">
+        <p class="t-label">Lagos, Nigeria · GMT+1</p>
+        <p class="op-time" data-lagos-time></p>
+        <p class="t-cap">Hover a chapter for the short version.</p>
+      </div></aside>
+  </div>
+<!-- /gen:opening -->
+    </section>
+    <section id="music" class="cs mu" aria-labelledby="music-title" data-gen="1npfssz">
+<!-- gen:music -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker"><button class="copy-btn" type="button" data-copy="music"><span aria-live="polite">Copy link</span></button></div>
+      <h2 class="t-display" id="music-title">Music</h2>
+      <p class="t-sub">Quite a lot of Asake.</p>
+    </div>
+    <dl class="cs-meta"><div><dt>Sources</dt><dd>Spotify, YouTube Music</dd></div><div><dt>Top artist</dt><dd>Asake, on both</dd></div><div><dt>Top song</dt><dd>Back Outside, 157 plays</dd></div><div><dt>First play</dt><dd>Jan 1, Blacka Rhythm</dd></div></dl>
+  </div>
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel" data-mu-hero>
+        <div class="panel-head">
+          <p class="t-label">Spotify listening time</p>
+          <div class="tabs mu-units" role="group" aria-label="Show as" data-region="units"><button class="tab" type="button" aria-pressed="true" data-act="unit" data-arg="min">Minutes</button><button class="tab" type="button" aria-pressed="false" data-act="unit" data-arg="h">Hours</button><button class="tab" type="button" aria-pressed="false" data-act="unit" data-arg="d">Days</button></div>
+        </div>
+        <div class="mu-split">
+          <div class="mu-big">
+            <p class="mu-big__v" aria-live="polite" data-mu-big>35,865</p>
+            <p class="mu-big__u" data-mu-unit>minutes on Spotify</p>
+          </div>
+          <div>
+            <p class="t-mid mu-lead">Asake got 4,350 of them.</p>
+            <div class="mu-grid" data-lit="true" role="img" aria-label="100 squares, 12 highlighted: Asake is about 12% of my Spotify minutes" data-mu-grid><span class="mu-cell" data-cell="0" style="--i: 0; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #FF6A2A"></span><span class="mu-cell" data-cell="1" style="--i: 1; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #FF8F3F"></span><span class="mu-cell" data-cell="2" style="--i: 2; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #E8552A"></span><span class="mu-cell" data-cell="3" style="--i: 3; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #FFB15C"></span><span class="mu-cell" data-cell="4" style="--i: 4; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #D9471F"></span><span class="mu-cell" data-cell="5" style="--i: 5; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #FF6A2A"></span><span class="mu-cell" data-cell="6" style="--i: 6; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #FF8F3F"></span><span class="mu-cell" data-cell="7" style="--i: 7; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #E8552A"></span><span class="mu-cell" data-cell="8" style="--i: 8; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #FFB15C"></span><span class="mu-cell" data-cell="9" style="--i: 9; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #D9471F"></span><span class="mu-cell" data-cell="10" style="--i: 10; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #FF6A2A"></span><span class="mu-cell" data-cell="11" style="--i: 11; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(34,9,12,.55) 17% 22%, transparent 23%), #FF8F3F"></span><span class="mu-cell" data-cell="12" style="--i: 12; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="13" style="--i: 13; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="14" style="--i: 14; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="15" style="--i: 15; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="16" style="--i: 16; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="17" style="--i: 17; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="18" style="--i: 18; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="19" style="--i: 19; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="20" style="--i: 20; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="21" style="--i: 21; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="22" style="--i: 22; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="23" style="--i: 23; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="24" style="--i: 24; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="25" style="--i: 25; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="26" style="--i: 26; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="27" style="--i: 27; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="28" style="--i: 28; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="29" style="--i: 29; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="30" style="--i: 30; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="31" style="--i: 31; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="32" style="--i: 32; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="33" style="--i: 33; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="34" style="--i: 34; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="35" style="--i: 35; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="36" style="--i: 36; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="37" style="--i: 37; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="38" style="--i: 38; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="39" style="--i: 39; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="40" style="--i: 40; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="41" style="--i: 41; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="42" style="--i: 42; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="43" style="--i: 43; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="44" style="--i: 44; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="45" style="--i: 45; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="46" style="--i: 46; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="47" style="--i: 47; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="48" style="--i: 48; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="49" style="--i: 49; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="50" style="--i: 50; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="51" style="--i: 51; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="52" style="--i: 52; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="53" style="--i: 53; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="54" style="--i: 54; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="55" style="--i: 55; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="56" style="--i: 56; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="57" style="--i: 57; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="58" style="--i: 58; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="59" style="--i: 59; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="60" style="--i: 60; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="61" style="--i: 61; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="62" style="--i: 62; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="63" style="--i: 63; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="64" style="--i: 64; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="65" style="--i: 65; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="66" style="--i: 66; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="67" style="--i: 67; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="68" style="--i: 68; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="69" style="--i: 69; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="70" style="--i: 70; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="71" style="--i: 71; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="72" style="--i: 72; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="73" style="--i: 73; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="74" style="--i: 74; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="75" style="--i: 75; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="76" style="--i: 76; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="77" style="--i: 77; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="78" style="--i: 78; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="79" style="--i: 79; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="80" style="--i: 80; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="81" style="--i: 81; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="82" style="--i: 82; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="83" style="--i: 83; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="84" style="--i: 84; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="85" style="--i: 85; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="86" style="--i: 86; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="87" style="--i: 87; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="88" style="--i: 88; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="89" style="--i: 89; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="90" style="--i: 90; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span><span class="mu-cell" data-cell="91" style="--i: 91; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3F6A5C"></span><span class="mu-cell" data-cell="92" style="--i: 92; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #4E5A7A"></span><span class="mu-cell" data-cell="93" style="--i: 93; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6E5A7E"></span><span class="mu-cell" data-cell="94" style="--i: 94; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #6F5A2A"></span><span class="mu-cell" data-cell="95" style="--i: 95; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #556B4A"></span><span class="mu-cell" data-cell="96" style="--i: 96; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #3E4A6A"></span><span class="mu-cell" data-cell="97" style="--i: 97; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8A5A6A"></span><span class="mu-cell" data-cell="98" style="--i: 98; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #7A5A55"></span><span class="mu-cell" data-cell="99" style="--i: 99; background: radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, rgba(247,230,218,.28) 17% 22%, transparent 23%), #8C6F2E"></span></div>
+            <p class="t-label mu-note">Top 0.5% of Asake listeners, no. 126,825.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="cs-text tl-x">
+      <p class="t-label cs-text__label">Two apps</p>
+      <h3 class="t-h cs-text__h">Counted separately, on purpose.</h3>
+      <div class="cs-text__b"><p class="t-body">I listen on both Spotify and YouTube Music, so I’ve kept their numbers apart. Asake and BNXN came out on top on both anyway.</p></div>
+    </div>
+
+    <figure class="cs-fig">
+      <div class="cs-panel mu-deck-panel">
+        <div class="np-bg" aria-hidden="true" data-mu-bg style="--art: radial-gradient(circle at 28% 30%, #FF6A2A 0, transparent 58%), radial-gradient(circle at 76% 72%, #3B0E2E 0, transparent 62%), linear-gradient(135deg, #3B0E2E, #120B09)"></div>
+        <div class="mu-deck-panel__in">
+          <div class="panel-head" data-region="deck-tabs"><div class="tabs" role="group" aria-label="Platform"><button class="tab" type="button" aria-pressed="true" data-act="platform" data-arg="spotify">Spotify</button><button class="tab" type="button" aria-pressed="false" data-act="platform" data-arg="ytm">YouTube Music</button></div>
+        <div class="tabs" role="group" aria-label="List"><button class="tab" type="button" aria-pressed="true" data-act="list" data-arg="artists">Artists</button><button class="tab" type="button" aria-pressed="false" data-act="list" data-arg="songs">Songs</button><button class="tab" type="button" aria-pressed="false" data-act="list" data-arg="albums">Albums</button></div></div>
+          <div class="mu-deck">
+            <div>
+              <div class="mu-tt" aria-hidden="true" data-mu-tt data-drag="false" style="--ic: #FF6A2A"><div class="mu-tt-in" data-mu-in>
+            <span class="mu-glow"></span>
+            <div class="mu-disc" data-mu-disc style="transform: rotate(0deg)"><span class="mu-sheen"></span><span class="mu-mark"></span></div>
+            <div class="mu-ticks"><span class="mu-tick" data-mu-tick="0" data-on="true"><span style="--a: 0deg">1</span></span><span class="mu-tick" data-mu-tick="1" data-on="false"><span style="--a: 72deg">2</span></span><span class="mu-tick" data-mu-tick="2" data-on="false"><span style="--a: 144deg">3</span></span><span class="mu-tick" data-mu-tick="3" data-on="false"><span style="--a: 216deg">4</span></span><span class="mu-tick" data-mu-tick="4" data-on="false"><span style="--a: 288deg">5</span></span></div>
+            <div class="mu-label" data-mu-label style="background: radial-gradient(circle at 28% 30%, #FF6A2A 0, transparent 58%), radial-gradient(circle at 76% 72%, #3B0E2E 0, transparent 62%), linear-gradient(135deg, #3B0E2E, #120B09)"><b>Asake</b></div>
+          </div></div>
+              <label class="t-label mu-hint" for="mu-range" data-region="hint"><span>Tap a row, drag the record, or scrub</span><span>Spotify · Artists</span></label>
+              <input class="range" id="mu-range" type="range" min="1" max="5" step="1" value="1" aria-valuetext="Number 1: Asake" data-mu-range>
+            </div>
+            <div>
+              <div aria-live="polite" data-region="now"><div class="w-swap">
+            <p class="mu-rank" aria-hidden="true">01</p>
+            <p class="mu-name">Asake</p>
+            <p class="mu-meta">4,350 minutes · top 0.5% of listeners</p>
+            <div class="mu-listen"><a class="btn" href="https://open.spotify.com/search/Asake" target="_blank" rel="noopener">Open in Spotify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a><a class="btn" href="https://music.youtube.com/search?q=Asake" target="_blank" rel="noopener">Open in YouTube Music<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a></div>
+          </div></div>
+              <div data-region="list"><ol class="mu-list" aria-label="Spotify top artists"><li><button type="button" aria-pressed="true" data-act="pick" data-arg="0"><span>Asake</span><span class="b"></span></button></li><li><button type="button" aria-pressed="false" data-act="pick" data-arg="1"><span>BNXN</span><span class="b"></span></button></li><li><button type="button" aria-pressed="false" data-act="pick" data-arg="2"><span>Seyi Vibez</span><span class="b"></span></button></li><li><button type="button" aria-pressed="false" data-act="pick" data-arg="3"><span>Omah Lay</span><span class="b"></span></button></li><li><button type="button" aria-pressed="false" data-act="pick" data-arg="4"><span>Victony</span><span class="b"></span></button></li></ol></div>
+            </div>
+          </div>
+          <div class="mu-facts" data-region="facts"><div><b>234</b><span>genres</span></div><div><b>300</b><span>artists played for the first time</span></div><div><b>1,327</b><span>artists in total</span></div><div><b>3,389</b><span>songs</span></div><div><b>20</b><span>Spotify’s guess at my listening age</span></div></div>
+        </div>
+      </div>
+      <p class="t-cap cs-fig__cap mu-deck-cap">Each pick opens the track on the platform you’re viewing first, with the others beside it. Play counts only appear where the apps showed them.</p>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Genres</p>
+      <h3 class="t-h cs-text__h">Mostly Afrobeats, wherever I listened.</h3>
+      <div class="cs-text__b tl-x"><p class="t-body">Spotify only gives a ranking, out of 234 genres. YouTube Music gives shares, so that one gets a bar. Tap a segment.</p></div>
+    </div>
+    <div class="g12 mu-genres">
+      <div class="mu-genres__rank w-rv">
+        <p class="t-label mu-genres__label">Spotify, ranked</p>
+        <ol class="mu-ladder"><li><b>Afrobeats</b></li><li><b>Pop Rap</b></li><li><b>Art Pop</b></li><li><b>Score</b></li><li><b>Trap Soul</b></li></ol>
+      </div>
+      <div class="mu-genres__share w-rv">
+        <p class="t-label">YouTube Music, by share</p>
+        <div aria-live="polite" data-region="share"><p class="mu-share__v">62%</p><p class="t-mid mu-share__name">Afrobeats</p></div>
+        <div class="mu-bar" role="group" aria-label="YouTube Music genre shares"><button class="mu-seg" type="button" aria-pressed="true" aria-label="Afrobeats, 62%" data-act="genre" data-arg="0" style="flex: 62 1 0px; background: #111110"></button><button class="mu-seg" type="button" aria-pressed="false" aria-label="Nigerian Street Music, 9%" data-act="genre" data-arg="1" style="flex: 9 1 0px; background: #65635D"></button><button class="mu-seg" type="button" aria-pressed="false" aria-label="Hip hop, 5%" data-act="genre" data-arg="2" style="flex: 5 1 0px; background: #95979B"></button><button class="mu-seg" type="button" aria-pressed="false" aria-label="Pop, 4%" data-act="genre" data-arg="3" style="flex: 4 1 0px; background: #B5B2AA"></button><button class="mu-seg" type="button" aria-pressed="false" aria-label="Afroswing, 4%" data-act="genre" data-arg="4" style="flex: 4 1 0px; background: #D9D7D0"></button><button class="mu-seg" type="button" aria-pressed="false" aria-label="Everything else, 16%" data-act="genre" data-arg="5" style="flex: 16 1 0px; background: #ECEBE6"></button></div>
+        <p class="t-label mu-share__note">Afrobeats 62 · Nigerian Street Music 9 · Hip hop 5 · Pop 4 · Afroswing 4 · everything else 16</p>
+      </div>
+    </div>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Top five artists, side by side</p>
+      <h3 class="t-h cs-text__h">Both apps agree on the top two.</h3>
+      <div class="cs-text__b tl-x"><p class="t-body">After that they drift. Seyi Vibez only shows up on Spotify, Ayra Starr only on YouTube Music, and the top songs don’t match at all.</p></div>
+    </div>
+    <div class="g12">
+      <table class="mu-cmp w-rv">
+        <caption class="sr-only">Top five artists on each platform</caption>
+        <thead><tr><th scope="col">Artist</th><th scope="col">Spotify</th><th scope="col">YouTube Music</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Asake</th><td><span class="mu-rk" data-top="true" data-none="false">1</span></td><td><span class="mu-rk" data-top="true" data-none="false">1</span></td></tr>
+          <tr><th scope="row">BNXN</th><td><span class="mu-rk" data-top="true" data-none="false">2</span></td><td><span class="mu-rk" data-top="true" data-none="false">2</span></td></tr>
+          <tr><th scope="row">Seyi Vibez</th><td><span class="mu-rk" data-top="false" data-none="false">3</span></td><td><span class="mu-rk" data-top="false" data-none="true">—</span></td></tr>
+          <tr><th scope="row">Omah Lay</th><td><span class="mu-rk" data-top="false" data-none="false">4</span></td><td><span class="mu-rk" data-top="false" data-none="false">3</span></td></tr>
+          <tr><th scope="row">Victony</th><td><span class="mu-rk" data-top="false" data-none="false">5</span></td><td><span class="mu-rk" data-top="false" data-none="false">4</span></td></tr>
+          <tr><th scope="row">Ayra Starr</th><td><span class="mu-rk" data-top="false" data-none="true">—</span></td><td><span class="mu-rk" data-top="false" data-none="false">5</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="cs-fig">
+      <p class="t-label">Top albums on Spotify</p>
+      <ol class="mu-sleeves"><li><button class="mu-sleeve" type="button" aria-pressed="false" data-out="false" data-act="album" data-arg="0" aria-label="Number 1: M$NEY" style="--sb: #FF6A2A; --sf: #22090C; --art: radial-gradient(circle at 28% 30%, #FF6A2A 0, transparent 58%), radial-gradient(circle at 76% 72%, #0E3B3A 0, transparent 62%), linear-gradient(135deg, #0E3B3A, #120B09)">
+          <span class="mu-sleeve__v" aria-hidden="true" data-vinyl></span>
+          <span class="mu-sleeve__f"><small>No. 1</small><b>M$NEY</b></span>
+        </button></li><li><button class="mu-sleeve" type="button" aria-pressed="false" data-out="false" data-act="album" data-arg="1" aria-label="Number 2: CLARITY OF MIND" style="--sb: #F7E6DA; --sf: #22090C; --art: radial-gradient(circle at 28% 30%, #F7E6DA 0, transparent 58%), radial-gradient(circle at 76% 72%, #2A1A4A 0, transparent 62%), linear-gradient(135deg, #2A1A4A, #120B09)">
+          <span class="mu-sleeve__v" aria-hidden="true" data-vinyl></span>
+          <span class="mu-sleeve__f"><small>No. 2</small><b>CLARITY OF MIND</b></span>
+        </button></li><li><button class="mu-sleeve" type="button" aria-pressed="false" data-out="false" data-act="album" data-arg="2" aria-label="Number 3: M$NEY Live in London" style="--sb: #4A1219; --sf: #F7E6DA; --art: radial-gradient(circle at 28% 30%, #FF9A6B 0, transparent 58%), radial-gradient(circle at 76% 72%, #2A1A4A 0, transparent 62%), linear-gradient(135deg, #2A1A4A, #120B09)">
+          <span class="mu-sleeve__v" aria-hidden="true" data-vinyl></span>
+          <span class="mu-sleeve__f"><small>No. 3</small><b>M$NEY Live in London</b></span>
+        </button></li><li><button class="mu-sleeve" type="button" aria-pressed="false" data-out="false" data-act="album" data-arg="3" aria-label="Number 4: Work of Art" style="--sb: #C98B74; --sf: #22090C; --art: radial-gradient(circle at 28% 30%, #D9B8A8 0, transparent 58%), radial-gradient(circle at 76% 72%, #1A2A4A 0, transparent 62%), linear-gradient(135deg, #1A2A4A, #120B09)">
+          <span class="mu-sleeve__v" aria-hidden="true" data-vinyl></span>
+          <span class="mu-sleeve__f"><small>No. 4</small><b>Work of Art</b></span>
+        </button></li><li><button class="mu-sleeve" type="button" aria-pressed="false" data-out="false" data-act="album" data-arg="4" aria-label="Number 5: Starrgirl" style="--sb: #FFB8C8; --sf: #22090C; --art: radial-gradient(circle at 28% 30%, #FFB8C8 0, transparent 58%), radial-gradient(circle at 76% 72%, #3A2A10 0, transparent 62%), linear-gradient(135deg, #3A2A10, #120B09)">
+          <span class="mu-sleeve__v" aria-hidden="true" data-vinyl></span>
+          <span class="mu-sleeve__f"><small>No. 5</small><b>Starrgirl</b></span>
+        </button></li></ol>
+      <p class="t-cap cs-fig__cap">Hover or tap a sleeve to pull the record out.</p>
+    </figure>
+
+    <div class="cs-text tl-x">
+      <p class="t-label cs-text__label">Right now</p>
+      <h3 class="t-h cs-text__h">For what I’m playing today, there’s a thing I built.</h3>
+      <p class="t-body cs-text__b"><a class="link-u" href="https://now-playing.balogunoluwasogo.com/" target="_blank" rel="noopener">Spotify Now Playing ↗</a> shows my current track, live. It has nothing to do with these Wrapped numbers. It’s in <a class="link-u" href="#built">chapter 05</a>.</p>
+    </div>
+  </div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#watching" style="--c: #1531F5"><span class="cs-foot__dot" aria-hidden="true"></span>Watching</a>
+    </div>
+  </div>
+<!-- /gen:music -->
+    </section>
+    <section id="watching" class="cs wa" aria-labelledby="watch-title" data-gen="126qqjc">
+<!-- gen:watching -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker"><button class="copy-btn" type="button" data-copy="watching"><span aria-live="polite">Copy link</span></button></div>
+      <h2 class="t-display" id="watch-title">Watching</h2>
+      <p class="t-sub">Apparently, I like knowing how things work. Especially phones and visual effects.</p>
+    </div>
+    <dl class="cs-meta"><div><dt>Source</dt><dd>YouTube recap</dd></div><div><dt>Most watched</dt><dd>Marques Brownlee</dd></div><div><dt>Standing</dt><dd>Top 0.2% of his viewers</dd></div><div><dt>Top interest</dt><dd>Visual effects breakdowns</dd></div></dl>
+  </div>
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="wa-tv" data-wa-tv>
+          <div class="wa-screen">
+            <span class="wa-static" aria-hidden="true" data-wa-static></span>
+            <div aria-live="polite" class="wa-screen__in" data-region="screen"><div class="w-swap wa-show">
+            <div class="wa-slot-video"><p class="t-label wa-slot-video__text">Marques Brownlee’s top videos play here on the live site</p></div>
+            <p class="wa-name">Marques Brownlee</p>
+            <span class="wa-badge">Top 0.2% of viewers</span>
+            <p class="wa-open"><a href="https://www.youtube.com/@mkbhd" target="_blank" rel="noopener">Open the channel on YouTube ↗</a></p>
+          </div></div>
+          </div>
+          <div class="wa-remote">
+            <div class="wa-remote__btns">
+              <button class="ibtn" type="button" aria-label="Previous channel" data-act="step" data-arg="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg></button>
+              <button class="ibtn" type="button" aria-label="Next channel" data-act="step" data-arg="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+            </div>
+            <ol class="wa-chlist" aria-label="Top channels"><li><button type="button" aria-pressed="true" data-act="channel" data-arg="0"><span>Marques Brownlee</span></button></li><li><button type="button" aria-pressed="false" data-act="channel" data-arg="1"><span>Corridor Crew</span></button></li><li><button type="button" aria-pressed="false" data-act="channel" data-arg="2"><span>Cruise</span></button></li><li><button type="button" aria-pressed="false" data-act="channel" data-arg="3"><span>Mrwhosetheboss</span></button></li><li><button type="button" aria-pressed="false" data-act="channel" data-arg="4"><span>Orion Taraban</span></button></li></ol>
+          </div>
+        </div>
+      </div>
+      <p class="t-cap cs-fig__cap">Viewing recap.</p>
+    </figure>
+
+    <div class="wa-ticker" aria-label="Top interests">
+      <div class="wa-ticker__in"><span>Visual effects breakdowns</span><span>Smartphone reviews</span><span>Modern dating dynamics</span><span>Software engineering</span><span>Superhero cinematic universes</span><span class="wa-dup" aria-hidden="true">Visual effects breakdowns</span><span class="wa-dup" aria-hidden="true">Smartphone reviews</span><span class="wa-dup" aria-hidden="true">Modern dating dynamics</span><span class="wa-dup" aria-hidden="true">Software engineering</span><span class="wa-dup" aria-hidden="true">Superhero cinematic universes</span></div>
+    </div>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Eras</p>
+      <h3 class="t-h cs-text__h">YouTube says I had four eras.</h3>
+      <div class="cs-text__b tl-x"><p class="t-body">Its word, not mine. Drag across the year and it snaps to the nearest one.</p></div>
+    </div>
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div aria-live="polite" data-region="era"><div class="wa-era w-swap">
+          <div class="wa-era__t">
+            <p class="t-label">January 2026</p>
+            <p class="wa-era__title">Web design side quest</p>
+          </div>
+          <ul class="wa-era__l"><li>Freelance client strategies</li><li>UX portfolio tips</li></ul>
+        </div></div>
+      </div>
+      <div class="wa-range">
+        <input class="range wa-range__input" type="range" min="1" max="12" step="1" value="1" aria-label="Month" aria-valuetext="January: Web design side quest" data-wa-month>
+        <div class="wa-months" aria-hidden="true"><span class="wa-m" data-wa-m="1" data-era="true" data-on="true">J</span><span class="wa-m" data-wa-m="2" data-era="false" data-on="false">F</span><span class="wa-m" data-wa-m="3" data-era="true" data-on="false">M</span><span class="wa-m" data-wa-m="4" data-era="false" data-on="false">A</span><span class="wa-m" data-wa-m="5" data-era="false" data-on="false">M</span><span class="wa-m" data-wa-m="6" data-era="true" data-on="false">J</span><span class="wa-m" data-wa-m="7" data-era="false" data-on="false">J</span><span class="wa-m" data-wa-m="8" data-era="true" data-on="false">A</span><span class="wa-m" data-wa-m="9" data-era="false" data-on="false">S</span><span class="wa-m" data-wa-m="10" data-era="false" data-on="false">O</span><span class="wa-m" data-wa-m="11" data-era="false" data-on="false">N</span><span class="wa-m" data-wa-m="12" data-era="false" data-on="false">D</span></div>
+      </div>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Daily rhythm</p>
+      <h3 class="t-h cs-text__h">What a day of it looked like.</h3>
+      <div class="cs-text__b tl-x"><div data-region="rhythm"><p class="t-body">It’s … in Lagos right now.</p></div></div>
+    </div>
+    <div class="wa-day w-rv" data-region="slots"><div class="wa-slot">
+          <p class="t-label wa-slot__head"><span>Morning</span><span></span></p>
+          <p class="t-mid wa-slot__text">Tech news and software workflows</p>
+        </div><div class="wa-slot">
+          <p class="t-label wa-slot__head"><span>Afternoon</span><span></span></p>
+          <p class="t-mid wa-slot__text">Design tutorials and fitness tips</p>
+        </div><div class="wa-slot">
+          <p class="t-label wa-slot__head"><span>Night</span><span></span></p>
+          <p class="t-mid wa-slot__text">Cinema analysis and funny shorts</p>
+        </div></div>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Two quiz questions YouTube asked me</p>
+      <h3 class="t-h cs-text__h">Your turn. Guess.</h3>
+    </div>
+    <div class="g12 wa-quiz">
+      <div class="wa-quiz__q w-rv" data-region="quiz-0"><p class="t-mid">Early in 2026, which brand ran my tech watch history?</p>
+          <div class="tabs" role="group" aria-label="Early in 2026, which brand ran my tech watch history?"><button class="btn wa-quiz__opt" type="button" aria-pressed="false" data-state="idle" data-act="guess" data-arg="0:0">Apple</button><button class="btn wa-quiz__opt" type="button" aria-pressed="false" data-state="idle" data-act="guess" data-arg="0:1">Google</button><button class="btn wa-quiz__opt" type="button" aria-pressed="false" data-state="idle" data-act="guess" data-arg="0:2">Samsung</button></div>
+          <p class="t-label" aria-live="polite">Pick one.</p></div>
+      <div class="wa-quiz__q w-rv" data-region="quiz-1"><p class="t-mid">Which recurring series was a staple of my VFX deep dives?</p>
+          <div class="tabs" role="group" aria-label="Which recurring series was a staple of my VFX deep dives?"><button class="btn wa-quiz__opt" type="button" aria-pressed="false" data-state="idle" data-act="guess" data-arg="1:0">VFX Artists React</button><button class="btn wa-quiz__opt" type="button" aria-pressed="false" data-state="idle" data-act="guess" data-arg="1:1">Honest Trailers</button><button class="btn wa-quiz__opt" type="button" aria-pressed="false" data-state="idle" data-act="guess" data-arg="1:2">Tech Hot Takes</button></div>
+          <p class="t-label" aria-live="polite">Pick one.</p></div>
+    </div>
+  </div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#screen" style="--c: #F6C44A"><span class="cs-foot__dot" aria-hidden="true"></span>Film &amp; TV</a>
+    </div>
+  </div>
+<!-- /gen:watching -->
+    </section>
+    <section id="screen" class="cs sc" aria-labelledby="screen-title" data-gen="1y5ispv">
+<!-- gen:screen -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker"><button class="copy-btn" type="button" data-copy="screen"><span aria-live="polite">Copy link</span></button></div>
+      <h2 class="t-display" id="screen-title">Film &amp; TV</h2>
+      <p class="t-sub">A little anime, a lot of sci-fi, and apparently quite a few people making questionable decisions.</p>
+    </div>
+    <dl class="cs-meta"><div><dt>Sources</dt><dd>Netflix, my media library</dd></div><div><dt>Titles</dt><dd>39</dd></div><div><dt>Most watched</dt><dd>Solo Leveling</dd></div><div><dt>Still going</dt><dd>The Mentalist, The Gentlemen</dd></div></dl>
+  </div>
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="sc-marquee" aria-live="polite" data-region="marquee"><p class="sc-now">Now showing · Anime &amp; animation</p>
+          <div class="sc-trailer-slot"><p>The official trailer for Solo Leveling plays here on the live site</p></div>
+          <p class="sc-title" data-rolling="false">Solo Leveling</p>
+          <div class="sc-src"><span>Library · No. 1</span></div>
+          <a class="sc-trailer" href="https://www.youtube.com/results?search_query=Solo%20Leveling%20official%20trailer" target="_blank" rel="noopener">Find the trailer on YouTube ↗</a></div>
+        <div class="sc-bar">
+          <div class="tabs" role="group" aria-label="Filter by genre" data-region="tags"><button class="tab" type="button" aria-pressed="true" data-act="tag" data-arg="all">All <small>39</small></button><button class="tab" type="button" aria-pressed="false" data-act="tag" data-arg="anime">Anime &amp; animation <small>7</small></button><button class="tab" type="button" aria-pressed="false" data-act="tag" data-arg="scifi">Sci-fi <small>8</small></button><button class="tab" type="button" aria-pressed="false" data-act="tag" data-arg="heroes">Heroes <small>4</small></button><button class="tab" type="button" aria-pressed="false" data-act="tag" data-arg="crime">Crime &amp; money <small>7</small></button><button class="tab" type="button" aria-pressed="false" data-act="tag" data-arg="other">Everything else <small>13</small></button></div>
+          <div class="tabs" role="group" aria-label="Filter by source" data-region="srcs"><button class="tab" type="button" aria-pressed="true" data-act="src" data-arg="all">Both</button><button class="tab" type="button" aria-pressed="false" data-act="src" data-arg="netflix">Netflix</button><button class="tab" type="button" aria-pressed="false" data-act="src" data-arg="library">Library</button></div>
+        </div>
+        <ul class="sc-shelf" aria-label="Titles. Open one for details." data-region="shelf"><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="anime" aria-pressed="true" aria-haspopup="dialog" data-act="poster" data-arg="Solo Leveling"><b>Solo Leveling</b><span class="sc-g">Anime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="anime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Jujutsu Kaisen"><b>Jujutsu Kaisen</b><span class="sc-g">Anime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="scifi" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Severance"><b>Severance</b><span class="sc-g">Sci-fi</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="scifi" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Dark Matter"><b>Dark Matter</b><span class="sc-g">Sci-fi</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="anime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Common Side Effects"><b>Common Side Effects</b><span class="sc-g">Anime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Atlanta"><b>Atlanta</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="heroes" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Wonder Man"><b>Wonder Man</b><span class="sc-g">Heroes</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="heroes" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Agatha All Along"><b>Agatha All Along</b><span class="sc-g">Heroes</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="A Knight of the Seven Kingdoms"><b>A Knight of the Seven Kingdoms</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="heroes" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Daredevil: Born Again"><b>Daredevil: Born Again</b><span class="sc-g">Heroes</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="heroes" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="The Boys"><b>The Boys</b><span class="sc-g">Heroes</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="scifi" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="The Gorge"><b>The Gorge</b><span class="sc-g">Sci-fi</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Mortal Kombat II"><b>Mortal Kombat II</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="anime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="The Wild Robot"><b>The Wild Robot</b><span class="sc-g">Anime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="crime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Crime 101"><b>Crime 101</b><span class="sc-g">Crime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="crime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Margin Call"><b>Margin Call</b><span class="sc-g">Crime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="scifi" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Project Hail Mary"><b>Project Hail Mary</b><span class="sc-g">Sci-fi</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="crime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="The Gentlemen"><b>The Gentlemen</b><span class="sc-g">Crime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="F1: The Movie"><b>F1: The Movie</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="scifi" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Dune: Part Two"><b>Dune: Part Two</b><span class="sc-g">Sci-fi</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="scifi" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Star Wars: The Mandalorian and Grogu"><b>Star Wars: The Mandalorian and Grogu</b><span class="sc-g">Sci-fi</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Marty Supreme"><b>Marty Supreme</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Obsession"><b>Obsession</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="crime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="The Big Short"><b>The Big Short</b><span class="sc-g">Crime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="crime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Wolfs"><b>Wolfs</b><span class="sc-g">Crime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="scifi" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Dune"><b>Dune</b><span class="sc-g">Sci-fi</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="anime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="The Summit of the Gods"><b>The Summit of the Gods</b><span class="sc-g">Anime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Jerry Maguire"><b>Jerry Maguire</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="crime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="The Mentalist"><b>The Mentalist</b><span class="sc-g">Crime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="GOAT"><b>GOAT</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Swapped"><b>Swapped</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="scifi" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Furiosa: A Mad Max Saga"><b>Furiosa: A Mad Max Saga</b><span class="sc-g">Sci-fi</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Troll 2"><b>Troll 2</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="War Machine"><b>War Machine</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="His &amp; Hers"><b>His &amp; Hers</b><span class="sc-g">Other</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="anime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Splinter Cell: Deathwatch"><b>Splinter Cell: Deathwatch</b><span class="sc-g">Anime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="anime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="Vinland Saga"><b>Vinland Saga</b><span class="sc-g">Anime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="crime" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="No Country for Old Men"><b>No Country for Old Men</b><span class="sc-g">Crime</span></button></li><li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="other" aria-pressed="false" aria-haspopup="dialog" data-act="poster" data-arg="The Diplomat"><b>The Diplomat</b><span class="sc-g">Other</span></button></li></ul>
+        <div class="sc-foot">
+          <div class="sc-foot__l">
+            <button class="btn" type="button" data-act="shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>Pick one for me</button>
+            <span class="t-label" aria-live="polite" data-region="count">39 of 39 · tap a poster for details</span>
+          </div>
+          <div class="sc-foot__r">
+            <button class="ibtn" type="button" aria-label="Scroll shelf left" data-act="scroll" data-arg="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button class="ibtn" type="button" aria-label="Scroll shelf right" data-act="scroll" data-arg="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="t-cap cs-fig__cap">Library snapshots from December, not a full watch history. “No. 3” is third by most watched in my library. Genre tags are mine.</p>
+    </figure>
+    <div class="cs-text tl-x">
+      <p class="t-label cs-text__label">Reading the shelf</p>
+      <h3 class="t-h cs-text__h">Sci-fi wins, if you don’t count “everything else.”</h3>
+      <div class="cs-text__b"><p class="t-body">Eight sci-fi titles, seven anime and animation, seven about crime or money.</p></div>
+    </div>
+  </div>
+  <div data-modal-host></div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#fitness" style="--c: #D23A22"><span class="cs-foot__dot" aria-hidden="true"></span>Fitness &amp; sports</a>
+    </div>
+  </div>
+<!-- /gen:screen -->
+    </section>
+    <section id="fitness" class="cs fi" aria-labelledby="fit-title" data-gen="h4kx7">
+<!-- gen:fitness -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker"><button class="copy-btn" type="button" data-copy="fitness"><span aria-live="polite">Copy link</span></button></div>
+      <h2 class="t-display" id="fit-title">Day one again</h2>
+      <p class="t-sub">I called it that in January. By November I had a new running PR. The 200 kg beltless deadlift is still a number to chase.</p>
+    </div>
+    <dl class="cs-meta"><div><dt>Running PR</dt><dd>5.03 km in 33:16</dd></div><div><dt>Pace</dt><dd>6:36 per km</dd></div><div><dt>Lifting goal</dt><dd>200 kg beltless, set Sep 1</dd></div><div><dt>Taekwondo</dt><dd>Since 2015</dd></div></dl>
+  </div>
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="panel-head">
+          <p class="t-label">Nov 22 · morning run · new PR</p>
+          <button class="btn" type="button" data-act="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>Replay the run</button>
+        </div>
+        <div class="fi-pr">
+          <div class="fi-pr__l">
+            <p class="fi-clock" aria-live="off" data-fi-clock>33:16</p>
+            <div class="fi-split">
+              <div><span class="t-label">Distance</span><b data-fi-km>5.03 km</b></div>
+              <div><span class="t-label">Pace</span><b>6:36 /km</b></div>
+              <div><span class="t-label">Finish</span><b>33:16</b></div>
+            </div>
+            <label class="t-label fi-scrub" for="fi-km">Scrub the run · time shown at my average pace</label>
+            <input class="range fi-range" id="fi-km" type="range" min="0" max="503" step="1" value="503" aria-valuetext="5.03 kilometres, 33:16" data-fi-range>
+          </div>
+          <div class="fi-pr__r">
+            <svg class="fi-track" viewBox="0 0 400 260" aria-hidden="true">
+              <rect class="lane" x="24" y="24" width="352" height="212" rx="106"></rect>
+              <rect class="done" x="24" y="24" width="352" height="212" rx="106" pathLength="1000" style="stroke-dasharray: 1000 1000" data-fi-done></rect>
+              <circle class="fi-runner" cx="129.1" cy="24.0" r="11" data-fi-runner></circle>
+              <text class="fi-track__text" x="200" y="136" text-anchor="middle">Lagos · 5.03 km</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="cs-fig__cap fi-runlinks"><a class="t-label link-u" href="https://www.instagram.com/balogunoluwasogo/reel/DgCiFPiCyXV/" target="_blank" rel="noopener">Instagram post ↗</a><a class="t-label link-u" href="https://www.tiktok.com/@balogun_sogo/video/7710930834722770228" target="_blank" rel="noopener">TikTok post ↗</a></div>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">The gallery</p>
+      <h3 class="t-h cs-text__h">Squat depth, back to deadlifts, a lot of pull-up bar.</h3>
+      <div class="cs-text__b tl-x"><p class="t-body">Clips and photos from the year. Tap one to see it properly.</p></div>
+    </div>
+    <figure class="cs-fig">
+      <div class="tabs" role="group" aria-label="Filter" data-region="filters"><button class="tab" type="button" aria-pressed="true" data-act="filter" data-arg="all">All <small>25</small></button><button class="tab" type="button" aria-pressed="false" data-act="filter" data-arg="squat">Squat <small>6</small></button><button class="tab" type="button" aria-pressed="false" data-act="filter" data-arg="deadlift">Deadlift <small>2</small></button><button class="tab" type="button" aria-pressed="false" data-act="filter" data-arg="upper">Upper body <small>9</small></button><button class="tab" type="button" aria-pressed="false" data-act="filter" data-arg="legs">Legs <small>2</small></button><button class="tab" type="button" aria-pressed="false" data-act="filter" data-arg="run">Run <small>1</small></button></div>
+      <ul class="fi-gal" aria-label="Training clips and photos" data-region="gallery"><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Jan 8, “Day one again.”. Open viewer." data-act="view" data-arg="0">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>“Day one again.”</b><span>Jan 8 · Gym</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Jan 9, Squat session. Open viewer." data-act="view" data-arg="1">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Squat session</b><span>Jan 9 · Squat</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Jan 14, Two squat posts in one day. Open viewer." data-act="view" data-arg="2">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Two squat posts in one day</b><span>Jan 14 · Squat</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Jan 16, “Evolve”. Open viewer." data-act="view" data-arg="3">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>“Evolve”</b><span>Jan 16 · Gym</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Jan 28, “Consistency”. Open viewer." data-act="view" data-arg="4">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>“Consistency”</b><span>Jan 28 · Gym</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Feb 13, Squats, working on depth. Open viewer." data-act="view" data-arg="5">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Squats, working on depth</b><span>Feb 13 · Squat</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Mar 2, Upper body. Open viewer." data-act="view" data-arg="6">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Upper body</b><span>Mar 2 · Upper body</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Mar 3, Bulgarian split squats. Open viewer." data-act="view" data-arg="7">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Bulgarian split squats</b><span>Mar 3 · Legs</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Mar 11, Barbell bench press. Open viewer." data-act="view" data-arg="8">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Barbell bench press</b><span>Mar 11 · Upper body</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Mar 15, Squats. Open viewer." data-act="view" data-arg="9">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Squats</b><span>Mar 15 · Squat</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Mar 22, Pull-up bar. Open viewer." data-act="view" data-arg="10">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Pull-up bar</b><span>Mar 22 · Upper body</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Apr 1, Back to deadlifts after a break. Open viewer." data-act="view" data-arg="11">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Back to deadlifts after a break</b><span>Apr 1 · Deadlift</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Apr 3, Pull-up bar. Open viewer." data-act="view" data-arg="12">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Pull-up bar</b><span>Apr 3 · Upper body</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Apr 4, Upper body. Open viewer." data-act="view" data-arg="13">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Upper body</b><span>Apr 4 · Upper body</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Apr 5, Barbell squat. Open viewer." data-act="view" data-arg="14">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Barbell squat</b><span>Apr 5 · Squat</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Apr 16, Incline dumbbell press. Open viewer." data-act="view" data-arg="15">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Incline dumbbell press</b><span>Apr 16 · Upper body</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="May 19, Barbell session. Open viewer." data-act="view" data-arg="16">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Barbell session</b><span>May 19 · Gym</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Aug 21, Incline barbell bench press. Open viewer." data-act="view" data-arg="17">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Incline barbell bench press</b><span>Aug 21 · Upper body</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Aug 29, Leg day highlights. Open viewer." data-act="view" data-arg="18">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Leg day highlights</b><span>Aug 29 · Legs</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Sep 1, Beltless deadlifts. Goal written down: 200 kg. Open viewer." data-act="view" data-arg="19">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Beltless deadlifts. Goal written down: 200 kg</b><span>Sep 1 · Deadlift</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Sep 6, Pull-up bar. Open viewer." data-act="view" data-arg="20">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Pull-up bar</b><span>Sep 6 · Upper body</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Oct 28, Barbell squat. Open viewer." data-act="view" data-arg="21">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Barbell squat</b><span>Oct 28 · Squat</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="true" aria-haspopup="dialog" aria-label="Nov 22, Running PR · 5.03 km in 33:16. Open viewer." data-act="view" data-arg="22">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Running PR · 5.03 km in 33:16</b><span>Nov 22 · Run</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="photo" data-hl="false" aria-haspopup="dialog" aria-label="Nov 29, Gym portrait set. Open viewer." data-act="view" data-arg="23">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Photos goes here</span><span class="fi-tile__badge">Photos</span></span>
+          <span class="fi-tile__c"><b>Gym portrait set</b><span>Nov 29 · Gym</span></span>
+        </button></li><li class="fi-gal__item"><button class="fi-tile" type="button" data-kind="video" data-hl="false" aria-haspopup="dialog" aria-label="Nov 29, Incline barbell press. Open viewer." data-act="view" data-arg="24">
+          <span class="fi-tile__m"><span class="fi-tile__ph">Clip goes here</span><span class="fi-tile__badge">Clip</span></span>
+          <span class="fi-tile__c"><b>Incline barbell press</b><span>Nov 29 · Upper body</span></span>
+        </button></li></ul>
+      <div class="fi-social">
+        <p class="t-label">More on my socials. Not everything’s here.</p>
+        <div class="fi-social__links"><a class="btn" href="https://www.instagram.com/balogunoluwasogo/" target="_blank" rel="noopener">Instagram · @balogunoluwasogo ↗</a><a class="btn" href="https://www.tiktok.com/@balogun_sogo" target="_blank" rel="noopener">TikTok · @balogun_sogo ↗</a></div>
+      </div>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">The goal</p>
+      <h3 class="t-h cs-text__h">200 kg beltless. A target, not a lift.</h3>
+      <div class="cs-text__b tl-x"><p class="t-body">I got back to deadlifts in April and wrote the number down on Sep 1. Load the bar yourself: a 20 kg bar, plates added in pairs.</p></div>
+    </div>
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="fi-load">
+          <div class="fi-load__l">
+            <p class="t-label">On the bar</p>
+            <p class="fi-total" aria-live="polite" data-region="total">20<small>kg</small></p>
+            <p class="fi-msg" data-region="msg">Empty bar. Add some plates.</p>
+          </div>
+          <div class="fi-load__r">
+            <div class="fi-bar" role="img" aria-label="Bar loaded to 20 kilograms" data-fi-bar>
+              <div class="fi-side fi-side--l" data-region="plates-l"></div>
+              <span class="fi-sleeve"></span>
+              <span class="fi-gap"></span>
+              <span class="fi-sleeve"></span>
+              <div class="fi-side" data-region="plates-r"></div>
+            </div>
+            <div class="fi-adds" role="group" aria-label="Add plates" data-region="adds"><button class="btn" type="button" aria-label="Add a pair of 25 kg plates" data-act="plate" data-arg="25">+25</button><button class="btn" type="button" aria-label="Add a pair of 20 kg plates" data-act="plate" data-arg="20">+20</button><button class="btn" type="button" aria-label="Add a pair of 15 kg plates" data-act="plate" data-arg="15">+15</button><button class="btn" type="button" aria-label="Add a pair of 10 kg plates" data-act="plate" data-arg="10">+10</button><button class="btn" type="button" aria-label="Add a pair of 5 kg plates" data-act="plate" data-arg="5">+5</button>
+              <button class="btn" type="button" data-act="undo" disabled>Undo</button>
+              <button class="btn" type="button" data-act="goal">Load the goal</button></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">Taekwondo</p>
+      <h3 class="t-h cs-text__h">Since 2015. Less of it lately.</h3>
+      <div class="cs-text__b">
+        <div class="fi-belt" aria-hidden="true"><span class="t-label">2015</span><span class="fi-belt__line"></span></div>
+        <p class="t-body tl-x fi-belt__text">It turned into something else this year: a fighting game in the browser. That’s in <a class="link-u" href="#built">the next chapter</a>.</p>
+      </div>
+    </div>
+  </div>
+  <div data-modal-host></div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#built" style="--c: #8FB51F"><span class="cs-foot__dot" aria-hidden="true"></span>Things I built</a>
+    </div>
+  </div>
+<!-- /gen:fitness -->
+    </section>
+    <section id="built" class="cs bu" aria-labelledby="built-title" data-gen="16oykuq">
+<!-- gen:built -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker"><button class="copy-btn" type="button" data-copy="built"><span aria-live="polite">Copy link</span></button></div>
+      <h2 class="t-display" id="built-title">Things I built</h2>
+      <p class="t-sub">Products, experiments and client work. Not all of it started this year. All of it got worked on.</p>
+    </div>
+    <dl class="cs-meta"><div><dt>Products</dt><dd>JobTrackr, Dojang</dd></div><div><dt>Experiments</dt><dd>Artifacts, Morrow Studio, Now Playing</dd></div><div><dt>Client &amp; portfolio</dt><dd>Four</dd></div><div><dt>Browse</dt><dd>Pick one, or use ← →</dd></div></dl>
+  </div>
+  <div class="cs-body">
+    <div class="bu-layout" data-bu-layout>
+      <nav class="bu-index" aria-label="Projects">
+        <div class="bu-group">
+          <h3>Products</h3>
+          <ul><li><button type="button" aria-pressed="true" data-act="project" data-arg="0"><span>JobTrackr</span></button></li><li><button type="button" aria-pressed="false" data-act="project" data-arg="1"><span>Dojang</span></button></li></ul>
+        </div>
+        <div class="bu-group">
+          <h3>Experiments &amp; studies</h3>
+          <ul><li><button type="button" aria-pressed="false" data-act="project" data-arg="2"><span>Artifacts</span></button></li><li><button type="button" aria-pressed="false" data-act="project" data-arg="3"><span>Morrow Studio</span></button></li><li><button type="button" aria-pressed="false" data-act="project" data-arg="4"><span>Spotify Now Playing</span></button></li></ul>
+        </div>
+        <div class="bu-group">
+          <h3>Client &amp; portfolio · not all from 2026</h3>
+          <ul><li><button type="button" aria-pressed="false" data-act="project" data-arg="5"><span>balogunoluwasogo.com</span></button></li><li><button type="button" aria-pressed="false" data-act="project" data-arg="6"><span>Ace Trail Tutors</span></button></li><li><button type="button" aria-pressed="false" data-act="project" data-arg="7"><span>Triangle</span></button></li><li><button type="button" aria-pressed="false" data-act="project" data-arg="8"><span>All That Is Kim</span></button></li></ul>
+        </div>
+      </nav>
+      <article class="bu-ex" aria-labelledby="bu-ex-title">
+        <div class="bu-ex__in w-swap" aria-live="polite" data-region="detail"><div class="bu-ex__head">
+          <p class="t-label">Products</p>
+          <h3 class="bu-ex__t" id="bu-ex-title">JobTrackr</h3>
+          <p class="t-sub bu-ex__why">A job application tracker. I designed it, built it, and this year learned what it takes to run it.</p>
+        </div>
+        <dl class="bu-ex__meta"><div><dt class="k">Role</dt><dd>Product design and full-stack engineering</dd></div><div><dt class="k">Stack</dt><dd>Next.js, NestJS, Supabase, Drizzle</dd></div><div><dt class="k">Status</dt><dd>Live, in beta</dd></div></dl>
+        <div class="bu-media"><p><b>JobTrackr · import wizard and URL extraction</b>Placeholder. Real footage goes here.</p></div>
+        <div class="bu-links"><a href="https://jobtrackr.site" target="_blank" rel="noopener">jobtrackr.site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a><a href="https://www.balogunoluwasogo.com/work/jobtrackr" target="_blank" rel="noopener">Case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a><a href="#writing">The write-up<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a></div>
+        <div class="bu-nav">
+          <button type="button" data-act="step" data-arg="-1"><small>Previous</small><b>← All That Is Kim</b></button>
+          <button type="button" data-act="step" data-arg="1"><small>Next</small><b>Dojang →</b></button>
+        </div></div>
+      </article>
+    </div>
+  </div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#work" style="--c: #111110"><span class="cs-foot__dot" aria-hidden="true"></span>Work &amp; learning</a>
+    </div>
+  </div>
+<!-- /gen:built -->
+    </section>
+    <section id="work" class="cs wo" aria-labelledby="work-title" data-gen="bt7of9">
+<!-- gen:work -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker"><button class="copy-btn" type="button" data-copy="work"><span aria-live="polite">Copy link</span></button></div>
+      <h2 class="t-display" id="work-title">Work &amp; learning</h2>
+      <p class="t-sub">I got promoted, kept working on systems people actually depend on, and went back to school.</p>
+    </div>
+    <dl class="cs-meta"><div><dt>Employer</dt><dd>AXA Mansard</dd></div><div><dt>Role</dt><dd>Intermediate Software Engineer, since September</dd></div><div><dt>Study</dt><dd>Master of IT, Miva Open University</dd></div><div><dt>Certificates</dt><dd>Google Cybersecurity, Google AI</dd></div></dl>
+  </div>
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="g12 wo-ms" role="group" aria-label="Milestones in 2026">
+        <span class="wo-ms__fill" aria-hidden="true" style="width: 66.67%" data-wo-fill></span>
+        <span class="t-label wo-ms__end wo-ms__end--start" aria-hidden="true">Jan</span>
+        <span class="t-label wo-ms__end wo-ms__end--end" aria-hidden="true">Dec</span>
+        <button class="wo-ms__b" type="button" aria-pressed="false" aria-label="May: Back to school" data-act="milestone" data-arg="5" style="grid-column: 5 / span 4">
+          <span class="wo-ms__dot" aria-hidden="true"></span>
+          <span class="wo-ms__when">May</span>
+          <span class="wo-ms__short">Back to school</span>
+        </button><button class="wo-ms__b" type="button" aria-pressed="true" aria-label="September: Intermediate Software Engineer" data-act="milestone" data-arg="9" style="grid-column: 9 / span 2">
+          <span class="wo-ms__dot" aria-hidden="true"></span>
+          <span class="wo-ms__when">September</span>
+          <span class="wo-ms__short">Promoted</span>
+        </button><button class="wo-ms__b" type="button" aria-pressed="false" aria-label="November: Google Cybersecurity Professional Certificate" data-act="milestone" data-arg="11" style="grid-column: 11 / span 2">
+          <span class="wo-ms__dot" aria-hidden="true"></span>
+          <span class="wo-ms__when">November</span>
+          <span class="wo-ms__short">Certificate</span>
+        </button>
+      </div>
+      <div aria-live="polite" data-region="detail"><div class="wo-detail w-swap">
+        <div class="wo-detail__h">
+          <p class="t-label">September</p>
+          <p class="t-h wo-detail__title">Intermediate Software Engineer</p>
+          <p class="t-label wo-detail__sub">AXA Mansard · promoted</p>
+        </div>
+        <div class="wo-detail__b">
+          <p class="t-body">Promoted at AXA Mansard, where most of my year went into enterprise insurance applications and the releases that ship them.</p>
+          <div class="wo-tags"><span>Systems integration</span><span>Multi-step forms</span><span>Admin workflows</span><span>Claims</span></div>
+        </div>
+      </div></div>
+      <p class="t-cap cs-fig__cap">Tap a milestone.</p>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">The day job</p>
+      <h3 class="t-h cs-text__h">Enterprise insurance applications.</h3>
+      <div class="cs-text__b tl-x">
+        <p class="t-body">Systems integration, multi-step forms, administrative workflows, digital employee profiles, claims and operational improvements. I contributed to production releases and worked with other teams to get them out the door.</p>
+        <p class="t-body">The full version is the <a class="link-u" href="https://www.balogunoluwasogo.com/work/axa-mansard" target="_blank" rel="noopener">AXA Mansard case study</a> on my site.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#writing" style="--c: #B5B2AA"><span class="cs-foot__dot" aria-hidden="true"></span>Writing</a>
+    </div>
+  </div>
+<!-- /gen:work -->
+    </section>
+    <section id="writing" class="cs wr" aria-labelledby="write-title" data-gen="17fvgco">
+<!-- gen:writing -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker"><button class="copy-btn" type="button" data-copy="writing"><span aria-live="polite">Copy link</span></button></div>
+      <h2 class="t-display" id="write-title">Writing</h2>
+      <p class="t-sub">Five essays from November, on design, engineering and the things I built.</p>
+    </div>
+    <dl class="cs-meta"><div><dt>Published</dt><dd>4–30 November</dd></div><div><dt>Where</dt><dd>balogunoluwasogo.com/writing</dd></div><div><dt>Reading time</dt><dd>32 minutes, all five</dd></div><div><dt>Also on</dt><dd>Medium</dd></div></dl>
+  </div>
+  <div class="cs-body">
+    <div class="wr-index">
+      <ol class="wr-list" aria-label="Articles"><li><button type="button" aria-pressed="true" data-act="essay" data-arg="0"><span class="t">Metrics, Not Just for Metrics’ Sake</span><span class="d">30 November · 5 min read</span></button></li><li><button type="button" aria-pressed="false" data-act="essay" data-arg="1"><span class="t">The Challenge of Explaining What I Do</span><span class="d">20 November · 2 min read</span></button></li><li><button type="button" aria-pressed="false" data-act="essay" data-arg="2"><span class="t">Making a Fighting Game Feel Right in the Browser</span><span class="d">14 November · 9 min read</span></button></li><li><button type="button" aria-pressed="false" data-act="essay" data-arg="3"><span class="t">Building Job URL Extraction into JobTrackr</span><span class="d">8 November · 10 min read</span></button></li><li><button type="button" aria-pressed="false" data-act="essay" data-arg="4"><span class="t">The Space Between Design and Engineering</span><span class="d">4 November · 6 min read</span></button></li></ol>
+      <div class="wr-read-slot" data-region="read"><article class="wr-read w-swap" aria-live="polite">
+        <p class="t-label">30 November · 5 min read</p>
+        <h3 class="wr-read__h">Metrics, Not Just for Metrics’ Sake</h3>
+        <p class="t-body">Why I built JobTrackr’s Insights module, and what I actually want to learn from the numbers.</p>
+        <div class="wr-tags"><span>JobTrackr</span><span>Insights</span><span>Product</span></div>
+        <a class="link-u wr-read__link" href="https://www.balogunoluwasogo.com/writing/metrics-not-just-for-metrics-sake" target="_blank" rel="noopener">Read it ↗</a>
+      </article></div>
+    </div>
+  </div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#rabbit-holes" style="--c: #A9B8FF"><span class="cs-foot__dot" aria-hidden="true"></span>Rabbit holes</a>
+    </div>
+  </div>
+<!-- /gen:writing -->
+    </section>
+    <section id="rabbit-holes" class="cs ra" aria-labelledby="rabbit-title" data-gen="1uaxko">
+<!-- gen:rabbit-holes -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker"><button class="copy-btn" type="button" data-copy="rabbit-holes"><span aria-live="polite">Copy link</span></button></div>
+      <h2 class="t-display" id="rabbit-title">Rabbit holes</h2>
+      <p class="t-sub">Things I went looking into this year. Most of them turned into something in chapter 05.</p>
+    </div>
+  </div>
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="cs-panel">
+        <div class="ra-map" data-ra-map>
+          <p class="t-label ra-map__head">Rabbit hole</p>
+          <p class="t-label ra-map__head ra-map__head--out">Where it went</p>
+          <ul class="ra-col ra-col--in" role="list">
+            <li class="ra-row" data-ra-hole="0" data-on="true" data-dim="false">
+              <button class="ra-row__btn" type="button" aria-pressed="true" data-act="hole" data-arg="0" data-ra-hover="0">
+                <span class="ra-row__name">Motion</span><span class="ra-row__meta">GSAP, ScrollTrigger, Lenis</span>
+              </button>
+              <div data-ra-note="0"><div class="ra-row__note"><p>Scroll-driven motion, smooth scrolling and interaction patterns. A lot of it ended up in Artifacts.</p><a href="#built">Artifacts <span aria-hidden="true">→</span></a></div></div>
+            </li>
+            <li class="ra-row" data-ra-hole="1" data-on="false" data-dim="true">
+              <button class="ra-row__btn" type="button" aria-pressed="false" data-act="hole" data-arg="1" data-ra-hover="1">
+                <span class="ra-row__name">Three.js</span><span class="ra-row__meta">Browser games</span>
+              </button>
+              <div data-ra-note="1"></div>
+            </li>
+            <li class="ra-row" data-ra-hole="2" data-on="false" data-dim="true">
+              <button class="ra-row__btn" type="button" aria-pressed="false" data-act="hole" data-arg="2" data-ra-hover="2">
+                <span class="ra-row__name">Sanity</span><span class="ra-row__meta">Structured content, live previews</span>
+              </button>
+              <div data-ra-note="2"></div>
+            </li>
+            <li class="ra-row" data-ra-hole="3" data-on="false" data-dim="true">
+              <button class="ra-row__btn" type="button" aria-pressed="false" data-act="hole" data-arg="3" data-ra-hover="3">
+                <span class="ra-row__name">Spotify API</span><span class="ra-row__meta">Live listening data</span>
+              </button>
+              <div data-ra-note="3"></div>
+            </li>
+            <li class="ra-row" data-ra-hole="4" data-on="false" data-dim="true">
+              <button class="ra-row__btn" type="button" aria-pressed="false" data-act="hole" data-arg="4" data-ra-hover="4">
+                <span class="ra-row__name">Supabase</span><span class="ra-row__meta">Auth, row-level security</span>
+              </button>
+              <div data-ra-note="4"></div>
+            </li>
+            <li class="ra-row" data-ra-hole="5" data-on="false" data-dim="true">
+              <button class="ra-row__btn" type="button" aria-pressed="false" data-act="hole" data-arg="5" data-ra-hover="5">
+                <span class="ra-row__name">VFX &amp; phones</span><span class="ra-row__meta">Breakdowns, reviews</span>
+              </button>
+              <div data-ra-note="5"></div>
+            </li>
+          </ul>
+          <svg class="ra-wire" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ra-wire__base" vector-effect="non-scaling-stroke" d="M0 5 C50 5 50 15 100 15" data-ra-wire="0" data-on="true"></path><path class="ra-wire__base" vector-effect="non-scaling-stroke" d="M0 15 C50 15 50 35 100 35" data-ra-wire="1" data-on="false"></path><path class="ra-wire__base" vector-effect="non-scaling-stroke" d="M0 25 C50 25 50 55 100 55" data-ra-wire="2" data-on="false"></path><path class="ra-wire__base" vector-effect="non-scaling-stroke" d="M0 35 C50 35 50 25 100 25" data-ra-wire="3" data-on="false"></path><path class="ra-wire__base" vector-effect="non-scaling-stroke" d="M0 45 C50 45 50 5 100 5" data-ra-wire="4" data-on="false"></path><path class="ra-wire__base" vector-effect="non-scaling-stroke" d="M0 55 C50 55 50 45 100 45" data-ra-wire="5" data-on="false"></path>
+            <path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="M0 5 C50 5 50 15 100 15" data-ra-wire="0" data-on="true"></path><path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="M0 15 C50 15 50 35 100 35" data-ra-wire="1" data-on="false"></path><path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="M0 25 C50 25 50 55 100 55" data-ra-wire="2" data-on="false"></path><path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="M0 35 C50 35 50 25 100 25" data-ra-wire="3" data-on="false"></path><path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="M0 45 C50 45 50 5 100 5" data-ra-wire="4" data-on="false"></path><path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="M0 55 C50 55 50 45 100 45" data-ra-wire="5" data-on="false"></path>
+          </svg>
+          <ul class="ra-col ra-col--out" role="list">
+            <li class="ra-row ra-row--out" data-ra-hole="4" data-on="false" data-dim="true">
+              <a class="ra-row__btn" href="#built" data-ra-hover="4"><span class="ra-row__name">JobTrackr</span><span class="ra-row__meta">Job application tracker</span></a>
+            </li>
+            <li class="ra-row ra-row--out" data-ra-hole="0" data-on="true" data-dim="false">
+              <a class="ra-row__btn" href="#built" data-ra-hover="0"><span class="ra-row__name">Artifacts</span><span class="ra-row__meta">Interaction archive</span></a>
+            </li>
+            <li class="ra-row ra-row--out" data-ra-hole="3" data-on="false" data-dim="true">
+              <a class="ra-row__btn" href="#built" data-ra-hover="3"><span class="ra-row__name">Spotify Now Playing</span><span class="ra-row__meta">Live listening UI</span></a>
+            </li>
+            <li class="ra-row ra-row--out" data-ra-hole="1" data-on="false" data-dim="true">
+              <a class="ra-row__btn" href="#built" data-ra-hover="1"><span class="ra-row__name">Dojang</span><span class="ra-row__meta">3D Taekwondo game</span></a>
+            </li>
+            <li class="ra-row ra-row--out" data-ra-hole="5" data-on="false" data-dim="true">
+              <a class="ra-row__btn" href="#watching" data-ra-hover="5"><span class="ra-row__name">Watching</span><span class="ra-row__meta">My year on YouTube</span></a>
+            </li>
+            <li class="ra-row ra-row--out" data-ra-hole="2" data-on="false" data-dim="true">
+              <a class="ra-row__btn" href="#built" data-ra-hover="2"><span class="ra-row__name">Morrow Studio</span><span class="ra-row__meta">Studio site, Next.js and Sanity</span></a>
+            </li>
+          </ul>
+        </div>
+        <div data-region="detail"><div class="ra-detail w-swap" aria-live="polite">
+          <div class="ra-detail__head"><span class="ra-tag">Code</span><h3>Motion and interaction</h3></div>
+          <div class="ra-detail__body">
+            <p>Scroll-driven motion, smooth scrolling and interaction patterns. A lot of it ended up in Artifacts.</p>
+            <a class="ra-detail__link" href="#built"><span>Open Artifacts</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          </div>
+        </div></div>
+      </div>
+      <p class="t-cap cs-fig__cap">Areas I spent time in, not a bookmarks list. Hover or tap one to see where it went.</p>
+    </figure>
+  </div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#closing" style="--c: #111110"><span class="cs-foot__dot" aria-hidden="true"></span>Recap</a>
+    </div>
+  </div>
+<!-- /gen:rabbit-holes -->
+    </section>
+    <section id="closing" class="cs cl" aria-labelledby="close-title" data-gen="t0a98c">
+<!-- gen:closing -->
+<div class="cs-hero">
+    <div class="cs-hero__head">
+      <h2 class="t-display" id="close-title">That’s the year, roughly.</h2>
+    </div>
+  </div>
+  <div class="cs-body">
+    <nav class="cl-index" aria-label="Recap by chapter">
+      <a class="cl-row" href="#music" style="--c: #FF6A2A"><span class="v">35,865</span><span class="l">minutes on Spotify</span></a>
+      <a class="cl-row" href="#music" style="--c: #FF6A2A"><span class="v">157</span><span class="l">plays of Back Outside</span></a>
+      <a class="cl-row" href="#watching" style="--c: #1531F5"><span class="v">Top 0.2%</span><span class="l">of Marques Brownlee viewers</span></a>
+      <a class="cl-row" href="#screen" style="--c: #F6C44A"><span class="v">39</span><span class="l">titles across Netflix and my library</span></a>
+      <a class="cl-row" href="#fitness" style="--c: #D23A22"><span class="v">33:16</span><span class="l">for 5.03 km, my November PR</span></a>
+      <a class="cl-row" href="#built" style="--c: #8FB51F"><span class="v">63</span><span class="l">JobTrackr accounts at the Nov 11 snapshot</span></a>
+      <a class="cl-row" href="#work" style="--c: #111110"><span class="v">Sep</span><span class="l">promoted to Intermediate Software Engineer</span></a>
+      <a class="cl-row" href="#writing" style="--c: #B5B2AA"><span class="v">5</span><span class="l">essays in November</span></a>
+    </nav>
+    <div class="cs-section">
+      <div class="cs-text">
+        <p class="t-label cs-text__label">Some dates worth keeping</p>
+        <h3 class="t-h cs-text__h">Selected, not everything.</h3>
+        <p class="t-body cs-text__b">Click a marked day, or a month with a dot, to read it.</p>
+      </div>
+      <div class="cl-cal">
+        <div class="cl-months" data-region="months"><div class="cl-month" data-cl-month="-1" data-on="false">
+            <p class="cl-month__h">Jan</p>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><button class="cl-ev" type="button" data-k="date" aria-pressed="true" aria-label="1 January: First Spotify play: Blacka Rhythm" data-act="moment" data-arg="0">1</button><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="8 January: “Day one again” at the gym" data-act="moment" data-arg="1">8</button><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="14 January: Two squat posts in one day" data-act="moment" data-arg="2">14</button><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span><span class="cl-day">31</span></div>
+          </div><div class="cl-month" data-cl-month="-1" data-on="false">
+            <p class="cl-month__h">Feb</p>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day">1</span><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="13 February: A squat session about depth" data-act="moment" data-arg="3">13</button><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span></div>
+          </div><div class="cl-month" data-cl-month="-1" data-on="false">
+            <p class="cl-month__h">Mar</p>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day">1</span><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="11 March: Barbell bench press" data-act="moment" data-arg="4">11</button><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span><span class="cl-day">31</span></div>
+          </div><div class="cl-month" data-cl-month="-1" data-on="false">
+            <p class="cl-month__h">Apr</p>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="1 April: Back to deadlifts after a break" data-act="moment" data-arg="5">1</button><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="27 April: Admission to Miva comes through, for the May cohort" data-act="moment" data-arg="6">27</button><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span></div>
+          </div><div class="cl-month" data-cl-month="7" data-on="false">
+            <button class="cl-month__h" type="button" data-ev="true" aria-pressed="false" aria-label="May: Started my master’s" data-act="moment" data-arg="7">May</button>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day">1</span><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><button class="cl-ev" type="button" data-k="hl" aria-pressed="false" aria-label="19 May: My most-watched gym clip of the year: 705 views on TikTok" data-act="moment" data-arg="8">19</button><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span><span class="cl-day">31</span></div>
+          </div><div class="cl-month" data-cl-month="-1" data-on="false">
+            <p class="cl-month__h">Jun</p>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day">1</span><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span></div>
+          </div><div class="cl-month" data-cl-month="-1" data-on="false">
+            <p class="cl-month__h">Jul</p>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day">1</span><span class="cl-day">2</span><span class="cl-day">3</span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="4 July: Passed HackerRank’s Software Engineer and Angular (Intermediate) certifications, an hour apart" data-act="moment" data-arg="9">4</button><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span><span class="cl-day">31</span></div>
+          </div><div class="cl-month" data-cl-month="-1" data-on="false">
+            <p class="cl-month__h">Aug</p>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day">1</span><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="17 August: JobTrackr sends its first welcome email" data-act="moment" data-arg="10">17</button><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="21 August: Incline barbell bench press" data-act="moment" data-arg="11">21</button><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span><span class="cl-day">31</span></div>
+          </div><div class="cl-month" data-cl-month="12" data-on="false">
+            <button class="cl-month__h" type="button" data-ev="true" aria-pressed="false" aria-label="September: Promoted to Intermediate Software Engineer" data-act="moment" data-arg="12">Sep</button>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="1 September: 200 kg beltless deadlift goal, written down" data-act="moment" data-arg="13">1</button><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="8 September: A gym check-in, the first of two this year" data-act="moment" data-arg="14">8</button><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><button class="cl-ev" type="button" data-k="hl" aria-pressed="false" aria-label="23 September: JobTrackr reaches 50 users" data-act="moment" data-arg="15">23</button><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span></div>
+          </div><div class="cl-month" data-cl-month="16" data-on="false">
+            <button class="cl-month__h" type="button" data-ev="true" aria-pressed="false" aria-label="October: Case studies go up on my portfolio, starting with JobTrackr" data-act="moment" data-arg="16">Oct</button>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="1 October: JobTrackr import wizard ships" data-act="moment" data-arg="17">1</button><span class="cl-day">2</span><span class="cl-day">3</span><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="16 October: Started the Google AI certificate, then Google Cybersecurity two days later" data-act="moment" data-arg="18">16</button><span class="cl-day">17</span><span class="cl-day">18</span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="19 October: JobTrackr moves to jobtrackr.site" data-act="moment" data-arg="19">19</button><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span><span class="cl-day">31</span></div>
+          </div><div class="cl-month" data-cl-month="20" data-on="false">
+            <button class="cl-month__h" type="button" data-ev="true" aria-pressed="false" aria-label="November: Dojang’s roster grows to six fighters" data-act="moment" data-arg="20">Nov</button>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day"></span><span class="cl-day">1</span><button class="cl-ev" type="button" data-k="hl" aria-pressed="false" aria-label="2 November: Finished the Google AI Professional Certificate. Dojang went up on itch.io the same day" data-act="moment" data-arg="21">2</button><span class="cl-day">3</span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="4 November: First essay on the site" data-act="moment" data-arg="22">4</button><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="14 November: The Dojang essay" data-act="moment" data-arg="23">14</button><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><button class="cl-ev" type="button" data-k="hl" aria-pressed="false" aria-label="22 November: Running PR: 5.03 km in 33:16. That night I finished the Google Cybersecurity certificate too" data-act="moment" data-arg="24">22</button><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><button class="cl-ev" type="button" data-k="post" aria-pressed="false" aria-label="29 November: Gym check-in number two" data-act="moment" data-arg="25">29</button><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="30 November: Fifth essay: Metrics, Not Just for Metrics’ Sake" data-act="moment" data-arg="26">30</button></div>
+          </div><div class="cl-month" data-cl-month="-1" data-on="false">
+            <p class="cl-month__h">Dec</p>
+            <div class="cl-days"><span class="cl-wd" aria-hidden="true">M</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">W</span><span class="cl-wd" aria-hidden="true">T</span><span class="cl-wd" aria-hidden="true">F</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-wd" aria-hidden="true">S</span><span class="cl-day"></span><span class="cl-day">1</span><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="2 December: Dojang gets new arenas: Championship Arena, Courtyard, Community Gym" data-act="moment" data-arg="27">2</button><button class="cl-ev" type="button" data-k="date" aria-pressed="false" aria-label="3 December: This recap" data-act="moment" data-arg="28">3</button><span class="cl-day">4</span><span class="cl-day">5</span><span class="cl-day">6</span><span class="cl-day">7</span><span class="cl-day">8</span><span class="cl-day">9</span><span class="cl-day">10</span><span class="cl-day">11</span><span class="cl-day">12</span><span class="cl-day">13</span><span class="cl-day">14</span><span class="cl-day">15</span><span class="cl-day">16</span><span class="cl-day">17</span><span class="cl-day">18</span><span class="cl-day">19</span><span class="cl-day">20</span><span class="cl-day">21</span><span class="cl-day">22</span><span class="cl-day">23</span><span class="cl-day">24</span><span class="cl-day">25</span><span class="cl-day">26</span><span class="cl-day">27</span><span class="cl-day">28</span><span class="cl-day">29</span><span class="cl-day">30</span><span class="cl-day">31</span></div>
+          </div></div>
+        <div class="cl-detail">
+          <div class="cl-legend" aria-hidden="true"><span class="cl-key">Date</span><span class="cl-key" data-k="hl">Highlight</span><span class="cl-key" data-k="post">Posted</span><span class="cl-key" data-k="month">Whole month</span></div>
+          <div data-region="detail"><div class="cl-detail__in w-swap" aria-live="polite">
+            <p class="cl-detail__date">1 January</p>
+            <p class="cl-detail__t">First Spotify play: Blacka Rhythm</p>
+            <a class="cl-detail__link" href="#music"><span>Music</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          </div></div>
+          <div class="cl-detail__nav">
+            <button class="ibtn" type="button" aria-label="Previous date" data-act="step" data-arg="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button class="ibtn" type="button" aria-label="Next date" data-act="step" data-arg="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Start again</p>
+      <a class="cs-foot__link t-sub" href="#top" style="--c: #FF6A2A"><span class="cs-foot__dot" aria-hidden="true"></span>Back to the top ↑</a>
+    </div>
+    <div class="cs-foot__aside">
+      <p class="t-label">Lagos, Nigeria · <span data-lagos-time></span></p>
+      <p class="cs-foot__links"><a href="https://www.balogunoluwasogo.com" target="_blank" rel="noopener">Portfolio</a><a href="https://www.linkedin.com/in/sogobalogun/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/balogunsogo" target="_blank" rel="noopener">GitHub</a><a href="https://contra.com/balogun_oluwasogo" target="_blank" rel="noopener">Contra</a></p>
+    </div>
+  </div>
+<!-- /gen:closing -->
+    </section>
+    </main>
+  </div>
+</body>
+</html>

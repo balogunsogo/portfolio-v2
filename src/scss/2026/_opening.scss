@@ -1,0 +1,65 @@
+// 00 · Opening. The record in the year is a decoration exception (CLAUDE.md, "2026 experience").
+
+@use 'tokens' as *;
+
+.op { padding-top: 180px; }
+.op-year { display: flex; align-items: center; font-weight: 500; font-size: clamp(7rem, 27vw, 26rem); line-height: .8; letter-spacing: -.06em; margin-left: -.04em; user-select: none; }
+.op-digit { display: inline-block; animation: op-in 1.1s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes op-in { from { opacity: 0; transform: translateY(30%); } }
+.op-disc { position: relative; display: inline-block; width: .66em; height: .66em; margin: 0 .02em; border-radius: 50%; background: repeating-radial-gradient(circle at 50% 50%, #111110 0 .005em, #2a2927 .005em .01em); animation: op-in 1.1s var(--ease) both, w-spin 8s linear infinite; animation-delay: 180ms, 1.2s; }
+.op-disc[data-paused='true'] { animation-play-state: running, paused; }
+.op-disc::before { content: ''; position: absolute; inset: 35%; border-radius: 50%; background: $record-label; }
+.op-disc::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4%; height: 4%; margin: -2% 0 0 -2%; border-radius: 50%; background: var(--ground); }
+.op-disc i { position: absolute; top: 16%; left: 50%; width: 2.5%; height: 2.5%; border-radius: 50%; background: $ground; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .op-digit, .op-disc { animation: none !important; } }
+.op-sub { max-width: 22ch; margin-top: 12px; }
+
+.op-index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 120px; align-items: start; }
+.op-list { grid-column: 1 / span 6; display: flex; flex-direction: column; }
+.op-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 10px 0; font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); transition: color .2s ease, padding .4s var(--ease); }
+.op-row .d { width: 0; height: 12px; border-radius: 50%; background: var(--c); transition: width .35s var(--ease); align-self: center; }
+.op-list:hover .op-row, .op-list:focus-within .op-row, .op-list:has(.op-row[data-on='true']) .op-row { color: #c8c6c0; }
+.w-root .op-list .op-row:hover, .op-list .op-row:focus-visible, .op-list .op-row[data-on='true'] { color: var(--ink); padding-left: 12px; }
+.op-row:hover .d, .op-row:focus-visible .d, .op-row[data-on='true'] .d { width: 12px; }
+.op-aside { grid-column: 8 / span 5; position: sticky; top: 120px; }
+.op-clock { display: flex; flex-direction: column; gap: 20px; }
+.op-time { min-height: .9em; font-weight: 500; font-size: clamp(3rem, 5vw, 5rem); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.op-prev { aspect-ratio: 4 / 3; background: var(--pbg); color: var(--pfg); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+.op-prev__title { font-size: .9375rem; }
+.op-prev__v { font-weight: 500; font-size: clamp(3.5rem, 6vw, 6.5rem); line-height: .86; letter-spacing: -.045em; }
+.op-prev__l { margin-top: 16px; font-size: 1.25rem; line-height: 1.3; max-width: 24ch; }
+.op-cap { margin-top: 10px; }
+@media (max-width: #{$bp-desktop - 1px}) {
+  .op { padding-top: 120px; }
+  .op-index { margin-top: 72px; }
+  .op-list { grid-column: 1 / -1; }
+  .op-aside { display: none; }
+}
+
+// The hover preview: the card, then a moving collage.
+.op-stage { position: relative; aspect-ratio: 4 / 3; }
+.op-stage > * { position: absolute; inset: 0; }
+.op-col { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.op-tile { position: relative; min-width: 0; min-height: 0; animation: op-float var(--fs, 7s) ease-in-out infinite alternate; animation-delay: var(--fd, 0s); }
+.op-tile__in { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background: var(--tb); color: var(--tf); animation: op-pop .6s var(--ease) both; animation-delay: var(--pd, 0s); }
+@keyframes op-float { 0% { transform: translate(0, 0) rotate(0); } 100% { transform: translate(var(--fx, 4px), var(--fy, -6px)) rotate(var(--fr, 0deg)); } }
+@keyframes op-pop { from { opacity: 0; transform: scale(.88) translateY(10px); } }
+.op-tile small { font-size: .75rem; line-height: 1.2; opacity: .85; }
+.op-tile b { font-weight: 500; font-size: clamp(.95rem, 1.25vw, 1.3rem); line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.op-tile[data-big='true'] b { font-size: clamp(1.4rem, 2.2vw, 2.25rem); letter-spacing: -.03em; }
+.op-tile[data-kind='art'] .op-tile__in::after { content: ''; position: absolute; right: -28%; top: 12%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #0e0203 0 2px, #1d0709 2px 4px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); z-index: 0; animation: w-spin 6s linear infinite; }
+.op-tile[data-kind='art'] .op-tile__in > * { position: relative; z-index: 1; }
+.op-tile[data-kind='clip'] .op-tile__in { background: #15140f; color: #f3f2ee; }
+.op-tile[data-kind='clip'] .op-tile__in::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .04) 0 10px, transparent 10px 20px); }
+.op-tile[data-kind='clip'] .op-tile__in::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tb); transform-origin: 0 50%; animation: op-scrub 4s linear infinite; }
+@keyframes op-scrub { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.op-tile[data-kind='clip'] .op-tile__in > * { position: relative; }
+.op-clipdot { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; }
+.op-clipdot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--tb); animation: op-blink 1.2s steps(2) infinite; }
+@keyframes op-blink { 50% { opacity: .2; } }
+.op-steps { display: flex; gap: 6px; margin-top: 12px; }
+.op-steps i { flex: 1; height: 2px; background: var(--line2); position: relative; overflow: hidden; }
+.op-steps i[data-on='true'] { background: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .op-tile, .op-tile__in, .op-tile[data-kind='art'] .op-tile__in::after, .op-tile[data-kind='clip'] .op-tile__in::after, .op-clipdot::before { animation: none !important; }
+}
