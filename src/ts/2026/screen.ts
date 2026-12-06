@@ -41,18 +41,30 @@ function shelf(s: State): string {
   return shown(s).map((t) => `<li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="${t.tag}" data-art="${!!posterFor(t.title)}"${pressed(t.title === s.sel)} aria-haspopup="dialog" data-act="poster" data-arg="${esc(t.title)}">${posterImg(t.title, true)}<b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreShort[t.tag])}</span></button></li>`).join('');
 }
 
-function dialog(s: State): string {
-  if (!s.md) return '';
-  const md = s.md;
+/** The modal's neighbours in the list it was opened from. */
+function neighbours(s: State, md: string): { nav: Title[]; i: number; prev: Title; next: Title } {
   const nav = shown(s).some((t) => t.title === md) ? shown(s) : all;
   const i = nav.findIndex((t) => t.title === md);
-  const t = find(md);
-  const prev = nav[(i - 1 + nav.length) % nav.length];
-  const next = nav[(i + 1) % nav.length];
+  return { nav, i, prev: nav[(i - 1 + nav.length) % nav.length], next: nav[(i + 1) % nav.length] };
+}
+
+function dialog(s: State): string {
+  if (!s.md) return '';
   return `<div class="sc-modal" data-scrim>
       <div class="sc-dlg" role="dialog" aria-modal="true" aria-labelledby="sc-dlg-title" tabindex="-1">
         <button class="ibtn sc-dlg__close" type="button" aria-label="Close" data-act="md-close">${ICON.close}</button>
-        <div class="sc-poster sc-big w-swap" data-tag="${t.tag}" data-art="${!!posterFor(t.title)}" aria-hidden="true">${posterImg(t.title, false)}<b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreNames[t.tag])}</span></div>
+        <div class="sc-dlg__in" data-md-in>${dialogInner(s)}</div>
+      </div>
+    </div>`;
+}
+
+/** Everything in the modal that changes with Previous / Next; the scrim, the box and Close stay. */
+function dialogInner(s: State): string {
+  if (!s.md) return '';
+  const md = s.md;
+  const { nav, i, prev, next } = neighbours(s, md);
+  const t = find(md);
+  return `<div class="sc-poster sc-big w-swap" data-tag="${t.tag}" data-art="${!!posterFor(t.title)}" aria-hidden="true">${posterImg(t.title, false)}<b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreNames[t.tag])}</span></div>
         <div class="sc-dlg__body">
           <div class="w-swap sc-dlg__main">
             <div class="sc-dlg__kick">${t.sources.map((src) => `<span>${esc(src)}</span>`).join('')}</div>
@@ -65,13 +77,11 @@ function dialog(s: State): string {
             </div>
           </div>
           <div class="sc-dlg__nav">
-            <button type="button" data-act="md-step" data-arg="-1"><small>Previous</small><b>← ${esc(prev.title)}</b></button>
+            <button type="button" data-act="md-step" data-arg="-1"><small>Previous</small><b>${esc(prev.title)}</b></button>
             <span class="sc-dlg__count">${i + 1} of ${nav.length}</span>
-            <button type="button" data-act="md-step" data-arg="1"><small>Next</small><b>${esc(next.title)} →</b></button>
+            <button type="button" data-act="md-step" data-arg="1"><small>Next</small><b>${esc(next.title)}</b></button>
           </div>
-        </div>
-      </div>
-    </div>`;
+        </div>`;
 }
 
 export function markup(): string {
@@ -135,6 +145,7 @@ export function init(root: HTMLElement): void {
     s.md = title;
     if (!host) return;
     host.innerHTML = dialog(s);
+    warm(title);
     modal = openModal(host, {
       onClose: () => { s.md = null; modal = null; },
       onKey: (e) => {
@@ -143,16 +154,45 @@ export function init(root: HTMLElement): void {
       },
     });
   };
+  // Posters are fetched and decoded before they are shown, so a step never flashes an empty
+  // frame; the neighbours are warmed up after each step so the next one is instant.
+  const decoded = new Map<string, Promise<void>>();
+  const decodePoster = (title: string): Promise<void> => {
+    const url = posterFor(title)?.poster;
+    if (!url) return Promise.resolve();
+    let ready = decoded.get(url);
+    if (!ready) {
+      const img = new Image();
+      img.src = url;
+      ready = img.decode().catch(() => undefined);
+      decoded.set(url, ready);
+    }
+    return ready;
+  };
+  const warm = (title: string): void => {
+    const { prev, next } = neighbours(s, title);
+    void decodePoster(prev.title);
+    void decodePoster(next.title);
+  };
+  let stepToken = 0;
+  // Only the contents change: the scrim and the box stay put, so nothing fades or rises again.
   const step = (d: number): void => {
     if (!s.md || !host) return;
-    const nav = shown(s).some((t) => t.title === s.md) ? shown(s) : all;
-    const i = nav.findIndex((t) => t.title === s.md);
-    const nx = nav[(i + d + nav.length) % nav.length];
+    const nx = d > 0 ? neighbours(s, s.md).next : neighbours(s, s.md).prev;
     s.md = nx.title;
-    select(nx.title);
-    const hadFocus = host.contains(document.activeElement);
-    render(host, dialog(s));
-    if (hadFocus && !host.contains(document.activeElement)) host.querySelector<HTMLElement>('[role="dialog"]')?.focus({ preventScroll: true });
+    const token = ++stepToken;
+    const show = (): void => {
+      if (token !== stepToken || s.md !== nx.title) return;
+      select(nx.title);
+      const box = host.querySelector<HTMLElement>('[role="dialog"]');
+      const hadFocus = host.contains(document.activeElement);
+      render(host.querySelector<HTMLElement>('[data-md-in]'), dialogInner(s));
+      if (box) box.scrollTop = 0;
+      if (hadFocus && !host.contains(document.activeElement)) box?.focus({ preventScroll: true });
+      warm(nx.title);
+    };
+    // A slow network never holds the step back for long.
+    void Promise.race([decodePoster(nx.title), new Promise((r) => window.setTimeout(r, 250))]).then(show);
   };
 
   const shuffle = (): void => {

@@ -72,6 +72,8 @@
 .sc-dlg { position: relative; width: min(1040px, 100%); max-height: calc(100vh - 48px); overflow: auto; overscroll-behavior: contain; background: #141110; color: map.get($screen, fg); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); box-shadow: 0 40px 120px rgba(0, 0, 0, .55), 0 0 0 1px rgba(246, 196, 74, .18); animation: sc-rise .5s var(--ease) both; outline: none; }
 .sc-big { aspect-ratio: 2 / 3; padding: 28px; cursor: default; transform: none !important; box-shadow: none !important; }
 .sc-big b { font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: .92; letter-spacing: -.035em; }
+// The swapped contents take part in the box's grid as if the wrapper weren't there.
+.sc-dlg__in { display: contents; }
 .sc-dlg__body { padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .sc-dlg__main { display: flex; flex-direction: column; gap: 20px; }
 .sc-dlg__close { position: absolute; top: 14px; right: 14px; z-index: 2; color: map.get($screen, fg); background: rgba(20, 17, 16, .6); }
