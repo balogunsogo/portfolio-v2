@@ -21,6 +21,14 @@
 .mu-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
 .mu-cell { aspect-ratio: 1; cursor: crosshair; transition: background .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i) * 6ms); }
 .mu-grid[data-lit='false'] .mu-cell { background: rgba(247, 230, 218, .12) !important; }
+// The listening-time panel's background: the last hovered cover, blurred and faded across
+// the whole panel, under a vignette in the panel colour so the text stays clear.
+.mu-hero-bg { position: absolute; inset: 0; pointer-events: none; }
+.mu-hero-bg span { position: absolute; inset: -12px; background: center / cover no-repeat; filter: blur(3px); opacity: 0; transition: opacity .8s var(--ease); }
+.mu-hero-bg span[data-on='true'] { opacity: .55; }
+.mu-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(34, 9, 12, .7), rgba(34, 9, 12, .25) 45%, rgba(34, 9, 12, .55)), linear-gradient(to top, rgba(34, 9, 12, .6), transparent 40%); }
+[data-mu-hero] > :not(.mu-hero-bg) { position: relative; }
+@media (prefers-reduced-motion: reduce) { .mu-hero-bg span { transition: none; } }
 .mu-cell.is-flip { animation: w-in .45s var(--ease) both; }
 // Everyone else's covers sit back so Asake's 12 read as the highlighted share.
 .mu-cell[data-other='true'] { filter: grayscale(.75) brightness(.55); }

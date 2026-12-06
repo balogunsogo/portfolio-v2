@@ -60,15 +60,20 @@ function big(unit: Unit, minutes: string): { v: string; u: string } {
 /** A grid square: Asake squares show a different Asake cover each (hover swaps it); the
  * other squares show covers from my Liked Songs, dimmed so Asake's stand out. Without art a
  * square keeps its placeholder record. */
-function cellBg(i: number, flips: number): string {
+/** A square's cover: the 200px file, or with `large` the 600px one (the panel background). */
+function cellArt(i: number, flips: number, large = false): string | null {
   const covers = m()?.asake ?? [];
-  if (i < derived.asakeSquares && covers.length) {
-    return cover(covers[(i + flips * derived.asakeSquares) % covers.length].artwork);
-  }
+  const liked = m()?.liked ?? [];
+  const item = i < derived.asakeSquares
+    ? covers[(i + flips * derived.asakeSquares) % (covers.length || 1)]
+    : liked[(i - derived.asakeSquares + flips * 23) % (liked.length || 1)];
+  return (large ? item?.large ?? item?.artwork : item?.artwork) ?? null;
+}
+function cellBg(i: number, flips: number): string {
+  const url = cellArt(i, flips);
+  if (url) return cover(url);
   const ring = (bg: string, r: string): string => `radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, ${r} 17% 22%, transparent 23%), ${bg}`;
   if (i < derived.asakeSquares) return ring(music.gridAsake[(i + flips) % music.gridAsake.length][1], 'rgba(34,9,12,.55)');
-  const liked = m()?.liked ?? [];
-  if (liked.length) return cover(liked[(i - derived.asakeSquares + flips * 23) % liked.length].artwork);
   return ring(music.gridOthers[((i * 7) + flips) % music.gridOthers.length][2], 'rgba(247,230,218,.28)');
 }
 
@@ -154,6 +159,7 @@ export function markup(): string {
   <div class="cs-body">
     <figure class="cs-fig">
       <div class="cs-panel" data-mu-hero>
+        <div class="mu-hero-bg" aria-hidden="true">${[true, false].map((on) => `<span data-mu-hero-bg data-on="${on && !!cellArt(0, 0, true)}"${on && cellArt(0, 0, true) ? ` style="background-image: url('${esc(cellArt(0, 0, true) ?? '')}')"` : ''}></span>`).join('')}</div>
         <div class="panel-head">
           <p class="t-label">${esc(music.timeLabel)}</p>
           <div class="tabs mu-units" role="group" aria-label="Show as" data-region="units">${unitTabs(s)}</div>
@@ -285,13 +291,27 @@ export function init(root: HTMLElement): void {
     io.observe(heroPanel);
   }
 
-  // Grid: hovering a square swaps it for another cover (another record without art).
+  // Grid: hovering a square swaps it for another cover (another record without art), and
+  // the panel's background cross-fades to that cover, blurred and faded.
   const flips = new Map<number, number>();
+  const bgLayers = [...root.querySelectorAll<HTMLElement>('[data-mu-hero-bg]')];
+  let bgFront = 0;
+  let bgUrl = cellArt(0, 0, true);
+  const showBg = (url: string | null): void => {
+    if (!url || url === bgUrl || bgLayers.length < 2) return;
+    bgUrl = url;
+    const back = bgLayers[1 - bgFront];
+    back.style.backgroundImage = `url('${url}')`;
+    back.dataset.on = 'true';
+    bgLayers[bgFront].dataset.on = 'false';
+    bgFront = 1 - bgFront;
+  };
   on(root, 'mouseover', '[data-cell]', (cell) => {
     const i = Number(cell.dataset.cell);
     const f = (flips.get(i) ?? 0) + 1;
     flips.set(i, f);
     cell.style.background = cellBg(i, f);
+    showBg(cellArt(i, f, true));
     cell.classList.remove('is-flip');
     void cell.offsetWidth;
     cell.classList.add('is-flip');

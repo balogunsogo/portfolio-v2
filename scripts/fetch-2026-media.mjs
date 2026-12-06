@@ -15,7 +15,7 @@
 // kept only when it is a portrait poster, so logos and title cards never fill a poster slot.
 // Saved as WebP under src/assets/2026/screen/; writes src/2026/data/media.screen.json.
 //
-// liked: 200px covers for the grid's other 88 squares, from the author's Spotify Liked Songs
+// liked: 200px covers (and 600px, for the panel background) for the grid's other 88 squares, from the author's Spotify Liked Songs
 // (LIKED below, as of 6 December 2026, newest first, leaving out anything credited to Asake,
 // whose 12 squares are separate). Each track is matched on Apple by title and lead artist;
 // one cover per album. Adds `liked` to media.music.json.
@@ -267,7 +267,14 @@ async function music() {
     .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''))
     .filter((r) => r.artworkUrl100 && !seen.has(norm(r.collectionName)) && seen.add(norm(r.collectionName)));
   const asake = [];
-  for (const r of releases) asake.push({ title: r.collectionName, artwork: await saveApple(r.artworkUrl100, `asake-${slug(r.collectionName)}.webp`, 200) });
+  // 200px for the squares; 600px for the listening panel's background.
+  for (const r of releases) {
+    asake.push({
+      title: r.collectionName,
+      artwork: await saveApple(r.artworkUrl100, `asake-${slug(r.collectionName)}.webp`, 200),
+      large: await saveApple(r.artworkUrl100, `asake-${slug(r.collectionName)}-600.webp`, 600),
+    });
+  }
 
   // Artist photos: free Commons files only, with their credit.
   const lead = await leadImages([...new Set(Object.values(ARTISTS))]);
@@ -364,9 +371,10 @@ async function liked() {
     if (!hit?.artworkUrl100) { missing.push(`${title} (${artist})`); continue; }
     if (seen.has(hit.collectionId)) continue;
     seen.add(hit.collectionId);
-    const name = `liked-${slug(hit.collectionName)}.webp`;
-    await download(appleArt(hit.artworkUrl100, 200), dir.path(name));
-    out.push({ title, artist, album: hit.collectionName, artwork: dir.url(name) });
+    const name = `liked-${slug(hit.collectionName)}`;
+    await download(appleArt(hit.artworkUrl100, 200), dir.path(`${name}.webp`));
+    await download(appleArt(hit.artworkUrl100, 600), dir.path(`${name}-600.webp`));
+    out.push({ title, artist, album: hit.collectionName, artwork: dir.url(`${name}.webp`), large: dir.url(`${name}-600.webp`) });
   }
   dir.prune();
   data.liked = out;
