@@ -1,7 +1,9 @@
 // 00 · Opening: the hero year with its record, the Lagos clock and the chapter index.
-// Hovering or focusing a row previews that chapter (a card, then a moving collage). On a
-// touch screen wide enough to show the preview, the first tap previews and the second
-// follows the link. Below 1024px the preview is hidden and a tap just follows the link.
+// From 1024px the chapter list scrolls past a fixed panel: the Lagos clock until a heading
+// reaches the middle of the screen, then that chapter's collage (a chapter with two scenes
+// swaps halfway through its stretch), and the clock again once the last one has passed.
+// Keyboard focus scrolls a row to the middle, so it shows the same way; hover only darkens
+// the row. Below 1024px the panel is hidden and the rows are plain links.
 
 import { built, essays, opening, site, type Preview, type Tile } from './content.js';
 import { media, posterFor } from './media.js';
@@ -77,7 +79,7 @@ function zeroWindow(): string {
         </svg>`;
 }
 
-interface State { hover: number; phase: number }
+interface State { active: number; scene: number }
 
 /** A tile's picture: its own `img`, or for music and Film & TV the downloaded cover, song
  * art or poster with the tile's title. Without one the tile keeps its colour block. */
@@ -89,41 +91,34 @@ function tileArt(preview: Preview, tile: Tile): string | null {
   return null;
 }
 
-function tiles(preview: Preview, phase: number): string {
-  const scene = preview.scenes[phase - 1];
-  if (!scene) return '';
-  return `<div class="op-col">${scene.tiles.map((t, i) => {
-    const fx = ((i * 7) % 9) - 4;
-    const fy = ((i * 5) % 11) - 5;
-    const fr = (((i % 3) - 1) * 0.6).toFixed(1);
-    const fd = (-(i * 0.9)).toFixed(1);
-    const pd = (i * 0.06).toFixed(2);
+/** Every picture a chapter's collage shows, to load before it appears. */
+const sceneArt = (preview: Preview): string[] => preview.scenes.flatMap((sc) => sc.tiles.map((t) => tileArt(preview, t)).filter((src): src is string => !!src));
+
+function tiles(preview: Preview, scene: number): string {
+  const sc = preview.scenes[scene];
+  if (!sc) return '';
+  return `<div class="op-col">${sc.tiles.map((t) => {
     const src = tileArt(preview, t);
-    return `<div class="op-tile" data-kind="${t.kind}" data-big="${t.big}" style="grid-column: ${t.c}; grid-row: ${t.r}; --fx: ${fx}px; --fy: ${fy}px; --fr: ${fr}deg; --fd: ${fd}s; --pd: ${pd}s">
-        <div class="op-tile__in" data-art="${!!src}" style="--tb: ${t.bg}; --tf: ${t.fg}">${src ? `<img class="op-tile__img" src="${esc(src)}" alt="" decoding="async">` : ''}<small${t.kind === 'clip' ? ' class="op-clipdot"' : ''}>${esc(t.k)}</small><b>${esc(t.t)}</b></div>
+    // A picture-only tile keeps its text for nobody: the whole panel is aria-hidden.
+    const text = t.kind === 'media' && src ? '' : `<small>${esc(t.k)}</small><b>${esc(t.t)}</b>`;
+    return `<div class="op-tile" data-kind="${t.kind}" data-big="${t.big}" style="grid-column: ${t.c}; grid-row: ${t.r}">
+        <div class="op-tile__in" data-art="${!!src}" style="--tb: ${t.bg}; --tf: ${t.fg}">${src ? `<img class="op-tile__img" src="${esc(src)}" alt="" decoding="async">` : ''}${text}</div>
       </div>`;
   }).join('')}</div>`;
 }
 
 function aside(state: State): string {
-  if (state.hover < 0) {
-    return `<div class="op-clock">
+  if (state.active < 0) {
+    return `<div class="op-clock op-fade">
         <p class="t-label">${esc(opening.clockLabel)}</p>
         <p class="op-time" data-lagos-time></p>
-        <p class="t-cap">${esc(opening.hint)}</p>
       </div>`;
   }
-  const p = opening.previews[state.hover];
-  const steps = [0, ...p.scenes.map((_, i) => i + 1)];
-  const cap = state.phase === 0 ? opening.more : p.scenes[state.phase - 1]?.cap ?? '';
-  return `<div class="op-stage">${state.phase === 0 ? `
-        <div class="op-prev w-swap" style="--pbg: ${p.bg}; --pfg: ${p.fg}">
-          <span class="op-prev__title">${esc(p.title)}</span>
-          <div><p class="op-prev__v">${esc(p.v)}</p><p class="op-prev__l">${esc(p.l)}</p></div>
-        </div>` : tiles(p, state.phase)}
-      </div>
-      <div class="op-steps">${steps.map((i) => `<i data-on="${i === state.phase}"></i>`).join('')}</div>
-      <p class="t-cap op-cap">${esc(cap)}</p>`;
+  const p = opening.previews[state.active];
+  return `<div class="op-fade">
+        <div class="op-stage">${tiles(p, state.scene)}</div>
+        <p class="t-cap op-cap">${esc(p.scenes[state.scene]?.cap ?? '')}</p>
+      </div>`;
 }
 
 export function markup(): string {
@@ -144,61 +139,62 @@ export function markup(): string {
     <ol class="op-list" aria-label="${esc(opening.listAria)}" data-op-list>${opening.previews.map((p, i) => `
       <li><a class="op-row" href="#${p.id}" style="--c: ${p.dot}" data-op-row="${i}"><span>${esc(p.title)}</span><span class="d" aria-hidden="true"></span></a></li>`).join('')}
     </ol>
-    <aside class="op-aside" aria-hidden="true" data-region="aside">${aside({ hover: -1, phase: 0 })}</aside>
+    <aside class="op-aside" aria-hidden="true"><div class="op-aside__in" data-region="aside">${aside({ active: -1, scene: 0 })}</div></aside>
   </div>`;
 }
 
 export function init(root: HTMLElement): void {
   mount(root, markup());
-  const state: State = { hover: -1, phase: 0 };
-  const list = root.querySelector<HTMLElement>('[data-op-list]');
-  let delay = 0;
-  let cycle = 0;
-  let lastPointer = '';
+  const state: State = { active: -1, scene: 0 };
+  const rows = [...root.querySelectorAll<HTMLElement>('[data-op-row]')];
+  const loaded = new Set<number>();
 
   const draw = (): void => {
     render(region(root, 'aside'), aside(state));
-    root.querySelectorAll<HTMLElement>('[data-op-row]').forEach((row) => {
-      row.dataset.on = String(Number(row.dataset.opRow) === state.hover);
-    });
+    rows.forEach((row) => { row.dataset.on = String(Number(row.dataset.opRow) === state.active); });
     document.dispatchEvent(new CustomEvent('w26:clock'));
   };
-  const stop = (): void => { window.clearTimeout(delay); window.clearInterval(cycle); };
-  const preview = (i: number): void => {
-    if (state.hover === i) return;
-    stop();
-    state.hover = i;
-    state.phase = 0;
-    draw();
-    const count = opening.previews[i].scenes.length;
-    delay = window.setTimeout(() => {
-      state.phase = 1;
-      draw();
-      if (count > 1) cycle = window.setInterval(() => { state.phase = state.phase >= count ? 1 : state.phase + 1; draw(); }, 3000);
-    }, 1400);
-  };
-  const clear = (): void => {
-    stop();
-    if (state.hover === -1) return;
-    state.hover = -1;
-    state.phase = 0;
-    draw();
+  const preload = (i: number): void => {
+    const p = opening.previews[i];
+    if (!p || loaded.has(i)) return;
+    loaded.add(i);
+    sceneArt(p).forEach((src) => { new Image().src = src; });
   };
 
-  // A tap also fires mouseover and (on Android) focus: leave those to the click handler.
-  const byTouch = (): boolean => lastPointer === 'touch' || lastPointer === 'pen';
-  on(root, 'mouseover', '[data-op-row]', (row) => { if (!byTouch()) preview(Number(row.dataset.opRow)); });
-  on(root, 'focusin', '[data-op-row]', (row) => { if (!byTouch()) preview(Number(row.dataset.opRow)); });
-  list?.addEventListener('mouseleave', () => { if (!list.contains(document.activeElement)) clear(); });
-  list?.addEventListener('focusout', (event) => { if (!list.contains(event.relatedTarget as Node | null)) clear(); });
-  list?.addEventListener('pointerdown', (event) => { lastPointer = event.pointerType; });
-  on(root, 'click', '[data-op-row]', (row, event) => {
-    const i = Number(row.dataset.opRow);
-    if (byTouch() && isDesktop() && state.hover !== i) {
-      event.preventDefault();
-      preview(i);
+  // The row whose stretch (its heading down to the next heading) holds the middle of the
+  // screen is the active one; in a chapter with several scenes, the stretch is split evenly.
+  let frame = 0;
+  const update = (): void => {
+    frame = 0;
+    let active = -1;
+    let scene = 0;
+    if (isDesktop()) {
+      const mid = window.innerHeight / 2;
+      rows.forEach((row, i) => {
+        const band = (row.parentElement ?? row).getBoundingClientRect();
+        if (band.top <= mid && band.bottom > mid) {
+          active = i;
+          const n = opening.previews[i].scenes.length;
+          scene = Math.min(n - 1, Math.floor(((mid - band.top) / band.height) * n));
+        }
+      });
     }
-    lastPointer = '';
+    if (active >= 0) { preload(active); preload(active + 1); }
+    if (active === state.active && scene === state.scene) return;
+    state.active = active;
+    state.scene = scene;
+    draw();
+  };
+  const queue = (): void => { if (!frame) frame = requestAnimationFrame(update); };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+
+  // Keyboard focus brings the row to the middle, where scrolling shows its preview.
+  // A mouse click is left alone: it follows the link.
+  on(root, 'focusin', '[data-op-row]', (row) => {
+    if (!isDesktop() || !row.matches(':focus-visible')) return;
+    row.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
   });
 
   // The zero's pictures: a new one every 2 seconds while the hero is on screen and the tab

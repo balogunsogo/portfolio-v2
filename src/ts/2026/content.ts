@@ -703,7 +703,8 @@ export const recapRows: { href: string; v: string; l: string; c: string }[] = [
 
 /** A collage tile. `img` is a picture already in the repo; music and Film & TV tiles find
  * theirs in the downloaded media by title (see opening.ts). */
-export interface Tile { c: string; r: string; kind: 'art' | 'text' | 'clip'; k: string; t: string; bg: string; fg: string; big: boolean; img?: string }
+/** A collage tile on the opening's 12 × 12 grid. 'media' is the picture alone, with no text. */
+export interface Tile { c: string; r: string; kind: 'art' | 'text' | 'clip' | 'media'; k: string; t: string; bg: string; fg: string; big: boolean; img?: string }
 export interface Scene { cap: string; tiles: Tile[] }
 export interface Preview { id: ChapterId; title: string; bg: string; fg: string; dot: string; v: string; l: string; scenes: Scene[] }
 
@@ -718,82 +719,76 @@ export const opening = {
   discSpin: 'Play the pictures',
   listAria: 'Chapters',
   clockLabel: `${site.place} · GMT+1`,
-  hint: 'Hover a chapter for the short version.',
-  more: 'More in a second.',
   previews: [
+    // Layouts are clean rows on a 12 × 12 grid (even gaps, edge to edge): "top" is two tiles
+    // over three, and so on. The music covers sit two over three, Film & TV is four posters
+    // over four (each cell is 2:3, a poster's own shape).
     { id: 'music', title: 'Music', bg: '#22090C', fg: '#F7E6DA', dot: '#FF6A2A', v: derived.spotifyMinutes, l: `minutes on Spotify. Asake got ${asakeMinutes.toLocaleString('en-US')} of them.`,
-      scenes: [{ cap: 'Top albums and songs', tiles: [
-        T('1/4', '1/4', 'art', 'Album', 'M$NEY', '#FF6A2A', '#22090C', true),
-        T('4/7', '1/3', 'art', 'Album', 'CLARITY OF MIND', '#F7E6DA', '#22090C'),
-        T('4/6', '3/4', 'text', `Top song · ${music.topSong.plays} plays`, music.topSong.name, '#E8C34A', '#22090C'),
-        T('6/7', '3/4', 'text', 'Both apps', 'WORSHIP', '#4A1219', '#F7E6DA'),
-        T('1/3', '4/7', 'art', 'Album', 'M$NEY Live in London', '#4A1219', '#F7E6DA'),
-        T('3/5', '4/7', 'art', 'Album', 'Work of Art', '#C98B74', '#22090C'),
-        T('5/7', '4/7', 'art', 'Album', 'Starrgirl', '#FFB8C8', '#22090C')] }] },
+      scenes: [{ cap: 'Top albums', tiles: [
+        T('1/7', '1/7', 'art', 'Album', 'M$NEY', '#FF6A2A', '#22090C', true),
+        T('7/13', '1/7', 'art', 'Album', 'CLARITY OF MIND', '#F7E6DA', '#22090C', true),
+        T('1/5', '7/13', 'art', 'Album', 'M$NEY Live in London', '#4A1219', '#F7E6DA'),
+        T('5/9', '7/13', 'art', 'Album', 'Work of Art', '#C98B74', '#22090C'),
+        T('9/13', '7/13', 'art', 'Album', 'Starrgirl', '#FFB8C8', '#22090C')] }] },
     { id: 'watching', title: 'Watching', bg: '#1531F5', fg: '#FFFFFF', dot: '#1531F5', v: 'Top 0.2%', l: 'of Marques Brownlee viewers. Phones and visual effects, mostly.',
       scenes: [{ cap: 'Top channels and interests', tiles: [
-        T('1/5', '1/4', 'text', 'Top 0.2% of viewers', 'Marques Brownlee', '#1531F5', '#FFFFFF', true),
-        T('5/7', '1/3', 'text', 'Channel', 'Corridor Crew', '#FFD43B', '#0A1CA8'),
-        T('5/7', '3/5', 'text', 'Channel', 'Cruise', '#0A1CA8', '#FFFFFF'),
-        T('1/3', '4/7', 'text', 'Channel', 'Mrwhosetheboss', '#AEB8FF', '#0A1CA8'),
-        T('3/5', '4/6', 'text', 'Channel', 'Orion Taraban', '#FFFFFF', '#1531F5'),
-        T('3/5', '6/7', 'text', 'Interest', 'VFX breakdowns', I, W),
-        T('5/7', '5/7', 'text', 'Interest', 'Smartphone reviews', '#FFD43B', '#0A1CA8')] }] },
+        T('1/9', '1/7', 'text', 'Top 0.2% of viewers', 'Marques Brownlee', '#1531F5', '#FFFFFF', true),
+        T('9/13', '1/7', 'text', 'Channel', 'Corridor Crew', '#FFD43B', '#0A1CA8'),
+        T('1/5', '7/10', 'text', 'Channel', 'Cruise', '#0A1CA8', '#FFFFFF'),
+        T('5/9', '7/10', 'text', 'Channel', 'Mrwhosetheboss', '#AEB8FF', '#0A1CA8'),
+        T('9/13', '7/10', 'text', 'Channel', 'Orion Taraban', '#FFFFFF', '#1531F5'),
+        T('1/7', '10/13', 'text', 'Interest', 'VFX breakdowns', I, W),
+        T('7/13', '10/13', 'text', 'Interest', 'Smartphone reviews', '#FFD43B', '#0A1CA8')] }] },
     { id: 'screen', title: 'Film & TV', bg: '#0C0A09', fg: '#F4EDE1', dot: '#F6C44A', v: String(derived.titleCount), l: 'titles across Netflix and my library. A lot of sci-fi.',
       scenes: [{ cap: 'Off the shelf', tiles: [
-        T('1/3', '1/5', 'text', 'Most watched', 'Solo Leveling', '#4A2AA8', '#FFF5E6', true),
-        T('3/5', '1/4', 'text', 'Sci-fi', 'Severance', '#A4461A', '#FFF5E6'),
-        T('5/7', '1/5', 'text', 'Sci-fi', 'Dune: Part Two', '#A4461A', '#FFF5E6'),
-        T('3/5', '4/7', 'text', 'Library and Netflix', 'Jujutsu Kaisen', '#4A2AA8', '#FFF5E6'),
-        T('1/3', '5/7', 'text', 'Sci-fi', 'Project Hail Mary', '#3A3530', '#FFF5E6'),
-        T('5/7', '5/7', 'text', 'Heroes', 'The Boys', '#8A1C1C', '#FFF5E6')] }] },
+        T('1/4', '1/7', 'media', 'Most watched', 'Solo Leveling', '#4A2AA8', '#FFF5E6'),
+        T('4/7', '1/7', 'media', 'Sci-fi', 'Severance', '#A4461A', '#FFF5E6'),
+        T('7/10', '1/7', 'media', 'Sci-fi', 'Dune: Part Two', '#A4461A', '#FFF5E6'),
+        T('10/13', '1/7', 'media', 'Library and Netflix', 'Jujutsu Kaisen', '#4A2AA8', '#FFF5E6'),
+        T('1/4', '7/13', 'media', 'Sci-fi', 'Project Hail Mary', '#3A3530', '#FFF5E6'),
+        T('4/7', '7/13', 'media', 'Heroes', 'The Boys', '#8A1C1C', '#FFF5E6'),
+        T('7/10', '7/13', 'media', 'Still going', 'The Mentalist', '#1F4437', '#FFF5E6'),
+        T('10/13', '7/13', 'media', 'Still going', 'The Gentlemen', '#1F4437', '#FFF5E6')] }] },
     { id: 'fitness', title: 'Fitness & sports', bg: '#ECEBE6', fg: '#111110', dot: '#D23A22', v: fitness.run.finish, l: 'for 5.03 km in November. A new running PR.',
       scenes: [{ cap: 'Moments from the gym, and the run', tiles: [
-        T('1/5', '1/5', 'clip', 'Clip · Nov 22', 'Running PR · 5.03 km in 33:16', '#D23A22', W, true),
-        T('5/7', '1/4', 'clip', 'Clip · Sep 1', 'Beltless deadlift, 200 kg goal', '#E3B21C', W),
-        T('5/7', '4/7', 'clip', 'Clip · Apr 1', 'Back to deadlifts', '#2456C7', W),
-        T('1/3', '5/7', 'clip', 'Clip · Jan 8', '“Day one again”', '#2D8A4E', W),
-        T('3/5', '5/7', 'clip', 'Clip · Feb 13', 'Squat depth', '#C7321F', W)] }] },
+        T('1/7', '1/13', 'clip', 'Clip · Nov 22', 'Running PR · 5.03 km in 33:16', '#D23A22', W, true),
+        T('7/10', '1/7', 'clip', 'Clip · Sep 1', 'Beltless deadlift, 200 kg goal', '#E3B21C', W),
+        T('10/13', '1/7', 'clip', 'Clip · Apr 1', 'Back to deadlifts', '#2456C7', W),
+        T('7/10', '7/13', 'clip', 'Clip · Jan 8', '“Day one again”', '#2D8A4E', W),
+        T('10/13', '7/13', 'clip', 'Clip · Feb 13', 'Squat depth', '#C7321F', W)] }] },
+    // Two views, one after the other as the chapter scrolls past: each is its picture alone.
     { id: 'built', title: 'Things I built', bg: '#C6F432', fg: '#111110', dot: '#8FB51F', v: '50 → 63', l: 'JobTrackr accounts, plus a Taekwondo game and a shelf of studies.',
       scenes: [
-        { cap: 'Dojang', tiles: [
-          T('1/7', '1/6', 'clip', 'Clip · Dojang', 'Fighters trading kicks in the browser', '#C7321F', W, true, '/assets/images/writing/dojang-black-belt-poster.webp'),
-          T('1/3', '6/7', 'text', 'AI', 'White belt', '#FFFFFF', I),
-          T('3/5', '6/7', 'text', 'AI', 'Red belt', '#C7321F', '#FFFFFF'),
-          T('5/7', '6/7', 'text', 'AI', 'Black belt', I, W)] },
-        { cap: 'JobTrackr', tiles: [
-          T('1/5', '1/7', 'clip', 'Clip · JobTrackr', 'Walkthrough: paste a link, edit, save', '#3E83EE', W, true, '/assets/images/writing/jobtrackr-url-extraction-poster.webp'),
-          T('5/7', '1/3', 'text', 'Accounts', '50 → 63', '#C6F432', I),
-          T('5/7', '3/5', 'text', 'Shipped Oct 1', 'Import wizard', '#ECEBE6', I),
-          T('5/7', '5/7', 'text', 'Since Oct 19', 'jobtrackr.site', I, W)] }] },
+        { cap: 'Dojang', tiles: [T('1/13', '1/13', 'media', 'Dojang', 'Fighters trading kicks in the browser', '#C7321F', W, true, '/assets/images/writing/dojang-black-belt-poster.webp')] },
+        { cap: 'JobTrackr', tiles: [T('1/13', '1/13', 'media', 'JobTrackr', 'Walkthrough: paste a link, edit, save', '#3E83EE', W, true, '/assets/images/writing/jobtrackr-url-extraction-poster.webp')] }] },
     { id: 'work', title: 'Work & learning', bg: '#111110', fg: '#FAFAF8', dot: '#111110', v: 'Sep', l: 'Promoted to Intermediate Software Engineer. Back to school since May.',
       scenes: [{ cap: 'Work and school', tiles: [
-        T('1/5', '1/4', 'text', 'September', 'Intermediate Software Engineer', I, W, true),
-        T('5/7', '1/4', 'text', 'May', 'Back to school', '#C6F432', I),
-        T('1/7', '4/7', 'text', 'November', 'Cybersecurity certificate', '#ECEBE6', I)] }] },
+        T('1/9', '1/7', 'text', 'September', 'Intermediate Software Engineer', I, W, true),
+        T('9/13', '1/7', 'text', 'May', 'Back to school', '#C6F432', I),
+        T('1/13', '7/13', 'text', 'November', 'Cybersecurity certificate', '#ECEBE6', I)] }] },
     { id: 'writing', title: 'Writing', bg: '#F6F3EB', fg: '#111110', dot: '#B5B2AA', v: String(essayCount), l: 'essays in November, on design, engineering and what I built.',
       scenes: [{ cap: `${numberWord(essayCount)} essays`, tiles: (() => {
         const look: [string, string, string, string, boolean][] = [
-          ['1/5', '1/4', '#F6F3EB', I, true], ['5/7', '1/4', I, '#F6F3EB', false], ['1/3', '4/7', '#9A2B1B', '#FFFFFF', false],
-          ['3/5', '4/7', '#ECEBE6', I, false], ['5/7', '4/7', '#C6F432', I, false],
+          ['1/7', '1/7', '#F6F3EB', I, true], ['7/13', '1/7', I, '#F6F3EB', true], ['1/5', '7/13', '#9A2B1B', '#FFFFFF', false],
+          ['5/9', '7/13', '#ECEBE6', I, false], ['9/13', '7/13', '#C6F432', I, false],
         ];
         return essays.slice().reverse().slice(0, look.length).map((e, i) => T(look[i][0], look[i][1], 'text', shortDate(e.date), e.title, look[i][2], look[i][3], look[i][4], e.image));
       })() }] },
     { id: 'rabbit-holes', title: 'Rabbit holes', bg: '#0B0F20', fg: '#E9ECFF', dot: '#A9B8FF', v: String(rabbit.holes.length), l: 'things I went digging into this year.',
       scenes: [{ cap: 'Six rabbit holes, five shown', tiles: [
-        T('1/3', '1/4', 'text', 'Motion', 'GSAP, ScrollTrigger, Lenis', '#0B0F20', '#E9ECFF'),
-        T('3/5', '1/4', 'text', 'Games', 'Three.js', '#A9B8FF', '#0B0F20'),
-        T('5/7', '1/4', 'text', 'CMS', 'Sanity', '#1A2140', '#E9ECFF'),
-        T('1/4', '4/7', 'text', 'Auth', 'Supabase and RLS', '#1A2140', '#E9ECFF'),
-        T('4/7', '4/7', 'text', 'YouTube', 'VFX and phones', '#A9B8FF', '#0B0F20')] }] },
+        T('1/5', '1/7', 'text', 'Motion', 'GSAP, ScrollTrigger, Lenis', '#0B0F20', '#E9ECFF'),
+        T('5/9', '1/7', 'text', 'Games', 'Three.js', '#A9B8FF', '#0B0F20'),
+        T('9/13', '1/7', 'text', 'CMS', 'Sanity', '#1A2140', '#E9ECFF'),
+        T('1/7', '7/13', 'text', 'Auth', 'Supabase and RLS', '#1A2140', '#E9ECFF'),
+        T('7/13', '7/13', 'text', 'YouTube', 'VFX and phones', '#A9B8FF', '#0B0F20')] }] },
     { id: 'closing', title: 'Recap', bg: '#FAFAF8', fg: '#111110', dot: '#111110', v: 'Fin.', l: 'The short version, and a card to share.',
       scenes: [{ cap: 'The year in six numbers', tiles: [
-        T('1/4', '1/4', 'text', 'Spotify minutes', derived.spotifyMinutes, '#22090C', '#F7E6DA', true),
-        T('4/7', '1/3', 'text', 'Marques Brownlee viewers', 'Top 0.2%', '#1531F5', '#FFFFFF'),
-        T('4/7', '3/4', 'text', 'Run PR', fitness.run.finish, '#D23A22', '#FFFFFF'),
-        T('1/3', '4/7', 'text', 'JobTrackr accounts', '50 → 63', '#C6F432', I),
-        T('3/5', '4/7', 'text', 'Essays', String(essayCount), '#F6F3EB', I),
-        T('5/7', '4/7', 'text', 'Promoted', 'Sep', I, W)] }] },
+        T('1/5', '1/7', 'text', 'Spotify minutes', derived.spotifyMinutes, '#22090C', '#F7E6DA', true),
+        T('5/9', '1/7', 'text', 'Marques Brownlee viewers', 'Top 0.2%', '#1531F5', '#FFFFFF', true),
+        T('9/13', '1/7', 'text', 'Run PR', fitness.run.finish, '#D23A22', '#FFFFFF', true),
+        T('1/5', '7/13', 'text', 'JobTrackr accounts', '50 → 63', '#C6F432', I, true),
+        T('5/9', '7/13', 'text', 'Essays', String(essayCount), '#F6F3EB', I, true),
+        T('9/13', '7/13', 'text', 'Promoted', 'Sep', I, W, true)] }] },
   ] as Preview[],
 };
 

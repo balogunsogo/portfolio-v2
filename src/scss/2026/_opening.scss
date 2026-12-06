@@ -20,56 +20,52 @@
 .op-list { grid-column: 1 / span 6; display: flex; flex-direction: column; }
 .op-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 10px 0; font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); transition: color .2s ease, padding .4s var(--ease); }
 .op-row .d { width: 0; height: 12px; border-radius: 50%; background: var(--c); transition: width .35s var(--ease); align-self: center; }
-.op-list:hover .op-row, .op-list:focus-within .op-row, .op-list:has(.op-row[data-on='true']) .op-row { color: #c8c6c0; }
-.w-root .op-list .op-row:hover, .op-list .op-row:focus-visible, .op-list .op-row[data-on='true'] { color: var(--ink); padding-left: 12px; }
-.op-row:hover .d, .op-row:focus-visible .d, .op-row[data-on='true'] .d { width: 12px; }
-.op-aside { grid-column: 8 / span 5; position: sticky; top: 120px; }
+// The active chapter (scroll or keyboard) is lit; the others step back. Hover only darkens.
+.op-list:has(.op-row[data-on='true']) .op-row { color: #c8c6c0; }
+.w-root .op-list .op-row:hover, .op-list .op-row:focus-visible { color: var(--ink); }
+.w-root .op-list .op-row[data-on='true'] { color: var(--ink); padding-left: 12px; }
+.op-row[data-on='true'] .d { width: 12px; }
+.op-aside { grid-column: 8 / span 5; display: none; }
 .op-clock { display: flex; flex-direction: column; gap: 20px; }
 .op-time { min-height: .9em; font-weight: 500; font-size: clamp(3rem, 5vw, 5rem); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.op-prev { aspect-ratio: 4 / 3; background: var(--pbg); color: var(--pfg); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
-.op-prev__title { font-size: .9375rem; }
-.op-prev__v { font-weight: 500; font-size: clamp(3.5rem, 6vw, 6.5rem); line-height: .86; letter-spacing: -.045em; }
-.op-prev__l { margin-top: 16px; font-size: 1.25rem; line-height: 1.3; max-width: 24ch; }
 .op-cap { margin-top: 10px; }
+.op-fade { animation: op-fade .35s ease both; }
+@keyframes op-fade { from { opacity: 0; } }
+@media (min-width: $bp-desktop) {
+  // Each chapter gets a stretch of scrolling: from its heading down to the next one. The
+  // panel is a screen-tall sticky box with its content centred on the middle line, where a
+  // heading becomes active.
+  // The panel's box reaches half a screen above and below the list, so its centre is on the
+  // middle line from the first heading's arrival to the last one's exit. It holds nothing
+  // clickable and never blocks the hero above or the chapter below.
+  .op-list > li { min-height: max(38vh, 240px); }
+  .op-aside { display: block; align-self: stretch; margin-block: -50vh; pointer-events: none; }
+  .op-aside__in { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+}
 @media (max-width: #{$bp-desktop - 1px}) {
   .op { padding-top: 120px; }
   .op-index { margin-top: 72px; }
   .op-list { grid-column: 1 / -1; }
-  .op-aside { display: none; }
 }
 
-// The hover preview: the card, then a moving collage.
+// The collage: a 12 × 12 grid with even gaps, every tile edge to edge on a row. Nothing moves.
 .op-stage { position: relative; aspect-ratio: 4 / 3; }
 .op-stage > * { position: absolute; inset: 0; }
-.op-col { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 10px; }
-.op-tile { position: relative; min-width: 0; min-height: 0; animation: op-float var(--fs, 7s) ease-in-out infinite alternate; animation-delay: var(--fd, 0s); }
-.op-tile__in { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background: var(--tb); color: var(--tf); animation: op-pop .6s var(--ease) both; animation-delay: var(--pd, 0s); }
-@keyframes op-float { 0% { transform: translate(0, 0) rotate(0); } 100% { transform: translate(var(--fx, 4px), var(--fy, -6px)) rotate(var(--fr, 0deg)); } }
-@keyframes op-pop { from { opacity: 0; transform: scale(.88) translateY(10px); } }
+.op-col { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(12, minmax(0, 1fr)); gap: 10px; }
+.op-tile { position: relative; min-width: 0; min-height: 0; }
+.op-tile__in { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background: var(--tb); color: var(--tf); }
 .op-tile small { font-size: .75rem; line-height: 1.2; opacity: .85; }
 .op-tile b { font-weight: 500; font-size: clamp(.95rem, 1.25vw, 1.3rem); line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .op-tile[data-big='true'] b { font-size: clamp(1.4rem, 2.2vw, 2.25rem); letter-spacing: -.03em; }
-.op-tile[data-kind='art'] .op-tile__in::after { content: ''; position: absolute; right: -28%; top: 12%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #0e0203 0 2px, #1d0709 2px 4px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); z-index: 0; animation: w-spin 6s linear infinite; }
-.op-tile[data-kind='art'] .op-tile__in > * { position: relative; z-index: 1; }
 .op-tile[data-kind='clip'] .op-tile__in { background: #15140f; color: #f3f2ee; }
 .op-tile[data-kind='clip'] .op-tile__in::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .04) 0 10px, transparent 10px 20px); }
-.op-tile[data-kind='clip'] .op-tile__in::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tb); transform-origin: 0 50%; animation: op-scrub 4s linear infinite; }
-@keyframes op-scrub { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.op-tile[data-kind='clip'] .op-tile__in::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tb); }
 .op-tile[data-kind='clip'] .op-tile__in > * { position: relative; }
-.op-clipdot { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; }
-.op-clipdot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--tb); animation: op-blink 1.2s steps(2) infinite; }
-@keyframes op-blink { 50% { opacity: .2; } }
 // Real artwork, posters and stills: the picture fills the tile under a scrim that keeps the
-// label and title readable. On album tiles the record still peeks out at the right edge.
-.op-tile__in[data-art='true'] { color: #fff; }
+// label and title readable. A picture-only tile has no scrim.
+.op-tile__in[data-art='true'] { color: #fff; padding: 12px; }
 .op-tile__in[data-art='true'] > * { position: relative; z-index: 2; }
 .op-tile__in[data-art='true'] > .op-tile__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
-.op-tile__in[data-art='true']::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0, 0, 0, .55), rgba(0, 0, 0, .12) 34%, rgba(0, 0, 0, .12) 50%, rgba(0, 0, 0, .72)); }
-.op-tile[data-kind='art'] .op-tile__in[data-art='true']::after { right: -46%; width: 62%; z-index: 1; }
-.op-tile[data-kind='clip'] .op-tile__in[data-art='true']::after { z-index: 2; }
-.op-steps { display: flex; gap: 6px; margin-top: 12px; }
-.op-steps i { flex: 1; height: 2px; background: var(--line2); position: relative; overflow: hidden; }
-.op-steps i[data-on='true'] { background: var(--ink); }
-@media (prefers-reduced-motion: reduce) {
-  .op-tile, .op-tile__in, .op-tile[data-kind='art'] .op-tile__in::after, .op-tile[data-kind='clip'] .op-tile__in::after, .op-clipdot::before { animation: none !important; }
-}
+.op-tile__in[data-art='true']::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0, 0, 0, .5), rgba(0, 0, 0, .08) 34%, rgba(0, 0, 0, .08) 50%, rgba(0, 0, 0, .68)); }
+.op-tile[data-kind='media'] .op-tile__in[data-art='true']::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .op-fade { animation: none; } }
