@@ -60,13 +60,14 @@
 .op-tile[data-big='true'] b { font-size: clamp(1.4rem, 2.2vw, 2.25rem); letter-spacing: -.03em; }
 .op-tile[data-kind='clip'] .op-tile__in { background: #15140f; color: #f3f2ee; }
 .op-tile[data-kind='clip'] .op-tile__in::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .04) 0 10px, transparent 10px 20px); }
-.op-tile[data-kind='clip'] .op-tile__in::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tb); }
+.op-tile[data-kind='clip'] .op-tile__in::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; z-index: 3; background: var(--tb); }
 .op-tile[data-kind='clip'] .op-tile__in > * { position: relative; }
 // Real artwork, posters and stills: the picture fills the tile under a scrim that keeps the
 // label and title readable. A picture-only tile has no scrim.
 .op-tile__in[data-art='true'] { color: #fff; padding: 12px; }
 .op-tile__in[data-art='true'] > * { position: relative; z-index: 2; }
 .op-tile__in[data-art='true'] > .op-tile__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
-.op-tile__in[data-art='true']::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0, 0, 0, .5), rgba(0, 0, 0, .08) 34%, rgba(0, 0, 0, .08) 50%, rgba(0, 0, 0, .68)); }
+// .op-tile in front: it must beat the clip tiles' striped placeholder, which shares ::before.
+.op-tile .op-tile__in[data-art='true']::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0, 0, 0, .5), rgba(0, 0, 0, .08) 34%, rgba(0, 0, 0, .08) 50%, rgba(0, 0, 0, .68)); }
 .op-tile[data-kind='media'] .op-tile__in[data-art='true']::before { display: none; }
 @media (prefers-reduced-motion: reduce) { .op-fade { animation: none; } }

@@ -713,6 +713,8 @@ export interface Preview { id: ChapterId; title: string; bg: string; fg: string;
 
 const W = '#FAFAF8';
 const I = '#111110';
+/** The poster of a Fitness gallery clip (scripts/fetch-2026-media.mjs fitness), by TikTok video ID. */
+const ttPoster = (id: string): string => `/assets/2026/fitness/tt-${id}.webp`;
 const T = (c: string, r: string, kind: Tile['kind'], k: string, t: string, bg: string, fg: string, big = false, img?: string): Tile => ({ c, r, kind, k, t, bg, fg, big, ...(img ? { img } : {}) });
 
 export const opening = {
@@ -754,10 +756,10 @@ export const opening = {
     { id: 'fitness', title: 'Fitness & sports', bg: '#ECEBE6', fg: '#111110', dot: '#D23A22', v: fitness.run.finish, l: 'for 11.80 km in December, with a new 5K PR.',
       scenes: [{ cap: 'Moments from the gym, and the run', tiles: [
         T('1/7', '1/13', 'text', 'Run · Dec 6', '11.80 km, and a new 5K PR', '#D23A22', W, true),
-        T('7/10', '1/7', 'clip', 'Clip · Sep 1', 'Beltless deadlift, 200 kg goal', '#E3B21C', W),
-        T('10/13', '1/7', 'clip', 'Clip · Apr 1', 'Back to deadlifts', '#2456C7', W),
-        T('7/10', '7/13', 'clip', 'Clip · Jan 8', '“Day one again”', '#2D8A4E', W),
-        T('10/13', '7/13', 'clip', 'Clip · Feb 13', 'Squat depth', '#C7321F', W)] }] },
+        T('7/10', '1/7', 'clip', 'Clip · Sep 1', 'Beltless deadlift, 200 kg goal', '#E3B21C', W, false, ttPoster('7680653144237378836')),
+        T('10/13', '1/7', 'clip', 'Clip · Apr 1', 'Back to deadlifts', '#2456C7', W, false, ttPoster('7623716557931253012')),
+        T('7/10', '7/13', 'clip', 'Clip · Jan 8', '“Day one again”', '#2D8A4E', W, false, ttPoster('7592926828608752917')),
+        T('10/13', '7/13', 'clip', 'Clip · Feb 13', 'Squat depth', '#C7321F', W, false, ttPoster('7606119077936893205'))] }] },
     // Two views, one after the other as the chapter scrolls past: each is its picture alone.
     { id: 'built', title: 'Things I built', bg: '#C6F432', fg: '#111110', dot: '#8FB51F', v: '50 → 63', l: 'JobTrackr accounts, plus a Taekwondo game and a shelf of studies.',
       scenes: [
