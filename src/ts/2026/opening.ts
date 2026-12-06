@@ -10,9 +10,11 @@ import { esc, isDesktop, mount, on, reducedMotion, region, render } from './ui.j
 // The 0 of the year is a window onto media from across the page. Its outline is the font's
 // own zero (Neue Montreal, measured in thousandths of an em): a <text> "0" in a clipPath,
 // with an ellipse filling its counter. The line box is .8em tall, so the baseline sits at
-// 758 (half-leading -200 plus the 958 ascent). Until a picture loads, the zero is ink.
+// 758 (half-leading -200 plus the 958 ascent). Until a picture loads, the zero is ink. A
+// thin ink edge follows the outline, so pale pictures don't melt into the page: the same
+// shape, stroked, behind the picture, so only the outer half of the stroke shows.
 const ZERO = { advance: 622, baseline: 758, cx: 312, cy: 399, rx: 220, ry: 334 };
-const CYCLE_MS = 3000;
+const CYCLE_MS = 2000;
 
 /** Pictures for the window, one group per chapter: album and song covers, posters, project
  * stills and essay stills. Artist photos are left out: their licences need a credit. */
@@ -40,6 +42,7 @@ function zeroWindow(): string {
   const img = (on: boolean): string => `<image class="op-win__img" href="${esc(on ? first : '')}" width="${ZERO.advance}" height="800" preserveAspectRatio="xMidYMid slice" data-on="${on && !!first}"></image>`;
   return `<svg class="op-win" viewBox="0 0 ${ZERO.advance} 800" aria-hidden="true" focusable="false">
           <defs><clipPath id="op-zero"><text x="0" y="${ZERO.baseline}" font-size="1000">0</text><ellipse cx="${ZERO.cx}" cy="${ZERO.cy}" rx="${ZERO.rx}" ry="${ZERO.ry}"></ellipse></clipPath></defs>
+          <g class="op-win__edge"><text x="0" y="${ZERO.baseline}" font-size="1000">0</text><ellipse cx="${ZERO.cx}" cy="${ZERO.cy}" rx="${ZERO.rx}" ry="${ZERO.ry}"></ellipse></g>
           <g clip-path="url(#op-zero)"><rect width="${ZERO.advance}" height="800" fill="currentColor"></rect>${img(true)}${img(false)}</g>
         </svg>`;
 }
@@ -168,7 +171,7 @@ export function init(root: HTMLElement): void {
     lastPointer = '';
   });
 
-  // The zero's pictures: a new one every 3 seconds while the hero is on screen and the tab
+  // The zero's pictures: a new one every 2 seconds while the hero is on screen and the tab
   // is visible. Reduced motion starts paused; the button pauses and plays either way.
   const disc = root.querySelector<HTMLElement>('[data-disc]');
   const imgs = disc ? [...disc.querySelectorAll<SVGImageElement>('.op-win__img')] : [];
