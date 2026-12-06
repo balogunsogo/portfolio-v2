@@ -1,6 +1,7 @@
 // Fetches and downloads media for the 2026 experience. Run by hand, not part of the build:
 //   node scripts/fetch-2026-media.mjs music
 //   node scripts/fetch-2026-media.mjs screen
+//   node scripts/fetch-2026-media.mjs liked
 //
 // music: reads docs/handoff/2026-wrapped/reference/data/music-previews.json (Apple track IDs
 // and preview URLs) and asks the iTunes Lookup and Search APIs for artwork, which is saved as
@@ -13,6 +14,11 @@
 // screen: the lead image of each title's Wikipedia article (articles pinned in TITLES below),
 // kept only when it is a portrait poster, so logos and title cards never fill a poster slot.
 // Saved as WebP under src/assets/2026/screen/; writes src/2026/data/media.screen.json.
+//
+// liked: 200px covers for the grid's other 88 squares, from the author's Spotify Liked Songs
+// (LIKED below, as of 6 December 2026, newest first, leaving out anything credited to Asake,
+// whose 12 squares are separate). Each track is matched on Apple by title and lead artist;
+// one cover per album. Adds `liked` to media.music.json.
 //
 // Wikimedia images are converted to WebP with ffmpeg, which must be on PATH. Files in each
 // asset folder that the run no longer references are deleted. Both JSON files are committed,
@@ -98,6 +104,28 @@ const TITLES = {
   'The Diplomat': ['The Diplomat (American TV series)', 'The Diplomat season 1'],
 };
 
+/** Spotify Liked Songs, newest first, as of 6 December 2026: [title, lead artist]. Tracks
+ * credited to Asake are left out. */
+const LIKED = [
+  ['Comfort', 'Mr Eazi'], ['MOFO', 'Ozedikus'], ['Desert Chant', 'Hans Zimmer'], ['Company', 'melvitto'],
+  ['Big Drop', 'Cruel Santino'], ['I Come Apart', 'A$AP Rocky'], ['Fine AF', 'R3NJ1'], ['Zion', 'Teni'],
+  ['Tornado', 'Ayra Starr'], ['SpaceFuji', 'Bloody Civilian'], ['Finally I Found You', 'Time N Gold'],
+  ['Tholukuthi (Clap Song)', 'JAZZWRLD'], ['PERFuMITO NUEVO', 'Bad Bunny'], ['Stars Misaligned II', 'Shiloh Yodellé'],
+  ['Back Outside', 'BNXN'], ['Hallelujah', 'LADIPOE'], ['Omí l’àwòrán', 'Vector'], ['COPING MECHANISM', 'Omah Lay'],
+  ['Imithandazo', 'Kabza De Small'], ['Drifting Thru', 'melvitto'], ['Secondhand', 'Don Toliver'],
+  ['Ordinary Things', 'Victony'], ['Passenger Princess', 'Valiant'], ['Totori', 'BNXN'], ['Life of the Party', 'oSHAMO'],
+  ['Beige', 'Yoke Lore'], ['Be Together', 'Major Lazer'], ['Powerful', 'Major Lazer'], ['Let Me Live', 'Rudimental'],
+  ['Particula', 'Major Lazer'], ['Let It All Work Out', 'Lil Wayne'], ['Bloom', 'Aqyila'], ['Man of The Year', 'Seyi Vibez'],
+  ['Bank Of America', 'Seyi Vibez'], ['TORTOISE MAMBO', 'Seyi Vibez'], ['gokada', 'FOLA'], ['Believe', 'Adekunle Gold'],
+  ['Big Fish', 'Adekunle Gold'], ['On a Kentro', 'Fireboy DML'], ['Bengicela', 'MaWhoo'], ['VILLAIN', 'Rema'],
+  ['I Might Be In Love With You', 'Cynthia Erivo'], ['purple song', 'Omah Lay'], ['Glory II', 'Victony'],
+  ['The One', 'Jorja Smith'], ['Mombasa', 'Hans Zimmer'], ['Gen-Z Fuji II', 'FirstKlaz'], ['Pressure', 'Seyi Vibez'],
+  ['Olufunmi (The Missing Recipe)', 'LADIPOE'], ['Phenomena', 'BNXN'], ['Doha', 'Seyi Vibez'],
+  ['wacced out murals', 'Kendrick Lamar'], ["For What It's Worth", 'Kygo'], ['Chandelier', 'Monaky'], ['Venus', 'Faceless'],
+  ['May 10th', 'Serøtonin'], ['Fi Kan We Kan', 'BNXN'], ['OHEMA', 'Victony'], ['APALA DISCO', 'DJ Tunez'],
+  ['Bad Vibes', 'Ayra Starr'], ['Olufunmi Reimagined', 'Id Cabasa'], ['WhatsApp', 'Seyi Vibez'], ['Dreaming in Transit', 'Obongjayar'],
+];
+
 /** Title matching ignores case, a trailing " - Single" / " - EP" and trailing bracketed
  * qualifiers such as "(Spotify Live)". It never matches across artists. */
 const norm = (s) => s.toLowerCase().replace(/\s+-\s+(single|ep)$/i, '').replace(/\s*[([][^)\]]*[)\]]\s*$/, '').trim();
@@ -121,14 +149,14 @@ const itunes = async (path, params) => (await getJson(`${ITUNES}/${path}?${new U
 const wiki = (params) => getJson(`${WIKI}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`, UA);
 
 /** Tracks which files a run writes, so stale ones can be removed afterwards. */
-function assetDir(name) {
+function assetDir(name, prefixes = ['']) {
   const dir = join(root, 'src/assets/2026', name);
   mkdirSync(dir, { recursive: true });
   const kept = new Set();
   return {
     url: (file) => { kept.add(file); return `/assets/2026/${name}/${file}`; },
     path: (file) => join(dir, file),
-    prune: () => readdirSync(dir).filter((f) => !kept.has(f)).forEach((f) => rmSync(join(dir, f))),
+    prune: () => readdirSync(dir).filter((f) => prefixes.some((p) => f.startsWith(p)) && !kept.has(f)).forEach((f) => rmSync(join(dir, f))),
   };
 }
 
@@ -178,7 +206,9 @@ async function leadImages(articles, license = 'free') {
 
 async function music() {
   const source = JSON.parse(readFileSync(join(root, 'docs/handoff/2026-wrapped/reference/data/music-previews.json'), 'utf8'));
-  const dir = assetDir('music');
+  const dir = assetDir('music', ['track-', 'album-', 'asake-', 'artist-']);
+  const file = join(root, 'src/2026/data/media.music.json');
+  const previous = (() => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return {}; } })();
   const songs = [...source.spotify.songs, ...source.youtubeMusic.songs];
   const ids = [...new Set(songs.map((s) => s.trackId).filter(Boolean))];
   const found = new Map((await itunes('lookup', { id: ids.join(',') })).map((r) => [r.trackId, r]));
@@ -273,8 +303,8 @@ async function music() {
     albums,
     artists,
     asake,
+    liked: previous.liked ?? [],
   };
-  const file = join(root, 'src/2026/data/media.music.json');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);
   const noPreview = Object.entries(tracks).filter(([, v]) => !v?.previewUrl).map(([k]) => k);
@@ -310,7 +340,42 @@ async function screen() {
   console.log(`Wrote ${file}: ${Object.keys(titles).length - missing.length}/${Object.keys(titles).length} posters (none for: ${missing.join(', ') || '—'}).`);
 }
 
-const targets = { music, screen };
+/** A title without "(feat. …)", "- from …" or other trailing qualifiers, for matching. */
+const bare = (s) => norm(s.replace(/[’‘]/g, "'").replace(/\s*[([](feat|with|ft)\.?[^)\]]*[)\]]/gi, '').replace(/\s+[-–]\s+.*$/, ''));
+
+async function liked() {
+  const dir = assetDir('music', ['liked-']);
+  const file = join(root, 'src/2026/data/media.music.json');
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  const seen = new Set();
+  const out = [];
+  const missing = [];
+  for (const [title, artist] of LIKED) {
+    await wait(3200);
+    // The US store first, then the Nigerian one; then the title alone. The artist must match.
+    const by = artist.toLowerCase();
+    let hit;
+    for (const [term, country] of [[`${title} ${artist}`, 'US'], [`${title} ${artist}`, 'NG'], [title, 'NG']]) {
+      const rows = await itunes('search', { term, entity: 'song', limit: '50', country });
+      hit = rows.find((r) => bare(r.trackName) === bare(title) && r.artistName.toLowerCase().includes(by));
+      if (hit) break;
+      await wait(3200);
+    }
+    if (!hit?.artworkUrl100) { missing.push(`${title} (${artist})`); continue; }
+    if (seen.has(hit.collectionId)) continue;
+    seen.add(hit.collectionId);
+    const name = `liked-${slug(hit.collectionName)}.webp`;
+    await download(appleArt(hit.artworkUrl100, 200), dir.path(name));
+    out.push({ title, artist, album: hit.collectionName, artwork: dir.url(name) });
+  }
+  dir.prune();
+  data.liked = out;
+  writeFileSync(file, `${JSON.stringify(data, null, 2)}
+`);
+  console.log(`Wrote ${out.length} Liked Songs covers to ${file}. No exact Apple match: ${missing.join(', ') || 'none'}.`);
+}
+
+const targets = { music, screen, liked };
 const target = process.argv[2];
 if (!targets[target]) {
   console.error(`Usage: node scripts/fetch-2026-media.mjs <${Object.keys(targets).join('|')}>`);

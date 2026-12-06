@@ -22,6 +22,10 @@
 .mu-cell { aspect-ratio: 1; cursor: crosshair; transition: background .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i) * 6ms); }
 .mu-grid[data-lit='false'] .mu-cell { background: rgba(247, 230, 218, .12) !important; }
 .mu-cell.is-flip { animation: w-in .45s var(--ease) both; }
+// Everyone else's covers sit back so Asake's 12 read as the highlighted share.
+.mu-cell[data-other='true'] { filter: grayscale(.75) brightness(.55); }
+.mu-cell[data-other='true']:hover { filter: none; }
+.mu-grid[data-lit='false'] .mu-cell { filter: none; }
 
 // The turntable deck.
 .mu-deck-panel { background: map.get($music, deck); }

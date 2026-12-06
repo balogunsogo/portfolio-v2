@@ -12,6 +12,8 @@ export interface MusicMedia {
   albums: Record<string, { collectionId: number; artwork: string } | null>;
   artists: Record<string, { photo: string; credit: Credit } | null>;
   asake: { title: string; artwork: string }[];
+  /** Covers from the author's Spotify Liked Songs, for the grid's other squares. */
+  liked?: { title: string; artist: string; album: string; artwork: string }[];
 }
 export interface Poster { poster: string; width: number; height: number; article: string }
 export interface ScreenMedia { titles: Record<string, Poster | null> }

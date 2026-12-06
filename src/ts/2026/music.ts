@@ -58,8 +58,9 @@ function big(unit: Unit, minutes: string): { v: string; u: string } {
   return { v: unit === 'min' ? minutes : unit === 'h' ? derived.hours : derived.days, u: label };
 }
 
-/** A grid square: Asake squares show a different Asake cover each (hover swaps it), or the
- * placeholder record when no art is known; everyone else stays a muted square. */
+/** A grid square: Asake squares show a different Asake cover each (hover swaps it); the
+ * other squares show covers from my Liked Songs, dimmed so Asake's stand out. Without art a
+ * square keeps its placeholder record. */
 function cellBg(i: number, flips: number): string {
   const covers = m()?.asake ?? [];
   if (i < derived.asakeSquares && covers.length) {
@@ -67,6 +68,8 @@ function cellBg(i: number, flips: number): string {
   }
   const ring = (bg: string, r: string): string => `radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, ${r} 17% 22%, transparent 23%), ${bg}`;
   if (i < derived.asakeSquares) return ring(music.gridAsake[(i + flips) % music.gridAsake.length][1], 'rgba(34,9,12,.55)');
+  const liked = m()?.liked ?? [];
+  if (liked.length) return cover(liked[(i - derived.asakeSquares + flips * 23) % liked.length].artwork);
   return ring(music.gridOthers[((i * 7) + flips) % music.gridOthers.length][2], 'rgba(247,230,218,.28)');
 }
 
@@ -146,7 +149,7 @@ function sleeves(): string {
 export function markup(): string {
   const s = initial();
   const b = big(s.unit, derived.spotifyMinutes);
-  const cells = Array.from({ length: 100 }, (_, i) => `<span class="mu-cell" data-cell="${i}" style="--i: ${i}; background: ${cellBg(i, 0)}"></span>`).join('');
+  const cells = Array.from({ length: 100 }, (_, i) => `<span class="mu-cell" data-cell="${i}"${i >= derived.asakeSquares ? ' data-other="true"' : ''} style="--i: ${i}; background: ${cellBg(i, 0)}"></span>`).join('');
   const cur = rows(s)[s.idx];
   const next = chapters[2];
   return `${hero('music', music.title, music.sub, music.meta)}

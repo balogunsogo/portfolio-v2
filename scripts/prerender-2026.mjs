@@ -48,7 +48,7 @@ export async function prerender2026() {
   const music = read('music');
   const screen = read('screen');
   const pageMedia = {
-    music: music && { tracks: music.tracks, albums: music.albums, artists: music.artists, asake: music.asake },
+    music: music && { tracks: music.tracks, albums: music.albums, artists: music.artists, asake: music.asake, liked: music.liked ?? [] },
     screen: screen && { titles: screen.titles },
   };
   // Loaded without the cache-buster: the chapters import this same module instance.
