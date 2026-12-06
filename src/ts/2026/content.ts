@@ -230,21 +230,21 @@ const library: [string, Genre][] = [
   ['Star Wars: The Mandalorian and Grogu', 'scifi'], ['Marty Supreme', 'other'], ['Obsession', 'other'], ['The Big Short', 'crime'],
   ['Wolfs', 'crime'], ['Dune', 'scifi'], ['The Summit of the Gods', 'anime'], ['Jerry Maguire', 'other'],
 ];
-const netflix: [string, Genre, string][] = [
-  ['The Mentalist', 'crime', 'Netflix · continue watching'], ['The Gentlemen', 'crime', 'Netflix · continue watching'],
-  ['Jujutsu Kaisen', 'anime', 'Netflix · liked'], ['GOAT', 'other', 'Netflix · liked'], ['Swapped', 'other', 'Netflix · liked'],
-  ['Furiosa: A Mad Max Saga', 'scifi', 'Netflix · liked'], ['Troll 2', 'other', 'Netflix · liked'], ['War Machine', 'other', 'Netflix · liked'],
-  ['His & Hers', 'other', 'Netflix · liked'], ['Splinter Cell: Deathwatch', 'anime', 'Netflix · liked'], ['Vinland Saga', 'anime', 'Netflix · liked'],
-  ['No Country for Old Men', 'crime', 'Netflix · liked'], ['The Diplomat', 'other', 'Netflix · liked'],
+const netflix: [string, Genre][] = [
+  ['The Mentalist', 'crime'], ['The Gentlemen', 'crime'],
+  ['Jujutsu Kaisen', 'anime'], ['GOAT', 'other'], ['Swapped', 'other'],
+  ['Furiosa: A Mad Max Saga', 'scifi'], ['Troll 2', 'other'], ['War Machine', 'other'],
+  ['His & Hers', 'other'], ['Splinter Cell: Deathwatch', 'anime'], ['Vinland Saga', 'anime'],
+  ['No Country for Old Men', 'crime'], ['The Diplomat', 'other'],
 ];
 
 /** Library titles in library order, then Netflix-only titles; shared titles merge their sources. */
 function mergeTitles(): Title[] {
   const map = new Map<string, Title>();
   library.forEach(([title, tag]) => map.set(title, { title, tag, sources: ['Library'], lib: true, nf: false }));
-  netflix.forEach(([title, tag, source]) => {
+  netflix.forEach(([title, tag]) => {
     const known = map.get(title);
-    if (known) { known.sources.push(source); known.nf = true; } else map.set(title, { title, tag, sources: [source], lib: false, nf: true });
+    if (known) { known.sources.push('Netflix'); known.nf = true; } else map.set(title, { title, tag, sources: ['Netflix'], lib: false, nf: true });
   });
   return Array.from(map.values());
 }
