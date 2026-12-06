@@ -23,7 +23,7 @@ export interface Chapter { id: ChapterId; label: string; next: string }
 export const chapters: Chapter[] = [
   { id: 'opening', label: 'Opening', next: '' },
   { id: 'music', label: 'Music', next: '#FF6A2A' },
-  { id: 'watching', label: 'Watching', next: '#1531F5' },
+  { id: 'watching', label: 'YouTube', next: '#1531F5' },
   { id: 'screen', label: 'Film & TV', next: '#F6C44A' },
   { id: 'fitness', label: 'Fitness & sports', next: '#D23A22' },
   { id: 'built', label: 'Things I built', next: '#8FB51F' },
@@ -180,7 +180,7 @@ export interface Channel { name: string; top: boolean; url: string }
 export interface Era { month: number; title: string; items: string[] }
 
 export const watching = {
-  title: 'Watching',
+  title: 'YouTube',
   sub: 'Apparently, I like knowing how things work. Especially phones and visual effects.',
   meta: [
     { k: 'Source', v: 'YouTube recap' },
@@ -579,7 +579,7 @@ export const rabbit = {
     { name: 'Sanity', tools: 'Structured content, live previews', kind: 'Code', title: 'Structured content with Sanity', text: 'Structured content, reusable components and live previews. I built Morrow Studio to learn it.', href: '#built', became: 'Morrow Studio', what: 'Studio site, Next.js and Sanity' },
     { name: 'Spotify API', tools: 'Live listening data', kind: 'Code', title: 'Spotify API-driven UI', text: 'Pulling live listening data into an interface. That became Spotify Now Playing.', href: '#built', became: 'Spotify Now Playing', what: 'Live listening UI' },
     { name: 'Supabase', tools: 'Auth, row-level security', kind: 'Code', title: 'Supabase auth and row-level security', text: 'Auth and row-level security: the plumbing under JobTrackr.', href: '#built', became: 'JobTrackr', what: 'Job application tracker' },
-    { name: 'VFX & phones', tools: 'Breakdowns, reviews', kind: 'Off-screen', title: 'VFX breakdowns and phone reviews', text: 'The non-code rabbit hole. Visual effects breakdowns topped my YouTube interests, with smartphone reviews right behind.', href: '#watching', became: 'Watching', what: 'My year on YouTube' },
+    { name: 'VFX & phones', tools: 'Breakdowns, reviews', kind: 'Off-screen', title: 'VFX breakdowns and phone reviews', text: 'The non-code rabbit hole. Visual effects breakdowns topped my YouTube interests, with smartphone reviews right behind.', href: '#watching', became: 'YouTube', what: 'My year on YouTube' },
   ] as Hole[],
   /** The right-hand column's order, by index into `holes`, so the curves cross. */
   outOrder: [4, 0, 3, 1, 5, 2],
@@ -724,7 +724,7 @@ export const opening = {
         T('1/5', '7/13', 'art', 'Album', 'M$NEY Live in London', '#4A1219', '#F7E6DA'),
         T('5/9', '7/13', 'art', 'Album', 'Work of Art', '#C98B74', '#22090C'),
         T('9/13', '7/13', 'art', 'Album', 'Starrgirl', '#FFB8C8', '#22090C')] }] },
-    { id: 'watching', title: 'Watching', bg: '#1531F5', fg: '#FFFFFF', dot: '#1531F5', v: 'Top 0.2%', l: 'of Marques Brownlee viewers. Phones and visual effects, mostly.',
+    { id: 'watching', title: 'YouTube', bg: '#1531F5', fg: '#FFFFFF', dot: '#1531F5', v: 'Top 0.2%', l: 'of Marques Brownlee viewers. Phones and visual effects, mostly.',
       scenes: [{ cap: 'Top channels and interests', tiles: [
         T('1/9', '1/7', 'text', 'Top 0.2% of viewers', 'Marques Brownlee', '#1531F5', '#FFFFFF', true),
         T('9/13', '1/7', 'text', 'Channel', 'Corridor Crew', '#FFD43B', '#0A1CA8'),

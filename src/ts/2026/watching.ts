@@ -1,4 +1,4 @@
-// 02 · Watching: the TV panel (five channels, up / down and list buttons, ↑ / ↓ while the
+// 02 · YouTube (id "watching"): the TV panel (five channels, up / down and list buttons, ↑ / ↓ while the
 // panel has focus, a static flash on change), the interests ticker, the eras slider, the
 // daily rhythm and the two quiz questions. The video slot stays a placeholder until
 // media-prompts/02 lands.
