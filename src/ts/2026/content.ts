@@ -177,7 +177,6 @@ export const music = {
 // ---------- 02 watching ----------
 
 export interface Channel { name: string; top: boolean; url: string }
-export interface Era { month: number; title: string; items: string[] }
 
 export const watching = {
   title: 'YouTube',
@@ -203,13 +202,6 @@ export const watching = {
   tvCaption: 'Viewing recap.',
   interestsLabel: 'Top interests',
   interests: ['Visual effects breakdowns', 'Smartphone reviews', 'Modern dating dynamics', 'Software engineering', 'Superhero cinematic universes'],
-  eras: { label: 'Eras', heading: 'YouTube says I had four eras.', body: ['Its word, not mine. Drag across the year and it snaps to the nearest one.'], tldrHides: 'body' } as TextBlock,
-  eraList: [
-    { month: 1, title: 'Web design side quest', items: ['Freelance client strategies', 'UX portfolio tips'] },
-    { month: 3, title: 'Invincible deep dive', items: ['Season 4 lore', 'Viltrumite power scaling'] },
-    { month: 6, title: 'Warhammer 40K era', items: ['Space Marine tactics'] },
-    { month: 8, title: 'Smartphone upgrade season', items: ['Pixel 11 performance', 'iPhone Duo features'] },
-  ] as Era[],
   rhythm: { label: 'Daily rhythm', heading: 'What a day of it looked like.', body: ['It’s {slot} in Lagos right now.'], tldrHides: 'body' } as TextBlock,
   slots: [['Morning', 'Tech news and software workflows'], ['Afternoon', 'Design tutorials and fitness tips'], ['Night', 'Cinema analysis and funny shorts']] as [string, string][],
   now: 'Now',

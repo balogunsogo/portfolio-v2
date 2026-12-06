@@ -1,14 +1,13 @@
 // 02 · YouTube (id "watching"): the TV panel (five channels, up / down and list buttons, ↑ / ↓ while the
-// panel has focus, a static flash on change), the interests ticker, the eras slider, the
+// panel has focus, a static flash on change), the interests ticker, the
 // daily rhythm and the two quiz questions. Each channel shows its photo and its three latest
 // uploads (thumbnails opening on YouTube, from media.youtube.json).
 
 import { watching } from './content.js';
 import { channelFor } from './media.js';
-import { ICON, MONTH_LETTERS, esc, hero, mount, on, pressed, region, render, textBlock } from './ui.js';
-import { MONTHS } from './content.js';
+import { ICON, esc, hero, mount, on, pressed, region, render, textBlock } from './ui.js';
 
-interface State { ch: number; month: number; guesses: (number | null)[] }
+interface State { ch: number; guesses: (number | null)[] }
 
 /** The channel's three latest uploads as thumbnails, each opening on YouTube; the
  * placeholder stays until media.youtube.json has them. */
@@ -30,20 +29,6 @@ function screenView(ch: number): string {
             <span class="wa-badge">${esc(watching.badge)}</span>` : ''}
             <p class="wa-open"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(watching.openChannel)}</a></p>
           </div>`;
-}
-
-const nearestEra = (month: number): number => watching.eraList.reduce((best, e) =>
-  (Math.abs(e.month - month) < Math.abs(watching.eraList[best].month - month) ? watching.eraList.indexOf(e) : best), 0);
-
-function era(i: number): string {
-  const e = watching.eraList[i];
-  return `<div class="wa-era w-swap">
-          <div class="wa-era__t">
-            <p class="t-label">${esc(MONTHS[e.month - 1])} 2026</p>
-            <p class="wa-era__title">${esc(e.title)}</p>
-          </div>
-          <ul class="wa-era__l">${e.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
-        </div>`;
 }
 
 function slots(now: number): string {
@@ -76,7 +61,6 @@ const slotFor = (hour: number): number => (hour >= 5 && hour < 12 ? 0 : hour >= 
 const rhythmBody = (slot: number | null): string => `<p class="t-body">${esc(watching.rhythm.body[0].replace('{slot}', slot === null ? '…' : watching.slots[slot][0].toLowerCase()))}</p>`;
 
 export function markup(): string {
-  const first = watching.eraList[0];
   return `${hero('watching', watching.title, watching.sub, watching.meta, 'watch-title')}
   <div class="cs-body">
     <figure class="cs-fig">
@@ -103,18 +87,6 @@ export function markup(): string {
       <div class="wa-ticker__in">${watching.interests.map((t) => `<span>${esc(t)}</span>`).join('')}${watching.interests.map((t) => `<span class="wa-dup" aria-hidden="true">${esc(t)}</span>`).join('')}</div>
     </div>
 
-    ${textBlock(watching.eras)}
-    <figure class="cs-fig">
-      <div class="cs-panel">
-        <div aria-live="polite" data-region="era">${era(0)}</div>
-      </div>
-      <div class="wa-range">
-        <input class="range wa-range__input" type="range" min="1" max="12" step="1" value="${first.month}" aria-label="Month" aria-valuetext="${esc(`${MONTHS[first.month - 1]}: ${first.title}`)}" data-wa-month>
-        <div class="wa-months" aria-hidden="true">${MONTH_LETTERS.map((l, i) =>
-    `<span class="wa-m" data-wa-m="${i + 1}" data-era="${watching.eraList.some((e) => e.month === i + 1)}" data-on="${i + 1 === first.month}">${l}</span>`).join('')}</div>
-      </div>
-    </figure>
-
     ${textBlock(watching.rhythm, `<div data-region="rhythm">${rhythmBody(null)}</div>`)}
     <div class="wa-day w-rv" data-region="slots">${slots(-1)}</div>
 
@@ -127,9 +99,8 @@ export function markup(): string {
 
 export function init(root: HTMLElement): void {
   mount(root, markup());
-  const s: State = { ch: 0, month: watching.eraList[0].month, guesses: watching.quiz.map(() => null) };
+  const s: State = { ch: 0, guesses: watching.quiz.map(() => null) };
   const flash = root.querySelector<HTMLElement>('[data-wa-static]');
-  const range = root.querySelector<HTMLInputElement>('[data-wa-month]');
   let flashes = 0;
 
   const go = (i: number): void => {
@@ -156,17 +127,6 @@ export function init(root: HTMLElement): void {
   root.querySelector<HTMLElement>('[data-wa-tv]')?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); go(s.ch + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); go(s.ch - 1); }
-  });
-
-  // Eras: the slider moves by month and snaps the card to the nearest era.
-  range?.addEventListener('input', () => {
-    const before = nearestEra(s.month);
-    s.month = Number(range.value);
-    const now = nearestEra(s.month);
-    const e = watching.eraList[now];
-    range.setAttribute('aria-valuetext', `${MONTHS[e.month - 1]}: ${e.title}`);
-    root.querySelectorAll<HTMLElement>('[data-wa-m]').forEach((m) => { m.dataset.on = String(Number(m.dataset.waM) === e.month); });
-    if (now !== before) render(region(root, 'era'), era(now));
   });
 
   // Daily rhythm: which part of the day it is in Lagos.
