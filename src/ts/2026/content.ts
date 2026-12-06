@@ -698,7 +698,7 @@ export const recapRows: { href: string; v: string; l: string; c: string }[] = [
 // ---------- 00 opening ----------
 
 /** A collage tile. `img` is a picture already in the repo; music and Film & TV tiles find
- * theirs in the downloaded media by title (see opening.ts). */
+ * theirs in the downloaded media by title (see opening.ts), and YouTube channel tiles add the channel's photo. */
 /** A collage tile on the opening's 12 × 12 grid. 'media' is the picture alone, with no text. */
 export interface Tile { c: string; r: string; kind: 'art' | 'text' | 'clip' | 'media'; k: string; t: string; bg: string; fg: string; big: boolean; img?: string }
 export interface Scene { cap: string; tiles: Tile[] }

@@ -53,6 +53,9 @@
 .op-tile { position: relative; min-width: 0; min-height: 0; }
 .op-tile__in { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background: var(--tb); color: var(--tf); }
 .op-tile small { font-size: .75rem; line-height: 1.2; opacity: .85; }
+.op-tile__k { display: flex; align-items: center; gap: 8px; }
+.op-tile__av { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.op-tile[data-big='true'] .op-tile__av { width: 40px; height: 40px; }
 .op-tile b { font-weight: 500; font-size: clamp(.95rem, 1.25vw, 1.3rem); line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .op-tile[data-big='true'] b { font-size: clamp(1.4rem, 2.2vw, 2.25rem); letter-spacing: -.03em; }
 .op-tile[data-kind='clip'] .op-tile__in { background: #15140f; color: #f3f2ee; }

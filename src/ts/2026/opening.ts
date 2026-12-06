@@ -6,7 +6,7 @@
 // the row. Below 1024px the panel is hidden and the rows are plain links.
 
 import { built, essays, opening, site, type Preview, type Tile } from './content.js';
-import { media, posterFor } from './media.js';
+import { channelFor, media, posterFor } from './media.js';
 import { esc, isDesktop, mount, on, reducedMotion, region, render } from './ui.js';
 
 // The 0 of the year is a window onto media from across the page, with no border. Its outline
@@ -82,7 +82,8 @@ function zeroWindow(): string {
 interface State { active: number; scene: number }
 
 /** A tile's picture: its own `img`, or for music and Film & TV the downloaded cover, song
- * art or poster with the tile's title. Without one the tile keeps its colour block. */
+ * art or poster with the tile's title. Without one the tile keeps its colour block (YouTube's
+ * channels keep theirs, with the channel's photo: their thumbnails carry their own text). */
 function tileArt(preview: Preview, tile: Tile): string | null {
   if (tile.img) return tile.img;
   const music = media().music;
@@ -92,7 +93,7 @@ function tileArt(preview: Preview, tile: Tile): string | null {
 }
 
 /** Every picture a chapter's collage shows, to load before it appears. */
-const sceneArt = (preview: Preview): string[] => preview.scenes.flatMap((sc) => sc.tiles.map((t) => tileArt(preview, t)).filter((src): src is string => !!src));
+const sceneArt = (preview: Preview): string[] => preview.scenes.flatMap((sc) => sc.tiles.flatMap((t) => [tileArt(preview, t), preview.id === 'watching' ? channelFor(t.t)?.avatar ?? null : null]).filter((src): src is string => !!src));
 
 function tiles(preview: Preview, scene: number): string {
   const sc = preview.scenes[scene];
@@ -100,7 +101,10 @@ function tiles(preview: Preview, scene: number): string {
   return `<div class="op-col">${sc.tiles.map((t) => {
     const src = tileArt(preview, t);
     // A picture-only tile keeps its text for nobody: the whole panel is aria-hidden.
-    const text = t.kind === 'media' && src ? '' : `<small>${esc(t.k)}</small><b>${esc(t.t)}</b>`;
+    // A YouTube channel's photo leads its label.
+    const avatar = preview.id === 'watching' ? channelFor(t.t)?.avatar : undefined;
+    const label = avatar ? `<small class="op-tile__k"><img class="op-tile__av" src="${esc(avatar)}" alt="" decoding="async">${esc(t.k)}</small>` : `<small>${esc(t.k)}</small>`;
+    const text = t.kind === 'media' && src ? '' : `${label}<b>${esc(t.t)}</b>`;
     return `<div class="op-tile" data-kind="${t.kind}" data-big="${t.big}" style="grid-column: ${t.c}; grid-row: ${t.r}">
         <div class="op-tile__in" data-art="${!!src}" style="--tb: ${t.bg}; --tf: ${t.fg}">${src ? `<img class="op-tile__img" src="${esc(src)}" alt="" decoding="async">` : ''}${text}</div>
       </div>`;
