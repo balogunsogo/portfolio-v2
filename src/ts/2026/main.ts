@@ -20,10 +20,6 @@ const CHAPTERS: [string, { init: (root: HTMLElement) => void }][] = [
   ['built', built], ['work', work], ['writing', writing], ['rabbit-holes', rabbitHoles], ['closing', closing],
 ];
 
-// Shared with the head script in src/2026/index.html.
-const TLDR_KEY = 'tldr-2026';
-const root = document.documentElement;
-
 function initDraft(): void {
   if (config.status === 'live') document.querySelector('meta[name="robots"][data-draft]')?.remove();
 }
@@ -46,35 +42,6 @@ function initTopBar(bar: HTMLElement): void {
   window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
   // Keyboard users tabbing into a hidden bar get it back.
   bar.addEventListener('focusin', () => { hidden = false; bar.dataset.hidden = 'false'; });
-}
-
-/** Full story / TL;DR, saved like the case studies' reading mode. Keeps the reader's place. */
-function initReading(group: HTMLElement): void {
-  const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-reading-option]'));
-  const sync = (): void => {
-    const tldr = root.classList.contains('is-tldr');
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.readingOption === 'tldr') === tldr)));
-  };
-  const anchor = (): { el: Element; top: number } | null => {
-    const sections = Array.from(document.querySelectorAll('main > section'));
-    const el = sections.find((s) => s.getBoundingClientRect().bottom > window.innerHeight * 0.25) ?? null;
-    return el ? { el, top: el.getBoundingClientRect().top } : null;
-  };
-  buttons.forEach((button) => button.addEventListener('click', () => {
-    const tldr = button.dataset.readingOption === 'tldr';
-    if (tldr === root.classList.contains('is-tldr')) return;
-    const keep = anchor();
-    root.classList.toggle('is-tldr', tldr);
-    try {
-      if (tldr) localStorage.setItem(TLDR_KEY, '1');
-      else localStorage.removeItem(TLDR_KEY);
-    } catch {
-      // Storage is blocked: the choice holds for this visit only.
-    }
-    sync();
-    if (keep && keep.top < 0) window.scrollBy({ top: keep.el.getBoundingClientRect().top - keep.top, behavior: 'instant' as ScrollBehavior });
-  }));
-  sync();
 }
 
 /** The rail marks the chapter that crosses a line 40% down the viewport. */
@@ -111,8 +78,6 @@ function boot(): void {
   if (shell) initCopyLinks(shell);
   const bar = document.querySelector<HTMLElement>('[data-top-bar]');
   if (bar) initTopBar(bar);
-  const reading = document.querySelector<HTMLElement>('[data-reading]');
-  if (reading) initReading(reading);
   const rail = document.querySelector<HTMLElement>('[data-rail]');
   if (rail) initRail(rail);
   startClock();

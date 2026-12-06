@@ -8,15 +8,10 @@
 .tb a { color: inherit; }
 .tb a:hover { color: $bar-muted; }
 .tb__name { font-weight: 500; }
-.tb__right { display: flex; gap: 24px; align-items: baseline; }
-.tb__opt { color: $bar-muted; transition: color .15s ease; }
-.tb__opt:hover { color: $bar; }
-.tb__opt[aria-pressed='true'] { color: $bar; cursor: default; }
 @media (max-width: #{$bp-desktop - 1px}) {
   .tb { padding-top: 28px; }
-  .tb__year { display: none; }
   // 44px tap targets without moving the text.
-  .tb__name, .tb__opt { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+  .tb__name { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
 }
 
 .rail { position: fixed; top: 50%; right: 0; z-index: 29; transform: translateY(-50%); }
