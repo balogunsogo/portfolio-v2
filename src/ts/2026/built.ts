@@ -33,8 +33,8 @@ function detail(i: number): string {
         ${slot(p)}${p.links.length ? `
         <div class="bu-links">${p.links.map((l) => `<a href="${esc(l.href)}"${linkAttrs(l)}>${esc(l.label)}${ICON.out}</a>`).join('')}</div>` : ''}
         <div class="bu-nav">
-          <button type="button" data-act="step" data-arg="-1"><small>${esc(built.previous)}</small><b>← ${esc(prev.name)}</b></button>
-          <button type="button" data-act="step" data-arg="1"><small>${esc(built.next)}</small><b>${esc(next.name)} →</b></button>
+          <button type="button" data-act="step" data-arg="-1"><small>${esc(built.previous)}</small><b>${esc(prev.name)}</b></button>
+          <button type="button" data-act="step" data-arg="1"><small>${esc(built.next)}</small><b>${esc(next.name)}</b></button>
         </div>`;
 }
 
