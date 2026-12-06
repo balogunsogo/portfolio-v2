@@ -1,8 +1,8 @@
 // 06 · Work & learning: one combined control, the year timeline of milestones, with the
 // selected milestone's detail below it. There is no research section, by design.
 
-import { chapters, work } from './content.js';
-import { esc, foot, hero, mount, on, region, render } from './ui.js';
+import { work } from './content.js';
+import { esc, hero, mount, on, region, render } from './ui.js';
 
 const fill = (month: number): string => (((month - 1) / 12) * 100).toFixed(2);
 
@@ -30,7 +30,6 @@ function detail(month: number): string {
 }
 
 export function markup(): string {
-  const next = chapters[7];
   const d = work.dayJob;
   return `${hero('work', work.title, work.sub, work.meta)}
   <div class="cs-body">
@@ -53,8 +52,7 @@ export function markup(): string {
         <p class="t-body">${esc(d.before)}<a class="link-u" href="${esc(d.link.href)}" target="_blank" rel="noopener">${esc(d.link.label)}</a>${esc(d.after)}</p>
       </div>
     </div>
-  </div>
-  ${foot('Next', `#${next.id}`, next.label, next.next)}`;
+  </div>`;
 }
 
 export function init(root: HTMLElement): void {

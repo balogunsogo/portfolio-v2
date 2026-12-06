@@ -2,8 +2,8 @@
 // filter and viewer modal, the deadlift plate loader and the Taekwondo note. Gallery tiles
 // come from content.fitness.items; an item without `src` shows its placeholder.
 
-import { chapters, fitness, type FitnessItem, type FitType } from './content.js';
-import { ICON, esc, foot, hero, linkAttrs, mount, on, openModal, pressed, reducedMotion, region, render, textBlock, type ModalHandle } from './ui.js';
+import { fitness, type FitnessItem, type FitType } from './content.js';
+import { ICON, esc, hero, linkAttrs, mount, on, openModal, pressed, reducedMotion, region, render, textBlock, type ModalHandle } from './ui.js';
 
 const RUN_STEPS = Math.round(fitness.run.km * 100);
 
@@ -96,7 +96,6 @@ function adds(plates: number[]): string {
 
 export function markup(): string {
   const run = runAt(RUN_STEPS);
-  const next = chapters[5];
   const items = fitness.items;
   const counts = (k: FitType | 'all'): number => (k === 'all' ? items.length : items.filter((e) => e.type === k).length);
   const empty = loader([]);
@@ -175,8 +174,7 @@ export function markup(): string {
       </div>
     </div>
   </div>
-  <div data-modal-host></div>
-  ${foot('Next', `#${next.id}`, next.label, next.next)}`;
+  <div data-modal-host></div>`;
 }
 
 export function init(root: HTMLElement): void {

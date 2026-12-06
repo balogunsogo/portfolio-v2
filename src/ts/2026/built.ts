@@ -4,8 +4,8 @@
 // while the viewer is on screen, never on its own with reduced motion, and has a
 // Pause / Play button; one the person paused stays paused until the project changes.
 
-import { built, chapters, type Project } from './content.js';
-import { ICON, esc, foot, hero, linkAttrs, mount, on, pressed, reducedMotion, region, render } from './ui.js';
+import { built, type Project } from './content.js';
+import { ICON, esc, hero, linkAttrs, mount, on, pressed, reducedMotion, region, render } from './ui.js';
 
 const total = built.projects.length;
 
@@ -39,7 +39,6 @@ function detail(i: number): string {
 }
 
 export function markup(): string {
-  const next = chapters[6];
   return `${hero('built', built.title, built.sub, built.meta)}
   <div class="cs-body">
     <div class="bu-layout" data-bu-layout>
@@ -54,8 +53,7 @@ export function markup(): string {
         <div class="bu-ex__in w-swap" aria-live="polite" data-region="detail">${detail(0)}</div>
       </article>
     </div>
-  </div>
-  ${foot('Next', `#${next.id}`, next.label, next.next)}`;
+  </div>`;
 }
 
 export function init(root: HTMLElement): void {

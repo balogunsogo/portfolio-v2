@@ -1,8 +1,8 @@
 // 07 · Writing: the essays, newest first, with the selected one's date, reading time,
 // summary, topics and a link to it on the main site. Hover, focus or press picks one.
 
-import { chapters, essays, longDate, writing, writingHead } from './content.js';
-import { esc, foot, hero, mount, on, pressed, region, render } from './ui.js';
+import { essays, longDate, writing, writingHead } from './content.js';
+import { esc, hero, mount, on, pressed, region, render } from './ui.js';
 
 const about = (minutes: number): string => `${minutes} min read`;
 
@@ -18,7 +18,6 @@ function read(i: number): string {
 }
 
 export function markup(): string {
-  const next = chapters[8];
   return `${hero('writing', writing.title, writingHead.sub, writingHead.meta, 'write-title')}
   <div class="cs-body">
     <div class="wr-index">
@@ -26,8 +25,7 @@ export function markup(): string {
     `<li><button type="button"${pressed(i === 0)} data-act="essay" data-arg="${i}"><span class="t">${esc(e.title)}</span><span class="d">${esc(longDate(e.date))} · ${esc(about(e.minutes))}</span></button></li>`).join('')}</ol>
       <div class="wr-read-slot" data-region="read">${read(0)}</div>
     </div>
-  </div>
-  ${foot('Next', `#${next.id}`, next.label, next.next)}`;
+  </div>`;
 }
 
 export function init(root: HTMLElement): void {

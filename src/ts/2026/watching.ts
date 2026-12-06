@@ -3,8 +3,8 @@
 // daily rhythm and the two quiz questions. The video slot stays a placeholder until
 // media-prompts/02 lands.
 
-import { chapters, watching } from './content.js';
-import { ICON, MONTH_LETTERS, esc, foot, hero, mount, on, pressed, region, render, textBlock } from './ui.js';
+import { watching } from './content.js';
+import { ICON, MONTH_LETTERS, esc, hero, mount, on, pressed, region, render, textBlock } from './ui.js';
 import { MONTHS } from './content.js';
 
 interface State { ch: number; month: number; guesses: (number | null)[] }
@@ -63,7 +63,6 @@ const slotFor = (hour: number): number => (hour >= 5 && hour < 12 ? 0 : hour >= 
 const rhythmBody = (slot: number | null): string => `<p class="t-body">${esc(watching.rhythm.body[0].replace('{slot}', slot === null ? '…' : watching.slots[slot][0].toLowerCase()))}</p>`;
 
 export function markup(): string {
-  const next = chapters[3];
   const first = watching.eraList[0];
   return `${hero('watching', watching.title, watching.sub, watching.meta, 'watch-title')}
   <div class="cs-body">
@@ -110,8 +109,7 @@ export function markup(): string {
     <div class="g12 wa-quiz">${watching.quiz.map((_, qi) => `
       <div class="wa-quiz__q w-rv" data-region="quiz-${qi}">${quiz(qi, null)}</div>`).join('')}
     </div>
-  </div>
-  ${foot('Next', `#${next.id}`, next.label, next.next)}`;
+  </div>`;
 }
 
 export function init(root: HTMLElement): void {

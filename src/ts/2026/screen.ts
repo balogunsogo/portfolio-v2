@@ -4,9 +4,9 @@
 // src/assets/2026/screen (see media.ts); a title without one keeps its placeholder. Trailers
 // and providers stay placeholders until media-prompts/03 lands.
 
-import { chapters, screen, type Genre, type ScreenSource, type Title } from './content.js';
+import { screen, type Genre, type ScreenSource, type Title } from './content.js';
 import { posterFor } from './media.js';
-import { ICON, esc, foot, hero, mount, on, openModal, pressed, reducedMotion, region, render, textBlock, type ModalHandle } from './ui.js';
+import { ICON, esc, hero, mount, on, openModal, pressed, reducedMotion, region, render, textBlock, type ModalHandle } from './ui.js';
 
 interface State { tag: Genre | 'all'; src: ScreenSource; sel: string; rolling: boolean; md: string | null }
 
@@ -76,7 +76,6 @@ function dialog(s: State): string {
 
 export function markup(): string {
   const s: State = { tag: 'all', src: 'all', sel: screen.first, rolling: false, md: null };
-  const next = chapters[4];
   return `${hero('screen', screen.title, screen.sub, screen.meta(all.length))}
   <div class="cs-body">
     <figure class="cs-fig">
@@ -102,8 +101,7 @@ export function markup(): string {
     </figure>
     ${textBlock(screen.reading)}
   </div>
-  <div data-modal-host></div>
-  ${foot('Next', `#${next.id}`, next.label, next.next)}`;
+  <div data-modal-host></div>`;
 }
 
 export function init(root: HTMLElement): void {

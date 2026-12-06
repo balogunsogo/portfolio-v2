@@ -3,8 +3,8 @@
 // that pair; pressing a topic selects it for the detail strip; an outcome is a link.
 // Below 1024px the map is a single list: pressing a topic opens its note in place.
 
-import { chapters, rabbit } from './content.js';
-import { ICON, esc, foot, hero, mount, on, pressed, region, render } from './ui.js';
+import { rabbit } from './content.js';
+import { ICON, esc, hero, mount, on, pressed, region, render } from './ui.js';
 
 const ROW = 10;
 const wire = (i: number): string => {
@@ -30,7 +30,6 @@ function detail(i: number): string {
 }
 
 export function markup(): string {
-  const next = chapters[9];
   const lit = (i: number): string => ` data-on="${i === 0}" data-dim="${i !== 0}"`;
   return `${hero('rabbit-holes', rabbit.title, rabbit.sub, [], 'rabbit-title')}
   <div class="cs-body">
@@ -64,8 +63,7 @@ export function markup(): string {
       </div>
       <p class="t-cap cs-fig__cap">${esc(rabbit.caption)}</p>
     </figure>
-  </div>
-  ${foot('Next', `#${next.id}`, next.label, next.next)}`;
+  </div>`;
 }
 
 export function init(root: HTMLElement): void {

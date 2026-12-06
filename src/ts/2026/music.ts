@@ -10,8 +10,7 @@
 
 import { derived, music, type MusicList, type MusicPlatform, type Track } from './content.js';
 import { media as allMedia, type Credit, type MusicTrackMedia } from './media.js';
-import { ICON, esc, hero, foot, mount, on, pressed, reducedMotion, region, render, textBlock } from './ui.js';
-import { chapters } from './content.js';
+import { ICON, esc, hero, mount, on, pressed, reducedMotion, region, render, textBlock } from './ui.js';
 
 const m = () => allMedia().music;
 
@@ -151,7 +150,6 @@ export function markup(): string {
   const b = big(s.unit, derived.spotifyMinutes);
   const cells = Array.from({ length: 100 }, (_, i) => `<span class="mu-cell" data-cell="${i}"${i >= derived.asakeSquares ? ' data-other="true"' : ''} style="--i: ${i}; background: ${cellBg(i, 0)}"></span>`).join('');
   const cur = rows(s)[s.idx];
-  const next = chapters[2];
   return `${hero('music', music.title, music.sub, music.meta)}
   <div class="cs-body">
     <figure class="cs-fig">
@@ -240,8 +238,7 @@ export function markup(): string {
       <h3 class="t-h cs-text__h">${esc(music.rightNow.heading)}</h3>
       <p class="t-body cs-text__b"><a class="link-u" href="${esc(music.rightNow.link.href)}" target="_blank" rel="noopener">${esc(music.rightNow.link.label)}</a>${esc(music.rightNow.after)}<a class="link-u" href="#built">${esc(music.rightNow.chapterLink)}</a>.</p>
     </div>
-  </div>
-  ${foot('Next', `#${next.id}`, next.label, next.next)}`;
+  </div>`;
 }
 
 export function init(root: HTMLElement): void {
