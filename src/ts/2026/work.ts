@@ -17,8 +17,8 @@ function pins(current: number): string {
 function detail(month: number): string {
   const m = work.milestones.find((x) => x.month === month) ?? work.milestones[0];
   return `<div class="wo-detail w-swap">
+        <p class="t-label wo-detail__when">${esc(m.when)}</p>
         <div class="wo-detail__h">
-          <p class="t-label">${esc(m.when)}</p>
           <p class="t-h wo-detail__title">${esc(m.title)}</p>
           <p class="t-label wo-detail__sub">${esc(m.sub)}</p>
         </div>

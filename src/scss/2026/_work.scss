@@ -13,14 +13,19 @@
 .wo-ms__b[aria-pressed='true'] .wo-ms__dot { background: var(--ink); transform: scale(1.15); }
 .wo-ms__when { font-size: .9375rem; }
 .wo-ms__short { font-weight: 500; font-size: clamp(1.125rem, 1.6vw, 1.5rem); letter-spacing: -.015em; line-height: 1.1; }
-.wo-detail { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 16px; margin-top: 48px; align-items: end; }
-.wo-detail__h { grid-column: 1 / span 6; }
-.wo-detail__title { margin-top: 12px; }
+// As .cs-text below it: the label on its own row, then the title and the body share a top edge,
+// whatever their lengths.
+.wo-detail { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 48px; align-items: start; }
+.wo-detail__when { grid-column: 1 / span 6; grid-row: 1; }
+.wo-detail__h { grid-column: 1 / span 6; grid-row: 2; margin-top: 12px; }
 .wo-detail__sub { margin-top: 8px; }
-.wo-detail__b { grid-column: 7 / span 5; }
+.wo-detail__b { grid-column: 7 / span 5; grid-row: 2; margin-top: 12px; }
 .wo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .wo-tags span { font-size: .9375rem; padding: 5px 12px; border: 1px solid var(--line2); border-radius: 999px; }
-@media (max-width: #{$bp-desktop - 1px}) { .wo-detail__h, .wo-detail__b { grid-column: 1 / -1; } }
+@media (max-width: #{$bp-desktop - 1px}) {
+  .wo-detail__when, .wo-detail__h, .wo-detail__b { grid-column: 1 / -1; grid-row: auto; }
+  .wo-detail__b { margin-top: 16px; }
+}
 @media (max-width: 760px) {
   .wo-ms { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
   .wo-ms .wo-ms__b { grid-column: auto !important; }

@@ -529,8 +529,8 @@ export const work = {
       body: 'Started in May, still in progress.', tags: ['Software Engineering', 'Miva Open University'] },
     { month: 9, when: 'September', short: 'Promoted', col: '9 / span 2', title: 'Intermediate Software Engineer', sub: 'AXA Mansard · promoted',
       body: 'Promoted at AXA Mansard, where most of my year went into enterprise insurance applications and the releases that ship them.', tags: ['Systems integration', 'Multi-step forms', 'Admin workflows', 'Claims'] },
-    { month: 11, when: 'November', short: 'Certificate', col: '11 / span 2', title: 'Google Cybersecurity Professional Certificate', sub: 'Coursera · completed',
-      body: 'Completed in November.', tags: ['Security'] },
+    { month: 11, when: 'November', short: 'Certificates', col: '11 / span 2', title: 'Two Google Professional Certificates', sub: 'Google AI and Google Cybersecurity · completed',
+      body: 'Google AI finished on November 2, Google Cybersecurity on November 22.', tags: ['AI', 'Security'] },
   ] as Milestone[],
   caption: 'Tap a milestone.',
   dayJob: {
