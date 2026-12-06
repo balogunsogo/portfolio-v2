@@ -168,6 +168,7 @@ export const music = {
     paused: 'Paused',
     unavailable: 'Preview unavailable',
     attribution: 'Previews and artwork from Apple Music',
+    photo: 'Photo:',
   },
   rightNow: {
     label: 'Right now',
@@ -429,7 +430,11 @@ export const fitness = {
 
 // ---------- 05 built ----------
 
-export interface Project { group: string; name: string; why: string; meta: MetaRow[]; media: string; links: Link[] }
+/** `media` names what the slot shows; `video` or `image` reuse a recording or picture already
+ * on the site. Without either the slot keeps its placeholder. */
+export interface Project { group: string; name: string; why: string; meta: MetaRow[]; media: string; video?: { src: string; poster: string }; image?: string; links: Link[] }
+
+const clip = (src: string, poster: string): { src: string; poster: string } => ({ src: `/assets/video/${src}.mp4`, poster: `/assets/images/${poster}-poster.webp` });
 
 const ext = (label: string, href: string): Link => ({ label, href, external: true });
 const inn = (label: string, href: string): Link => ({ label, href, external: false });
@@ -449,27 +454,28 @@ export const built = {
     { name: 'Client & portfolio', label: 'Client & portfolio · not all from 2026' },
   ],
   mediaNote: 'Placeholder. Real footage goes here.',
+  playVideo: 'Play video', pauseVideo: 'Pause video',
   previous: 'Previous', next: 'Next',
   projects: [
     { group: 'Products', name: 'JobTrackr', why: 'A job application tracker. I designed it, built it, and this year learned what it takes to run it.',
       meta: [{ k: 'Role', v: 'Product design and full-stack engineering' }, { k: 'Stack', v: 'Next.js, NestJS, Supabase, Drizzle' }, { k: 'Status', v: 'Live, in beta' }],
-      media: 'JobTrackr · import wizard and URL extraction',
+      media: 'JobTrackr · import wizard and URL extraction', video: clip('writing/jobtrackr-url-extraction', 'writing/jobtrackr-url-extraction'),
       links: [ext('jobtrackr.site', 'https://jobtrackr.site'), ext('Case study', `${SITE}/work/jobtrackr`), inn('The write-up', '#writing')] },
     { group: 'Products', name: 'Dojang', why: 'I’ve practised Taekwondo since 2015. This year I tried making it playable in a browser.',
       meta: [{ k: 'Kind', v: '3D fighting game' }, { k: 'Stack', v: 'React, Three.js, TypeScript' }, { k: 'Started as', v: 'A way to use expiring Claude credits' }],
-      media: 'Dojang · gameplay footage',
+      media: 'Dojang · gameplay footage', video: clip('writing/dojang-black-belt', 'writing/dojang-black-belt'),
       links: [ext('Play Dojang', 'https://dojang.balogunoluwasogo.com'), ext('GitHub', 'https://github.com/balogunsogo/dojang'), ext('The essay', `${SITE}/writing/making-a-fighting-game-feel-right-in-the-browser`)] },
     { group: 'Experiments & studies', name: 'Artifacts', why: 'A lab for motion and UI ideas. Small studies I can pull into real work later.',
       meta: [{ k: 'Kind', v: 'Interaction archive' }, { k: 'Stack', v: 'Next.js, TypeScript, SCSS, GSAP' }, { k: 'Count', v: '10 studies, as of Nov 11' }],
-      media: 'Artifacts · a few studies, running',
+      media: 'Artifacts · a few studies, running', video: clip('artifacts/index-desktop', 'case/artifacts/index-desktop'),
       links: [ext('Case study', `${SITE}/work/artifacts`)] },
     { group: 'Experiments & studies', name: 'Morrow Studio', why: 'An editorial studio site I built to learn structured content with Sanity.',
       meta: [{ k: 'Kind', v: 'Editorial site and CMS' }, { k: 'Stack', v: 'Next.js, Sanity' }, { k: 'Content', v: '10 case studies' }],
-      media: 'Morrow Studio · editorial layouts and live preview',
+      media: 'Morrow Studio · editorial layouts and live preview', video: clip('morrow-studio/home-motion', 'case/morrow-studio/home-motion'),
       links: [ext('Case study', `${SITE}/work/morrow-studio`)] },
     { group: 'Experiments & studies', name: 'Spotify Now Playing', why: 'What I’m listening to, live, with no framework. Separate from the numbers in chapter 01.',
       meta: [{ k: 'Kind', v: 'Live widget' }, { k: 'Stack', v: 'JavaScript, Node, Vercel' }, { k: 'Data', v: 'Spotify API' }],
-      media: 'Now Playing · live demo',
+      media: 'Now Playing · live demo', video: clip('now-playing/track-changes', 'case/now-playing/track-changes'),
       links: [ext('Case study', `${SITE}/work/now-playing`), inn('Back to the music', '#music')] },
     { group: 'Client & portfolio', name: 'balogunoluwasogo.com', why: 'The portfolio, rebuilt around how I work: between design and engineering.',
       meta: [{ k: 'Kind', v: 'Personal site' }, { k: 'Headline', v: 'Design Engineer' }, { k: 'New this year', v: 'Case studies, Writing' }],
@@ -477,14 +483,14 @@ export const built = {
       links: [ext('Visit', SITE)] },
     { group: 'Client & portfolio', name: 'Ace Trail Tutors', why: 'Responsive education experiences, from design through implementation.',
       meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Scope', v: 'Design to build' }, { k: 'Year', v: 'Not all 2026' }],
-      media: 'Ace Trail Tutors · case study assets',
+      media: 'Ace Trail Tutors · case study assets', video: clip('acetrail/reel', 'case/acetrail/reel'),
       links: [ext('Case study', `${SITE}/work/acetrail`)] },
     { group: 'Client & portfolio', name: 'Triangle', why: 'A polished Webflow implementation.',
       meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Stack', v: 'Webflow' }, { k: 'Year', v: 'Not all 2026' }],
       media: 'Triangle · case study assets', links: [] },
     { group: 'Client & portfolio', name: 'All That Is Kim', why: 'Design and landing-page implementation.',
       meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Scope', v: 'Design and build' }, { k: 'Year', v: 'Not all 2026' }],
-      media: 'All That Is Kim · case study assets', links: [] },
+      media: 'All That Is Kim · case study assets', image: '/assets/images/projects/all-that-is-kim.webp', links: [] },
   ] as Project[],
 };
 
@@ -525,7 +531,8 @@ export const work = {
 
 // ---------- 07 writing ----------
 
-export interface Essay { title: string; date: string; minutes: number; slug: string; body: string; topics: string[] }
+/** `image` is a still from the essay's own recordings, for its hero tile; text-only essays have none. */
+export interface Essay { title: string; date: string; minutes: number; slug: string; image?: string; body: string; topics: string[] }
 
 /** Newest first. Dates are ISO; the page formats them. */
 export const essays: Essay[] = [
@@ -533,11 +540,11 @@ export const essays: Essay[] = [
     body: 'Why I built JobTrackr’s Insights module, and what I actually want to learn from the numbers.', topics: ['JobTrackr', 'Insights', 'Product'] },
   { title: 'The Challenge of Explaining What I Do', date: '2026-11-20', minutes: 2, slug: 'the-challenge-of-explaining-what-i-do',
     body: 'On starting in design, finding my way into software engineering, and trying to fit it all into one job title.', topics: ['Career', 'Design', 'Engineering'] },
-  { title: 'Making a Fighting Game Feel Right in the Browser', date: '2026-11-14', minutes: 9, slug: 'making-a-fighting-game-feel-right-in-the-browser',
+  { title: 'Making a Fighting Game Feel Right in the Browser', date: '2026-11-14', minutes: 9, slug: 'making-a-fighting-game-feel-right-in-the-browser', image: '/assets/images/writing/dojang-motion-now-poster.webp',
     body: 'How $100 in expiring Claude credits turned into DOJANG, a playable 3D Taekwondo game, and the iterations that followed.', topics: ['Dojang', 'Game feel', 'Three.js'] },
-  { title: 'Building Job URL Extraction into JobTrackr', date: '2026-11-08', minutes: 10, slug: 'building-job-url-extraction-into-jobtrackr',
+  { title: 'Building Job URL Extraction into JobTrackr', date: '2026-11-08', minutes: 10, slug: 'building-job-url-extraction-into-jobtrackr', image: '/assets/images/writing/jobtrackr-url-extraction-poster.webp',
     body: 'How a small improvement to adding job applications turned into a series of product decisions, engineering challenges, and lessons from shipping.', topics: ['JobTrackr', 'Product decisions', 'Shipping'] },
-  { title: 'The Space Between Design and Engineering', date: '2026-11-04', minutes: 6, slug: 'space-between-design-and-engineering',
+  { title: 'The Space Between Design and Engineering', date: '2026-11-04', minutes: 6, slug: 'space-between-design-and-engineering', image: '/assets/images/writing/jobtrackr-workflow-poster.webp',
     body: 'Some thoughts on how learning to build software changed the way I think about design.', topics: ['Design engineering', 'Process'] },
 ];
 
@@ -682,13 +689,15 @@ export const recapRows: { href: string; v: string; l: string; c: string }[] = [
 
 // ---------- 00 opening ----------
 
-export interface Tile { c: string; r: string; kind: 'art' | 'text' | 'clip'; k: string; t: string; bg: string; fg: string; big: boolean }
+/** A collage tile. `img` is a picture already in the repo; music and Film & TV tiles find
+ * theirs in the downloaded media by title (see opening.ts). */
+export interface Tile { c: string; r: string; kind: 'art' | 'text' | 'clip'; k: string; t: string; bg: string; fg: string; big: boolean; img?: string }
 export interface Scene { cap: string; tiles: Tile[] }
 export interface Preview { id: ChapterId; title: string; bg: string; fg: string; dot: string; v: string; l: string; scenes: Scene[] }
 
 const W = '#FAFAF8';
 const I = '#111110';
-const T = (c: string, r: string, kind: Tile['kind'], k: string, t: string, bg: string, fg: string, big = false): Tile => ({ c, r, kind, k, t, bg, fg, big });
+const T = (c: string, r: string, kind: Tile['kind'], k: string, t: string, bg: string, fg: string, big = false, img?: string): Tile => ({ c, r, kind, k, t, bg, fg, big, ...(img ? { img } : {}) });
 
 export const opening = {
   label: 'A year in review',
@@ -736,12 +745,12 @@ export const opening = {
     { id: 'built', title: 'Things I built', bg: '#C6F432', fg: '#111110', dot: '#8FB51F', v: '50 → 63', l: 'JobTrackr accounts, plus a Taekwondo game and a shelf of studies.',
       scenes: [
         { cap: 'Dojang', tiles: [
-          T('1/7', '1/6', 'clip', 'Clip · Dojang', 'Fighters trading kicks in the browser', '#C7321F', W, true),
+          T('1/7', '1/6', 'clip', 'Clip · Dojang', 'Fighters trading kicks in the browser', '#C7321F', W, true, '/assets/images/writing/dojang-black-belt-poster.webp'),
           T('1/3', '6/7', 'text', 'AI', 'White belt', '#FFFFFF', I),
           T('3/5', '6/7', 'text', 'AI', 'Red belt', '#C7321F', '#FFFFFF'),
           T('5/7', '6/7', 'text', 'AI', 'Black belt', I, W)] },
         { cap: 'JobTrackr', tiles: [
-          T('1/5', '1/7', 'clip', 'Clip · JobTrackr', 'Walkthrough: paste a link, edit, save', '#3E83EE', W, true),
+          T('1/5', '1/7', 'clip', 'Clip · JobTrackr', 'Walkthrough: paste a link, edit, save', '#3E83EE', W, true, '/assets/images/writing/jobtrackr-url-extraction-poster.webp'),
           T('5/7', '1/3', 'text', 'Accounts', '50 → 63', '#C6F432', I),
           T('5/7', '3/5', 'text', 'Shipped Oct 1', 'Import wizard', '#ECEBE6', I),
           T('5/7', '5/7', 'text', 'Since Oct 19', 'jobtrackr.site', I, W)] }] },
@@ -756,7 +765,7 @@ export const opening = {
           ['1/5', '1/4', '#F6F3EB', I, true], ['5/7', '1/4', I, '#F6F3EB', false], ['1/3', '4/7', '#9A2B1B', '#FFFFFF', false],
           ['3/5', '4/7', '#ECEBE6', I, false], ['5/7', '4/7', '#C6F432', I, false],
         ];
-        return essays.slice().reverse().slice(0, look.length).map((e, i) => T(look[i][0], look[i][1], 'text', shortDate(e.date), e.title, look[i][2], look[i][3], look[i][4]));
+        return essays.slice().reverse().slice(0, look.length).map((e, i) => T(look[i][0], look[i][1], 'text', shortDate(e.date), e.title, look[i][2], look[i][3], look[i][4], e.image));
       })() }] },
     { id: 'rabbit-holes', title: 'Rabbit holes', bg: '#0B0F20', fg: '#E9ECFF', dot: '#A9B8FF', v: String(rabbit.holes.length), l: 'things I went digging into this year.',
       scenes: [{ cap: 'Six rabbit holes, five shown', tiles: [

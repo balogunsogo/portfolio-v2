@@ -1,18 +1,34 @@
-// Fetches media metadata for the 2026 experience. Run by hand, not part of the build:
+// Fetches and downloads media for the 2026 experience. Run by hand, not part of the build:
 //   node scripts/fetch-2026-media.mjs music
+//   node scripts/fetch-2026-media.mjs screen
 //
 // music: reads docs/handoff/2026-wrapped/reference/data/music-previews.json (Apple track IDs
-// and preview URLs) and asks the iTunes Lookup API for artwork. Writes
-// src/2026/data/media.music.json, which is committed. Nothing is re-hosted: the page loads
-// previews and artwork from Apple's URLs. A null in the source data stays null here, so the
-// page hides that row's play control; nothing is guessed.
+// and preview URLs) and asks the iTunes Lookup and Search APIs for artwork, which is saved as
+// WebP under src/assets/2026/music/ (Apple serves WebP directly). Artist photos come from
+// each artist's Wikipedia article, only when the image is a free file on Wikimedia Commons;
+// its author and licence are kept for the credit line. Writes src/2026/data/media.music.json.
+// Preview audio is never downloaded: the page streams it from Apple. A null preview in the
+// source stays null, so the page hides that row's play control; nothing is guessed.
+//
+// screen: the lead image of each title's Wikipedia article (articles pinned in TITLES below),
+// kept only when it is a portrait poster, so logos and title cards never fill a poster slot.
+// Saved as WebP under src/assets/2026/screen/; writes src/2026/data/media.screen.json.
+//
+// Wikimedia images are converted to WebP with ffmpeg, which must be on PATH. Files in each
+// asset folder that the run no longer references are deleted. Both JSON files are committed,
+// with the images.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const LOOKUP = 'https://itunes.apple.com/lookup';
+const ITUNES = 'https://itunes.apple.com';
+const WIKI = 'https://en.wikipedia.org/w/api.php';
+const UA = { 'User-Agent': 'portfolio-media-fetch/1.0 (one-off build script; low volume)' };
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Album sleeves on the page, and where to find their artist on Apple: an artist ID from the
  * source data, or a track by the same artist whose lookup gives the artist ID. */
@@ -24,42 +40,178 @@ const ALBUMS = [
   { name: 'Starrgirl', viaTrack: 'Tornado' },
 ];
 
-/** artworkUrl100 at 600×600, as the handoff asks. */
-const art600 = (url) => (url ? url.replace(/\/\d+x\d+bb\.(jpg|png|webp)$/, '/600x600bb.$1') : null);
+/** Artist rows on the page, by the Wikipedia article for each. */
+const ARTISTS = {
+  'Asake': 'Asake', 'BNXN': 'Bnxn', 'BNXN fka Buju': 'Bnxn', 'Seyi Vibez': 'Seyi Vibez',
+  'Omah Lay': 'Omah Lay', 'Victony': 'Victony', 'Ayra Starr': 'Ayra Starr',
+};
+
+/** Songs without an Apple track ID in the source: their artwork is looked up by title and
+ * credited artist; the match must be exact, and they still get no preview. */
+const ART_ONLY = {
+  'Back Outside': 'BNXN',
+  'Aimoye': 'Kayode',
+  'Buju - Italy (Refix) ft Blaq Diamond': 'BNXN',
+};
+
+/** Film & TV titles, by Wikipedia article, first match wins. TV entries fall back to a season
+ * article, which usually carries the poster. Ambiguous titles are pinned by year. */
+const TITLES = {
+  'Solo Leveling': ['Solo Leveling season 1'],
+  'Jujutsu Kaisen': ['Jujutsu Kaisen season 1', 'Jujutsu Kaisen (TV series)'],
+  'Severance': ['Severance (TV series)', 'Severance season 1'],
+  'Dark Matter': ['Dark Matter (2024 TV series)'],
+  'Common Side Effects': ['Common Side Effects', 'Common Side Effects season 1'],
+  'Atlanta': ['Atlanta (TV series)', 'Atlanta season 1'],
+  'Wonder Man': ['Wonder Man (TV series)'],
+  'Agatha All Along': ['Agatha All Along'],
+  'A Knight of the Seven Kingdoms': ['A Knight of the Seven Kingdoms (TV series)', 'A Knight of the Seven Kingdoms season 1'],
+  'Daredevil: Born Again': ['Daredevil: Born Again', 'Daredevil: Born Again season 1'],
+  'The Boys': ['The Boys (TV series)', 'The Boys season 1'],
+  'The Gorge': ['The Gorge (film)'],
+  'Mortal Kombat II': ['Mortal Kombat II (film)'],
+  'The Wild Robot': ['The Wild Robot (film)'],
+  'Crime 101': ['Crime 101 (2026 film)'],
+  'Margin Call': ['Margin Call (film)'],
+  'Project Hail Mary': ['Project Hail Mary (film)'],
+  'The Gentlemen': ['The Gentlemen (2024 TV series)', 'The Gentlemen season 1'],
+  'F1: The Movie': ['F1 (film)'],
+  'Dune: Part Two': ['Dune: Part Two'],
+  'Star Wars: The Mandalorian and Grogu': ['The Mandalorian and Grogu'],
+  'Marty Supreme': ['Marty Supreme'],
+  'Obsession': ['Obsession (2025 film)'],
+  'The Big Short': ['The Big Short (film)'],
+  'Wolfs': ['Wolfs (film)'],
+  'Dune': ['Dune (2021 film)'],
+  'The Summit of the Gods': ['The Summit of the Gods (film)'],
+  'Jerry Maguire': ['Jerry Maguire'],
+  'The Mentalist': ['The Mentalist', 'The Mentalist season 1'],
+  'GOAT': ['Goat (2026 film)'],
+  'Swapped': ['Swapped (2026 film)'],
+  'Furiosa: A Mad Max Saga': ['Furiosa: A Mad Max Saga'],
+  'Troll 2': ['Troll 2 (2025 film)'],
+  'War Machine': ['War Machine (2026 film)'],
+  'His & Hers': ['His & Hers (TV series)', 'His & Hers (miniseries)'],
+  'Splinter Cell: Deathwatch': ['Splinter Cell: Deathwatch', 'Splinter Cell: Deathwatch season 1'],
+  'Vinland Saga': ['Vinland Saga season 1', 'Vinland Saga (TV series)'],
+  'No Country for Old Men': ['No Country for Old Men'],
+  'The Diplomat': ['The Diplomat (American TV series)', 'The Diplomat season 1'],
+};
 
 /** Title matching ignores case, a trailing " - Single" / " - EP" and trailing bracketed
  * qualifiers such as "(Spotify Live)". It never matches across artists. */
 const norm = (s) => s.toLowerCase().replace(/\s+-\s+(single|ep)$/i, '').replace(/\s*[([][^)\]]*[)\]]\s*$/, '').trim();
+const slug = (s) => s.toLowerCase().replace(/\$/g, 's').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Apple artwork URL at a square size, as WebP. */
+const appleArt = (url, px) => url.replace(/\/\d+x\d+bb\.(jpg|png|webp)$/, `/${px}x${px}bb.webp`);
+const strip = (html) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
-async function lookup(params) {
-  const url = `${LOOKUP}?${new URLSearchParams(params)}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  const body = await res.json();
-  return body.results ?? [];
+async function getJson(url, headers = {}) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const res = await fetch(url, { headers });
+    const text = await res.text();
+    if (res.ok) {
+      try { return JSON.parse(text); } catch { /* a rate-limit page: wait and retry */ }
+    }
+    await wait(15000 * (attempt + 1));
+  }
+  throw new Error(`Failed to fetch ${url}`);
+}
+const itunes = async (path, params) => (await getJson(`${ITUNES}/${path}?${new URLSearchParams(params)}`)).results ?? [];
+const wiki = (params) => getJson(`${WIKI}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`, UA);
+
+/** Tracks which files a run writes, so stale ones can be removed afterwards. */
+function assetDir(name) {
+  const dir = join(root, 'src/assets/2026', name);
+  mkdirSync(dir, { recursive: true });
+  const kept = new Set();
+  return {
+    url: (file) => { kept.add(file); return `/assets/2026/${name}/${file}`; },
+    path: (file) => join(dir, file),
+    prune: () => readdirSync(dir).filter((f) => !kept.has(f)).forEach((f) => rmSync(join(dir, f))),
+  };
+}
+
+async function download(url, file, headers = {}) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url, { headers });
+    if (res.ok) {
+      writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+      return;
+    }
+    if (res.status !== 429 || attempt >= 4) throw new Error(`${res.status} for ${url}`);
+    await wait(10000 * (attempt + 1));
+  }
+}
+
+/** Downloads a Wikimedia image and re-encodes it as WebP, at most `width` wide. */
+async function toWebp(url, file, width) {
+  const tmp = join(tmpdir(), `w26-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  await wait(1500);
+  await download(url.replace(/\?.*$/, ''), tmp, UA);
+  try {
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf', `scale='min(${width},iw)':-2`, '-c:v', 'libwebp', '-quality', '82', file]);
+  } finally {
+    rmSync(tmp, { force: true });
+  }
+}
+
+/** Lead images for a list of Wikipedia articles: { article: { file, width, height, url } }. */
+async function leadImages(articles, license = 'free') {
+  const out = {};
+  for (let i = 0; i < articles.length; i += 40) {
+    const batch = articles.slice(i, i + 40);
+    const res = await wiki({ action: 'query', redirects: '1', prop: 'pageimages|info', inprop: 'url', piprop: 'original|name', pilicense: license, titles: batch.join('|') });
+    const step = new Map([...(res.query.normalized ?? []), ...(res.query.redirects ?? [])].map((r) => [r.from, r.to]));
+    const pages = new Map((res.query.pages ?? []).filter((p) => !p.missing).map((p) => [p.title, p]));
+    for (const name of batch) {
+      let title = name;
+      for (let hops = 0; step.has(title) && hops < 5; hops++) title = step.get(title);
+      const page = pages.get(title);
+      if (!page) continue;
+      out[name] = page.original ? { file: page.pageimage, width: page.original.width, height: page.original.height, url: page.original.source, article: page.fullurl } : null;
+    }
+    await wait(1500);
+  }
+  return out;
 }
 
 async function music() {
   const source = JSON.parse(readFileSync(join(root, 'docs/handoff/2026-wrapped/reference/data/music-previews.json'), 'utf8'));
+  const dir = assetDir('music');
   const songs = [...source.spotify.songs, ...source.youtubeMusic.songs];
   const ids = [...new Set(songs.map((s) => s.trackId).filter(Boolean))];
-  const found = new Map((await lookup({ id: ids.join(',') })).map((r) => [r.trackId, r]));
+  const found = new Map((await itunes('lookup', { id: ids.join(',') })).map((r) => [r.trackId, r]));
+
+  const saveApple = async (url, file, px) => {
+    await download(appleArt(url, px), dir.path(file));
+    return dir.url(file);
+  };
 
   const tracks = {};
   for (const s of songs) {
     if (s.title in tracks) continue;
     const hit = s.trackId ? found.get(s.trackId) : undefined;
-    tracks[s.title] = s.trackId && s.previewUrl
-      ? { trackId: s.trackId, previewUrl: s.previewUrl, appleUrl: s.appleUrl ?? null, artwork: art600(hit?.artworkUrl100) }
-      : null;
     if (s.trackId && !hit) console.warn(`No lookup result for ${s.title} (${s.trackId})`);
+    let artwork = hit?.artworkUrl100 ?? null;
+    if (!artwork && ART_ONLY[s.title]) {
+      await wait(3000);
+      const by = ART_ONLY[s.title].toLowerCase();
+      const rows = await itunes('search', { term: `${s.title.replace(/ - .*$/, '')} ${ART_ONLY[s.title]}`, entity: 'song', limit: '25' });
+      const match = rows.find((r) => norm(r.trackName) === norm(s.title) && r.artistName.toLowerCase().includes(by));
+      artwork = match?.artworkUrl100 ?? null;
+      if (!match) console.warn(`No exact Apple match for the artwork of ${s.title}`);
+    }
+    const preview = s.trackId && s.previewUrl ? { trackId: s.trackId, previewUrl: s.previewUrl, appleUrl: s.appleUrl ?? null } : null;
+    const art = artwork ? await saveApple(artwork, `track-${slug(s.title)}.webp`, 600) : null;
+    tracks[s.title] = preview || art ? { trackId: null, previewUrl: null, appleUrl: null, ...preview, artwork: art } : null;
   }
 
   // Artist catalogues, by artist ID.
   const catalogues = new Map();
   const catalogue = async (artistId) => {
     if (!catalogues.has(artistId)) {
-      const rows = await lookup({ id: String(artistId), entity: 'album', limit: '200' });
+      const rows = await itunes('lookup', { id: String(artistId), entity: 'album', limit: '200' });
       catalogues.set(artistId, rows.filter((r) => r.wrapperType === 'collection' && r.artistId === artistId));
     }
     return catalogues.get(artistId);
@@ -74,33 +226,91 @@ async function music() {
   for (const album of ALBUMS) {
     const artistId = artistOf(album);
     const hit = artistId ? (await catalogue(artistId)).find((r) => norm(r.collectionName) === norm(album.name)) : undefined;
-    albums[album.name] = hit ? { collectionId: hit.collectionId, artwork: art600(hit.artworkUrl100) } : null;
+    albums[album.name] = hit ? { collectionId: hit.collectionId, artwork: await saveApple(hit.artworkUrl100, `album-${slug(album.name)}.webp`, 600) } : null;
     if (!hit) console.warn(`No artwork found for the album ${album.name}`);
   }
 
-  // Asake's own releases, newest first, one per title, for the grid.
+  // Asake's own releases, newest first, one per title, for the grid's small squares.
   const seen = new Set();
-  const asake = (await catalogue(source.artists.Asake.artistId))
+  const releases = (await catalogue(source.artists.Asake.artistId))
     .slice()
     .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''))
-    .filter((r) => r.artworkUrl100 && !seen.has(norm(r.collectionName)) && seen.add(norm(r.collectionName)))
-    .map((r) => ({ title: r.collectionName, artwork: art600(r.artworkUrl100) }));
+    .filter((r) => r.artworkUrl100 && !seen.has(norm(r.collectionName)) && seen.add(norm(r.collectionName)));
+  const asake = [];
+  for (const r of releases) asake.push({ title: r.collectionName, artwork: await saveApple(r.artworkUrl100, `asake-${slug(r.collectionName)}.webp`, 200) });
 
+  // Artist photos: free Commons files only, with their credit.
+  const lead = await leadImages([...new Set(Object.values(ARTISTS))]);
+  const files = [...new Set(Object.values(lead).filter(Boolean).map((l) => `File:${l.file}`))];
+  const info = files.length ? await wiki({ action: 'query', prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '600', titles: files.join('|') }) : { query: { pages: [] } };
+  const byFile = new Map((info.query.pages ?? []).map((p) => [p.title.replace(/^File:/, '').replace(/ /g, '_'), p]));
+  const artists = {};
+  const converted = new Set();
+  for (const [name, article] of Object.entries(ARTISTS)) {
+    const l = lead[article];
+    const page = l && byFile.get(l.file.replace(/ /g, '_'));
+    const ii = page?.imageinfo?.[0];
+    if (!ii || page.imagerepository !== 'shared') {
+      artists[name] = null;
+      console.warn(`No free photo for ${name}`);
+      continue;
+    }
+    const file = `artist-${slug(article)}.webp`;
+    if (!converted.has(file)) await toWebp(ii.thumburl ?? ii.url, dir.path(file), 600);
+    converted.add(file);
+    const meta = ii.extmetadata ?? {};
+    artists[name] = {
+      photo: dir.url(file),
+      credit: { author: strip(meta.Artist?.value ?? 'Unknown'), license: strip(meta.LicenseShortName?.value ?? ''), href: ii.descriptionurl },
+    };
+  }
+
+  dir.prune();
   const out = {
-    _note: 'Generated by scripts/fetch-2026-media.mjs music from music-previews.json and the iTunes Lookup API. Previews and artwork load from Apple; never re-host them. null = unknown: no play control, placeholder art.',
+    _note: 'Generated by scripts/fetch-2026-media.mjs music. Artwork is saved under src/assets/2026/music (Apple; artist photos from Wikimedia Commons, credited). Previews stream from Apple and are never downloaded. null = unknown: no play control, placeholder art.',
     fetched: new Date().toISOString().slice(0, 10),
     tracks,
     albums,
+    artists,
     asake,
   };
   const file = join(root, 'src/2026/data/media.music.json');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);
-  const missing = Object.entries(tracks).filter(([, v]) => !v).map(([k]) => k);
-  console.log(`Wrote ${file}: ${Object.keys(tracks).length} tracks (no preview: ${missing.join(', ') || 'none'}), ${Object.values(albums).filter(Boolean).length}/${ALBUMS.length} album covers, ${asake.length} Asake covers.`);
+  const noPreview = Object.entries(tracks).filter(([, v]) => !v?.previewUrl).map(([k]) => k);
+  const noArt = Object.entries(tracks).filter(([, v]) => !v?.artwork).map(([k]) => k);
+  console.log(`Wrote ${file}: ${Object.keys(tracks).length} tracks (no preview: ${noPreview.join(', ') || 'none'}; no art: ${noArt.join(', ') || 'none'}), ${Object.values(albums).filter(Boolean).length}/${ALBUMS.length} album covers, ${Object.values(artists).filter(Boolean).length}/${Object.keys(ARTISTS).length} artist photos, ${asake.length} Asake covers.`);
 }
 
-const targets = { music };
+async function screen() {
+  const dir = assetDir('screen');
+  const lead = await leadImages([...new Set(Object.values(TITLES).flat())], 'any');
+  const titles = {};
+  for (const [title, articles] of Object.entries(TITLES)) {
+    // A poster is portrait; anything wider is a logo or a title card.
+    const hit = articles.map((a) => lead[a]).find((l) => l && l.height >= l.width * 1.2);
+    if (!hit) {
+      titles[title] = null;
+      continue;
+    }
+    const file = `${slug(title)}.webp`;
+    await toWebp(hit.url, dir.path(file), 500);
+    const [width, height] = hit.width > 500 ? [500, Math.round((hit.height * 500) / hit.width / 2) * 2] : [hit.width, hit.height - (hit.height % 2)];
+    titles[title] = { poster: dir.url(file), width, height, article: hit.article };
+  }
+  dir.prune();
+  const out = {
+    _note: 'Generated by scripts/fetch-2026-media.mjs screen. Posters are each title\'s Wikipedia lead image, kept only when it is a portrait poster, saved under src/assets/2026/screen. null = no poster: the placeholder stays.',
+    fetched: new Date().toISOString().slice(0, 10),
+    titles,
+  };
+  const file = join(root, 'src/2026/data/media.screen.json');
+  writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);
+  const missing = Object.entries(titles).filter(([, v]) => !v).map(([k]) => k);
+  console.log(`Wrote ${file}: ${Object.keys(titles).length - missing.length}/${Object.keys(titles).length} posters (none for: ${missing.join(', ') || '—'}).`);
+}
+
+const targets = { music, screen };
 const target = process.argv[2];
 if (!targets[target]) {
   console.error(`Usage: node scripts/fetch-2026-media.mjs <${Object.keys(targets).join('|')}>`);

@@ -1,7 +1,8 @@
 // Writes the no-JS copy of the 2026 experience: each chapter's markup(), from the compiled
 // modules in dist/assets/js/2026, goes between its <!-- gen:id --> markers in
 // src/2026/index.html, with data-gen set to the hash the controllers compare against. The music
-// media data (src/2026/data/media.music.json) is inlined between <!-- media:music --> markers.
+// and Film & TV media (src/2026/data/media.music.json, media.screen.json) are inlined as one
+// <script type="application/json" data-media> block between <!-- media --> markers.
 // The same changes are applied to dist/2026/index.html, so a build always ships HTML that
 // matches content.ts. Runs after tsc in `npm run build` and `npm run dev`; also by hand:
 //   node scripts/prerender-2026.mjs
@@ -29,8 +30,8 @@ function apply(html, sections, mediaBlock) {
     if (!re.test(out)) throw new Error(`src/2026/index.html has no <!-- gen:${id} --> slot`);
     out = out.replace(re, (_, open) => `${open} data-gen="${gen}">\n<!-- gen:${id} -->\n${markup}\n<!-- /gen:${id} -->`);
   }
-  const media = /<!-- media:music -->[\s\S]*?<!-- \/media:music -->/;
-  if (!media.test(out)) throw new Error('src/2026/index.html has no <!-- media:music --> slot');
+  const media = /<!-- media -->[\s\S]*?<!-- \/media -->/;
+  if (!media.test(out)) throw new Error('src/2026/index.html has no <!-- media --> slot');
   return out.replace(media, () => mediaBlock);
 }
 
@@ -40,15 +41,23 @@ export async function prerender2026() {
   // A query string defeats Node's module cache when dev runs this more than once.
   const load = (name) => import(`${pathToFileURL(join(js, `${name}.js`)).href}?t=${Date.now()}`);
 
-  const mediaFile = join(root, 'src/2026/data/media.music.json');
-  const media = existsSync(mediaFile) ? JSON.parse(readFileSync(mediaFile, 'utf8')) : null;
-  const pageMedia = media && { tracks: media.tracks, albums: media.albums, asake: media.asake };
+  const read = (name) => {
+    const file = join(root, `src/2026/data/media.${name}.json`);
+    return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+  };
+  const music = read('music');
+  const screen = read('screen');
+  const pageMedia = {
+    music: music && { tracks: music.tracks, albums: music.albums, artists: music.artists, asake: music.asake },
+    screen: screen && { titles: screen.titles },
+  };
+  // Loaded without the cache-buster: the chapters import this same module instance.
+  (await import(pathToFileURL(join(js, 'media.js')).href)).setMedia(pageMedia);
 
   const { hash } = await load('ui');
   const sections = [];
   for (const id of CHAPTERS) {
     const chapter = await load(id);
-    if (id === 'music') chapter.setMedia(pageMedia);
     const markup = chapter.markup();
     for (const [pattern, what] of RANKS) {
       if (pattern.test(markup)) throw new Error(`The ${id} chapter renders ${what}: lists on the 2026 page are unnumbered`);
@@ -56,9 +65,7 @@ export async function prerender2026() {
     sections.push([id, markup, hash(markup)]);
   }
   // "<" is escaped so the JSON can never close its script element.
-  const mediaBlock = pageMedia
-    ? `<!-- media:music -->\n  <script type="application/json" data-media="music">${JSON.stringify(pageMedia).replace(/</g, '\\u003c')}</script>\n  <!-- /media:music -->`
-    : '<!-- media:music -->\n  <!-- /media:music -->';
+  const mediaBlock = `<!-- media -->\n  <script type="application/json" data-media>${JSON.stringify(pageMedia).replace(/</g, '\\u003c')}</script>\n  <!-- /media -->`;
 
   const written = [];
   for (const file of [join(root, 'src/2026/index.html'), join(root, 'dist/2026/index.html')]) {

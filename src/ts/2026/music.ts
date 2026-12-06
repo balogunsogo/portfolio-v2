@@ -3,34 +3,17 @@
 // platform-matched links and a 30-second preview player), the genre ladder and share bar,
 // the comparison table and the album sleeves.
 //
-// Artwork and previews come from src/2026/data/media.music.json (written by
-// scripts/fetch-2026-media.mjs). The build inlines it as <script type="application/json"
-// data-media="music">, and passes it to markup() when it prerenders, so the static page
-// carries the art too. Both load from Apple's URLs. Anything unknown keeps its placeholder
-// gradient and has no play control.
+// Artwork (Apple covers, Wikimedia Commons artist photos) is downloaded into
+// src/assets/2026/music by scripts/fetch-2026-media.mjs and read through media.ts, so the
+// static page carries it too. Previews stream from Apple. Anything unknown keeps its
+// placeholder gradient and has no play control.
 
 import { derived, music, type MusicList, type MusicPlatform, type Track } from './content.js';
+import { media as allMedia, type Credit, type MusicTrackMedia } from './media.js';
 import { ICON, esc, hero, foot, mount, on, pressed, reducedMotion, region, render, textBlock } from './ui.js';
 import { chapters } from './content.js';
 
-export interface MusicTrackMedia { trackId: number; previewUrl: string; appleUrl: string | null; artwork: string | null }
-export interface MusicMedia {
-  tracks: Record<string, MusicTrackMedia | null>;
-  albums: Record<string, { collectionId: number; artwork: string | null } | null>;
-  asake: { title: string; artwork: string }[];
-}
-
-let media: MusicMedia | null = null;
-/** Sets the media data that markup() renders with. The prerender calls it in Node. */
-export function setMedia(data: MusicMedia | null): void { media = data; }
-function readMedia(): MusicMedia | null {
-  const el = document.querySelector('script[data-media="music"]');
-  if (!el?.textContent) return null;
-  try {
-    const data = JSON.parse(el.textContent) as Partial<MusicMedia>;
-    return data.tracks && data.albums && Array.isArray(data.asake) ? data as MusicMedia : null;
-  } catch { return null; }
-}
+const m = () => allMedia().music;
 
 type Unit = 'min' | 'h' | 'd';
 interface State { unit: Unit; platform: MusicPlatform; list: MusicList; idx: number; genre: number; album: number; hoverAlbum: number; tuck: number }
@@ -43,21 +26,23 @@ function gradient(name: string, i: number): string {
   return `radial-gradient(circle at 28% 30%, ${color(name)} 0, transparent 58%), radial-gradient(circle at 76% 72%, ${c2} 0, transparent 62%), linear-gradient(135deg, ${c2}, #120B09)`;
 }
 const cover = (url: string): string => `url('${url}') center / cover no-repeat`;
-/** Apple artwork URLs carry their size; small squares ask for a smaller file. */
-const sized = (url: string, px: number): string => url.replace(/\/600x600bb\./, `/${px}x${px}bb.`);
 
-/** The real artwork for a row, if it is known: songs by title, albums by name. */
+/** The real artwork for a row, if it is known: songs by title, albums by name, artists by
+ * their photo. */
 function artworkFor(list: MusicList, name: string): string | null {
-  if (list === 'songs') return media?.tracks[name]?.artwork ?? null;
-  if (list === 'albums') return media?.albums[name]?.artwork ?? null;
-  return null;
+  if (list === 'songs') return m()?.tracks[name]?.artwork ?? null;
+  if (list === 'albums') return m()?.albums[name]?.artwork ?? null;
+  return m()?.artists[name]?.photo ?? null;
 }
+const creditFor = (list: MusicList, name: string): Credit | null => (list === 'artists' ? m()?.artists[name]?.credit ?? null : null);
 const art = (list: MusicList, name: string, i: number): string => {
   const url = artworkFor(list, name);
   return url ? cover(url) : gradient(name, i);
 };
-const previewFor = (list: MusicList, name: string): MusicTrackMedia | null =>
-  (list === 'songs' ? media?.tracks[name] ?? null : null);
+const previewFor = (list: MusicList, name: string): MusicTrackMedia | null => {
+  const track = list === 'songs' ? m()?.tracks[name] : null;
+  return track?.previewUrl ? track : null;
+};
 
 const query = (t: Track): string => `${t.name} ${t.by}`.replace(/ and | ft /g, ' ').trim();
 function links(t: Track, platform: MusicPlatform): { label: string; href: string }[] {
@@ -76,9 +61,9 @@ function big(unit: Unit, minutes: string): { v: string; u: string } {
 /** A grid square: Asake squares show a different Asake cover each (hover swaps it), or the
  * placeholder record when no art is known; everyone else stays a muted square. */
 function cellBg(i: number, flips: number): string {
-  const covers = media?.asake ?? [];
+  const covers = m()?.asake ?? [];
   if (i < derived.asakeSquares && covers.length) {
-    return cover(sized(covers[(i + flips * derived.asakeSquares) % covers.length].artwork, 200));
+    return cover(covers[(i + flips * derived.asakeSquares) % covers.length].artwork);
   }
   const ring = (bg: string, r: string): string => `radial-gradient(circle at 68% 32%, rgba(0,0,0,.38) 0 16%, ${r} 17% 22%, transparent 23%), ${bg}`;
   if (i < derived.asakeSquares) return ring(music.gridAsake[(i + flips) % music.gridAsake.length][1], 'rgba(34,9,12,.55)');
@@ -114,6 +99,12 @@ function playButton(s: State): string {
   const cur = rows(s)[s.idx];
   const p = previewFor(s.list, cur.name);
   return `<button class="mu-play" type="button" aria-pressed="false" data-mu-play aria-label="${esc(music.player.label(cur.name, cur.by))}"${p ? '' : ' hidden'}><span class="mu-play__icon" aria-hidden="true"></span></button>`;
+}
+
+/** The photographer credit for an artist photo, which its Commons licence asks for. */
+function credit(s: State): string {
+  const c = creditFor(s.list, rows(s)[s.idx].name);
+  return c ? `${esc(music.player.photo)} <a class="link-u" href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.author)}</a>, ${esc(c.license)}` : '';
 }
 
 function now(s: State): string {
@@ -196,6 +187,7 @@ export function markup(): string {
               <label class="t-label mu-hint" for="mu-range" data-region="hint">${hint(s)}</label>
               <input class="range" id="mu-range" type="range" min="1" max="5" step="1" value="1" aria-valuetext="${esc(cur.name)}" data-mu-range>
               <p class="t-label mu-status" aria-live="polite" data-mu-status></p>
+              <p class="t-label mu-credit" data-mu-credit>${credit(s)}</p>
             </div>
             <div>
               <div aria-live="polite" data-region="now">${now(s)}</div>
@@ -205,7 +197,7 @@ export function markup(): string {
           <div class="mu-facts" data-region="facts">${facts(s)}</div>
         </div>
       </div>
-      <p class="t-cap cs-fig__cap mu-deck-cap">${esc(music.deckCaption)}${media ? `<span class="mu-attr">${esc(music.player.attribution)}</span>` : ''}</p>
+      <p class="t-cap cs-fig__cap mu-deck-cap">${esc(music.deckCaption)}${m() ? `<span class="mu-attr">${esc(music.player.attribution)}</span>` : ''}</p>
     </figure>
 
     ${textBlock(music.genres)}
@@ -250,7 +242,6 @@ export function markup(): string {
 }
 
 export function init(root: HTMLElement): void {
-  setMedia(readMedia());
   mount(root, markup());
   const s = initial();
   const bigEl = root.querySelector<HTMLElement>('[data-mu-big]');
@@ -356,10 +347,11 @@ export function init(root: HTMLElement): void {
   const play = (): void => {
     const cur = rows(s)[s.idx];
     const p = previewFor(s.list, cur.name);
-    if (!p) return;
+    if (!p?.previewUrl) return;
+    const url = p.previewUrl;
     const el = ensureAudio();
     cancelFade();
-    if (el.getAttribute('src') !== p.previewUrl) { el.src = p.previewUrl; setProgress(0); }
+    if (el.getAttribute('src') !== url) { el.src = url; setProgress(0); }
     try { el.volume = 0; } catch { /* iOS */ }
     const started = el.play();
     playBtn?.setAttribute('aria-pressed', 'true');
@@ -417,6 +409,7 @@ export function init(root: HTMLElement): void {
     render(region(root, 'list'), list(s));
     render(region(root, 'facts'), facts(s));
     render(region(root, 'hint'), hint(s));
+    render(root.querySelector<HTMLElement>('[data-mu-credit]'), credit(s));
     tt?.style.setProperty('--ic', color(cur.name));
     bg?.style.setProperty('--art', art(s.list, cur.name, s.idx));
     if (range) {

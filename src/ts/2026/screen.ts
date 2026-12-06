@@ -1,9 +1,11 @@
 // 03 · Film & TV: the "Now showing" marquee with its trailer slot, the poster shelf with
 // genre and source filters and "Pick one for me", and the detail modal (prev / next, focus
-// trap, Escape, scrim and focus return). Posters, trailers and providers stay placeholders
-// until media-prompts/03 lands.
+// trap, Escape, scrim and focus return). Posters are downloaded from Wikipedia into
+// src/assets/2026/screen (see media.ts); a title without one keeps its placeholder. Trailers
+// and providers stay placeholders until media-prompts/03 lands.
 
 import { chapters, screen, type Genre, type ScreenSource, type Title } from './content.js';
+import { posterFor } from './media.js';
 import { ICON, esc, foot, hero, mount, on, openModal, pressed, reducedMotion, region, render, textBlock, type ModalHandle } from './ui.js';
 
 interface State { tag: Genre | 'all'; src: ScreenSource; sel: string; rolling: boolean; md: string | null }
@@ -14,10 +16,16 @@ const bySource = (src: ScreenSource): Title[] => all.filter((t) => src === 'all'
 const shown = (s: State): Title[] => bySource(s.src).filter((t) => s.tag === 'all' || t.tag === s.tag);
 const find = (title: string): Title => all.find((t) => t.title === title) ?? all[0];
 
+/** The poster image for a title, decorative (the title is always in the text), or ''. */
+function posterImg(title: string, lazy: boolean): string {
+  const p = posterFor(title);
+  return p ? `<img class="sc-img" src="${esc(p.poster)}" width="${p.width}" height="${p.height}" alt=""${lazy ? ' loading="lazy"' : ''} decoding="async">` : '';
+}
+
 function marquee(title: string, rolling: boolean): string {
   const t = find(title);
   return `<p class="sc-now">${esc(screen.nowShowing + screen.genreNames[t.tag])}</p>
-          <div class="sc-trailer-slot"><p>${esc(screen.trailerSlot(t.title))}</p></div>
+          <div class="sc-trailer-slot" data-art="${!!posterFor(t.title)}"${posterFor(t.title) ? ` style="--poster: url('${esc(posterFor(t.title)?.poster ?? '')}')"` : ''}>${posterImg(t.title, false) || `<p>${esc(screen.trailerSlot(t.title))}</p>`}</div>
           <p class="sc-title" data-rolling="${rolling}">${esc(t.title)}</p>
           <div class="sc-src">${t.sources.map((src) => `<span>${esc(src)}</span>`).join('')}</div>
           <a class="sc-trailer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.title} official trailer`)}" target="_blank" rel="noopener">${esc(screen.findTrailer)}</a>`;
@@ -30,7 +38,7 @@ function tagChips(s: State): string {
 const srcChips = (s: State): string => screen.sources.map(([k, label]) => `<button class="tab" type="button"${pressed(k === s.src)} data-act="src" data-arg="${k}">${esc(label)}</button>`).join('');
 
 function shelf(s: State): string {
-  return shown(s).map((t) => `<li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="${t.tag}"${pressed(t.title === s.sel)} aria-haspopup="dialog" data-act="poster" data-arg="${esc(t.title)}"><b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreShort[t.tag])}</span></button></li>`).join('');
+  return shown(s).map((t) => `<li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="${t.tag}" data-art="${!!posterFor(t.title)}"${pressed(t.title === s.sel)} aria-haspopup="dialog" data-act="poster" data-arg="${esc(t.title)}">${posterImg(t.title, true)}<b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreShort[t.tag])}</span></button></li>`).join('');
 }
 
 function dialog(s: State): string {
@@ -44,7 +52,7 @@ function dialog(s: State): string {
   return `<div class="sc-modal" data-scrim>
       <div class="sc-dlg" role="dialog" aria-modal="true" aria-labelledby="sc-dlg-title" tabindex="-1">
         <button class="ibtn sc-dlg__close" type="button" aria-label="Close" data-act="md-close">${ICON.close}</button>
-        <div class="sc-poster sc-big w-swap" data-tag="${t.tag}" aria-hidden="true"><b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreNames[t.tag])}</span></div>
+        <div class="sc-poster sc-big w-swap" data-tag="${t.tag}" data-art="${!!posterFor(t.title)}" aria-hidden="true">${posterImg(t.title, false)}<b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreNames[t.tag])}</span></div>
         <div class="sc-dlg__body">
           <div class="w-swap sc-dlg__main">
             <div class="sc-dlg__kick">${t.sources.map((src) => `<span>${esc(src)}</span>`).join('')}</div>

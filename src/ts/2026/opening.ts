@@ -3,10 +3,21 @@
 // touch screen wide enough to show the preview, the first tap previews and the second
 // follows the link. Below 1024px the preview is hidden and a tap just follows the link.
 
-import { opening, site, type Preview } from './content.js';
+import { opening, site, type Preview, type Tile } from './content.js';
+import { media, posterFor } from './media.js';
 import { esc, isDesktop, mount, on, region, render } from './ui.js';
 
 interface State { hover: number; phase: number }
+
+/** A tile's picture: its own `img`, or for music and Film & TV the downloaded cover, song
+ * art or poster with the tile's title. Without one the tile keeps its colour block. */
+function tileArt(preview: Preview, tile: Tile): string | null {
+  if (tile.img) return tile.img;
+  const music = media().music;
+  if (preview.id === 'music') return music?.albums[tile.t]?.artwork ?? music?.tracks[tile.t]?.artwork ?? null;
+  if (preview.id === 'screen') return posterFor(tile.t)?.poster ?? null;
+  return null;
+}
 
 function tiles(preview: Preview, phase: number): string {
   const scene = preview.scenes[phase - 1];
@@ -17,8 +28,9 @@ function tiles(preview: Preview, phase: number): string {
     const fr = (((i % 3) - 1) * 0.6).toFixed(1);
     const fd = (-(i * 0.9)).toFixed(1);
     const pd = (i * 0.06).toFixed(2);
+    const src = tileArt(preview, t);
     return `<div class="op-tile" data-kind="${t.kind}" data-big="${t.big}" style="grid-column: ${t.c}; grid-row: ${t.r}; --fx: ${fx}px; --fy: ${fy}px; --fr: ${fr}deg; --fd: ${fd}s; --pd: ${pd}s">
-        <div class="op-tile__in" style="--tb: ${t.bg}; --tf: ${t.fg}"><small${t.kind === 'clip' ? ' class="op-clipdot"' : ''}>${esc(t.k)}</small><b>${esc(t.t)}</b></div>
+        <div class="op-tile__in" data-art="${!!src}" style="--tb: ${t.bg}; --tf: ${t.fg}">${src ? `<img class="op-tile__img" src="${esc(src)}" alt="" decoding="async">` : ''}<small${t.kind === 'clip' ? ' class="op-clipdot"' : ''}>${esc(t.k)}</small><b>${esc(t.t)}</b></div>
       </div>`;
   }).join('')}</div>`;
 }
