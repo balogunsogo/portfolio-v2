@@ -87,7 +87,6 @@
 .sc-dlg__t { font-weight: 500; font-size: clamp(2.25rem, 3.6vw, 3.5rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
 .sc-dlg__p { font-size: 1.25rem; line-height: 1.45; letter-spacing: -.008em; color: #e2dacb; max-width: 36ch; text-wrap: pretty; }
 .sc-dlg__h { font-size: .9375rem; color: map.get($screen, muted); margin-top: 8px; }
-.sc-dlg__note { margin-top: 10px; color: map.get($screen, muted); }
 .sc-watch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .w-root .sc-watch a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: map.get($screen, accent); color: map.get($screen, panel); font-size: 1rem; transition: transform .35s var(--ease), background .2s; }
 .w-root .sc-watch a:hover { background: #ffd873; color: map.get($screen, panel); transform: translateY(-2px); }

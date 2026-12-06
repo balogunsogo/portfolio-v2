@@ -51,11 +51,9 @@ function watchLinks(t: Title): string {
   if (w?.appletv) links.push([screen.watchAppleTv, w.appletv]);
   if (w?.disney) links.push([screen.watchDisney, w.disney]);
   if (w?.crunchyroll) links.push([screen.watchCrunchyroll, w.crunchyroll]);
-  const streaming = links.length > 0;
-  if (!streaming && w?.imdb) links.push([screen.watchImdb, `https://www.imdb.com/title/${w.imdb}/`]);
+  if (!links.length && w?.imdb) links.push([screen.watchImdb, `https://www.imdb.com/title/${w.imdb}/`]);
   const a = links.map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}${ICON.out}</a>`).join('');
-  return `${a ? `<div class="sc-watch">${a}</div>` : ''}
-              <p class="t-label sc-dlg__note">${esc(streaming ? screen.watchStreaming : screen.watchElsewhere)}</p>`;
+  return a ? `<div class="sc-watch">${a}</div>` : '';
 }
 
 /** The modal's neighbours in the list it was opened from. */

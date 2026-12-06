@@ -279,8 +279,6 @@ export const screen = {
   watchDisney: 'Disney+',
   watchCrunchyroll: 'Crunchyroll',
   watchImdb: 'IMDb',
-  watchStreaming: 'Official streaming pages, as listed by JustWatch in December 2026.',
-  watchElsewhere: 'Not on Netflix, Prime Video, Apple TV, Disney+ or Crunchyroll. IMDb has the details.',
   blurbFallback: 'A short synopsis loads from TMDB on the live site.',
   blurbs: {
     'Solo Leveling': 'The weakest hunter in a world of monster-filled dungeons gets a second chance, and a way to level up nobody else has.',
