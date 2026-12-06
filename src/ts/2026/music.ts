@@ -1,5 +1,5 @@
 // 01 · Music: listening time (Minutes / Hours / Days) beside the 100-square Asake grid, the
-// turntable panel (platform, list, an unnumbered list that swaps the record, scrub bar,
+// turntable panel (platform, list, an unnumbered list that swaps the record's art, drag-to-scrub,
 // platform-matched links and a 30-second preview player), the genre ladder and share bar,
 // the comparison table and the album sleeves.
 //
@@ -182,7 +182,7 @@ export function markup(): string {
 
     <figure class="cs-fig">
       <div class="cs-panel mu-deck-panel">
-        <div class="np-bg" aria-hidden="true" data-mu-bg style="--art: ${art(s.list, cur.name, 0)}"></div>
+        <div class="mu-bg" aria-hidden="true"><span data-mu-bg data-on="true" style="background: ${art(s.list, cur.name, 0)}"></span><span data-mu-bg data-on="false"></span></div>
         <div class="mu-deck-panel__in">
           <div class="panel-head" data-region="deck-tabs">${deckTabs(s)}</div>
           <div class="mu-deck">
@@ -191,8 +191,7 @@ export function markup(): string {
                 <div class="mu-tt" aria-hidden="true" data-mu-tt data-drag="false" data-playing="false" style="--ic: ${color(cur.name)}">${record(s, 0)}</div>
                 ${playButton(s)}
               </div>
-              <label class="t-label mu-hint" for="mu-range" data-region="hint">${hint(s)}</label>
-              <input class="range" id="mu-range" type="range" min="1" max="5" step="1" value="1" aria-valuetext="${esc(cur.name)}" data-mu-range>
+              <p class="t-label mu-hint" data-region="hint">${hint(s)}</p>
               <p class="t-label mu-status" aria-live="polite" data-mu-status></p>
               <p class="t-label mu-credit" data-mu-credit>${credit(s)}</p>
             </div>
@@ -254,8 +253,17 @@ export function init(root: HTMLElement): void {
   const unitEl = root.querySelector<HTMLElement>('[data-mu-unit]');
   const grid = root.querySelector<HTMLElement>('[data-mu-grid]');
   const tt = root.querySelector<HTMLElement>('[data-mu-tt]');
-  const range = root.querySelector<HTMLInputElement>('[data-mu-range]');
-  const bg = root.querySelector<HTMLElement>('[data-mu-bg]');
+  // The deck's background: the current row's art, faded, cross-fading between two layers.
+  const deckLayers = [...root.querySelectorAll<HTMLElement>('[data-mu-bg]')];
+  let deckBgFront = 0;
+  const showDeckBg = (value: string): void => {
+    if (deckLayers.length < 2) return;
+    const back = deckLayers[1 - deckBgFront];
+    back.style.background = value;
+    back.dataset.on = 'true';
+    deckLayers[deckBgFront].dataset.on = 'false';
+    deckBgFront = 1 - deckBgFront;
+  };
   const playBtn = root.querySelector<HTMLButtonElement>('[data-mu-play]');
   const status = root.querySelector<HTMLElement>('[data-mu-status]');
   const ring = root.querySelector<SVGElement>('[data-mu-ring]');
@@ -431,20 +439,10 @@ export function init(root: HTMLElement): void {
     render(region(root, 'hint'), hint(s));
     render(root.querySelector<HTMLElement>('[data-mu-credit]'), credit(s));
     tt?.style.setProperty('--ic', color(cur.name));
-    bg?.style.setProperty('--art', art(s.list, cur.name, s.idx));
-    if (range) {
-      range.value = String(s.idx + 1);
-      range.setAttribute('aria-valuetext', cur.name);
-    }
+    showDeckBg(art(s.list, cur.name, s.idx));
   };
   // The record is updated in place so the disc keeps its rotation transition.
   function updateRecord(cur: Track): void {
-    const inner = tt?.querySelector<HTMLElement>('[data-mu-in]');
-    if (inner) {
-      inner.classList.remove('is-drop');
-      void inner.offsetWidth;
-      inner.classList.add('is-drop');
-    }
     turn(rotation);
     tt?.querySelectorAll<HTMLElement>('[data-mu-tick]').forEach((tick) => { tick.dataset.on = String(Number(tick.dataset.muTick) === s.idx); });
     const label = tt?.querySelector<HTMLElement>('[data-mu-label]');
@@ -483,7 +481,6 @@ export function init(root: HTMLElement): void {
       case 'album': toggleAlbum(Number(arg)); break;
     }
   });
-  range?.addEventListener('input', () => pick(Number(range.value) - 1));
 
   // Drag the record round: the nearest of the five marks becomes the pick.
   const angle = (e: PointerEvent): number => {
