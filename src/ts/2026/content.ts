@@ -504,7 +504,7 @@ export const built = {
       media: 'Triangle · the spaces list, with a picture on hover', video: { src: '/assets/2026/built/triangle.mp4', poster: '/assets/2026/built/triangle-poster.webp' }, links: [] },
     { group: 'Client & portfolio', name: 'All That Is Kim', why: 'Design and landing-page implementation.',
       meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Scope', v: 'Design and build' }, { k: 'Year', v: 'Not all 2026' }],
-      media: 'All That Is Kim · case study assets', image: '/assets/images/projects/all-that-is-kim.webp', links: [] },
+      media: 'All That Is Kim · the home page’s opening', video: { src: '/assets/2026/built/all-that-is-kim.mp4', poster: '/assets/2026/built/all-that-is-kim-poster.webp' }, links: [] },
   ] as Project[],
 };
 
