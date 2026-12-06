@@ -260,7 +260,6 @@ export const screen = {
     { k: 'Still going', v: 'The Mentalist, The Gentlemen' },
   ],
   first: 'Solo Leveling',
-  nowShowing: 'Now showing · ',
   trailerSlot: (title: string): string => `The official trailer for ${title} plays here on the live site`,
   findTrailer: 'Find the trailer on YouTube ↗',
   genreNames: { all: 'All', anime: 'Anime & animation', scifi: 'Sci-fi', heroes: 'Heroes', crime: 'Crime & money', other: 'Everything else' } as Record<Genre | 'all', string>,

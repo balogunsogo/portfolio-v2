@@ -1,4 +1,4 @@
-// 03 · Film & TV: the "Now showing" marquee with its trailer slot, the poster shelf with
+// 03 · Film & TV: the marquee (the current title's genre) with its trailer slot, the poster shelf with
 // genre and source filters and "Pick one for me", and the detail modal (prev / next, focus
 // trap, Escape, scrim and focus return). Posters are downloaded from Wikipedia into
 // src/assets/2026/screen (see media.ts); a title without one keeps its placeholder. Trailers
@@ -24,7 +24,7 @@ function posterImg(title: string, lazy: boolean): string {
 
 function marquee(title: string, rolling: boolean): string {
   const t = find(title);
-  return `<p class="sc-now">${esc(screen.nowShowing + screen.genreNames[t.tag])}</p>
+  return `<p class="sc-now">${esc(screen.genreNames[t.tag])}</p>
           <div class="sc-trailer-slot" data-art="${!!posterFor(t.title)}"${posterFor(t.title) ? ` style="--poster: url('${esc(posterFor(t.title)?.poster ?? '')}')"` : ''}>${posterImg(t.title, false) || `<p>${esc(screen.trailerSlot(t.title))}</p>`}</div>
           <p class="sc-title" data-rolling="${rolling}">${esc(t.title)}</p>
           <div class="sc-src">${t.sources.map((src) => `<span>${esc(src)}</span>`).join('')}<button class="sc-pick" type="button" aria-label="${esc(screen.pick)}" title="${esc(screen.pick)}" data-act="shuffle"${rolling ? ' aria-disabled="true"' : ''}>${ICON.shuffle}</button></div>
