@@ -10,7 +10,7 @@ export interface MusicTrackMedia { trackId: number | null; previewUrl: string | 
 export interface MusicMedia {
   tracks: Record<string, MusicTrackMedia | null>;
   albums: Record<string, { collectionId: number; artwork: string } | null>;
-  artists: Record<string, { photo: string; credit: Credit } | null>;
+  artists: Record<string, { photo: string; credit: Credit | null } | null>;
   asake: { title: string; artwork: string; large?: string }[];
   /** Covers from the author's Spotify Liked Songs, for the grid's other squares. */
   liked?: { title: string; artist: string; album: string; artwork: string; large?: string }[];

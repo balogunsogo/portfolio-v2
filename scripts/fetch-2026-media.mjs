@@ -52,13 +52,19 @@ const ARTISTS = {
   'Omah Lay': 'Omah Lay', 'Victony': 'Victony', 'Ayra Starr': 'Ayra Starr',
 };
 
-/** Songs without an Apple track ID in the source: their artwork is looked up by title and
- * credited artist; the match must be exact, and they still get no preview. */
-const ART_ONLY = {
-  'Back Outside': 'BNXN',
-  'Aimoye': 'Kayode',
-  'Buju - Italy (Refix) ft Blaq Diamond': 'BNXN',
+/** Songs the source leaves null ("look it up by hand"), looked up by hand on 6 December 2026.
+ * An Apple track ID gives the preview, link and cover. A song that isn't on Apple takes its
+ * cover from the artist's own YouTube upload, whose thumbnail is the square cover between
+ * black bars; it has no preview. */
+const BY_HAND = {
+  'Back Outside': { trackId: 1890335505 }, // BNXN & Sarz, Back Outside - Single
+  'Aimoye': { youtube: 'cU4oev68ppE' }, // Kayode - Aimoye (Official Audio), on Kay Kay
+  'Buju - Italy (Refix) ft Blaq Diamond': { youtube: 'MiQ2MU6Bj6E' }, // on Bnxn TYE
 };
+
+/** Artists without a free Commons photo, by Wikipedia article: their Apple Music artist image,
+ * by Apple artist ID. It needs no credit line. */
+const APPLE_ARTISTS = { 'Bnxn': 1347142581 };
 
 /** Film & TV titles, by Wikipedia article, first match wins. TV entries fall back to a season
  * article, which usually carries the poster. Ambiguous titles are pinned by year. */
@@ -172,13 +178,14 @@ async function download(url, file, headers = {}) {
   }
 }
 
-/** Downloads a Wikimedia image and re-encodes it as WebP, at most `width` wide. */
-async function toWebp(url, file, width) {
+/** Downloads an image and re-encodes it as WebP, at most `width` wide; `square` first crops
+ * the centre square (a YouTube thumbnail's cover). */
+async function toWebp(url, file, width, square = false) {
   const tmp = join(tmpdir(), `w26-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   await wait(1500);
   await download(url.replace(/\?.*$/, ''), tmp, UA);
   try {
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf', `scale='min(${width},iw)':-2`, '-c:v', 'libwebp', '-quality', '82', file]);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf', `${square ? 'crop=ih:ih,' : ''}scale='min(${width},iw)':-2`, '-c:v', 'libwebp', '-quality', '82', file]);
   } finally {
     rmSync(tmp, { force: true });
   }
@@ -210,7 +217,8 @@ async function music() {
   const file = join(root, 'src/2026/data/media.music.json');
   const previous = (() => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return {}; } })();
   const songs = [...source.spotify.songs, ...source.youtubeMusic.songs];
-  const ids = [...new Set(songs.map((s) => s.trackId).filter(Boolean))];
+  const idFor = (s) => s.trackId ?? BY_HAND[s.title]?.trackId ?? null;
+  const ids = [...new Set(songs.map(idFor).filter(Boolean))];
   const found = new Map((await itunes('lookup', { id: ids.join(',') })).map((r) => [r.trackId, r]));
 
   const saveApple = async (url, file, px) => {
@@ -221,19 +229,20 @@ async function music() {
   const tracks = {};
   for (const s of songs) {
     if (s.title in tracks) continue;
-    const hit = s.trackId ? found.get(s.trackId) : undefined;
-    if (s.trackId && !hit) console.warn(`No lookup result for ${s.title} (${s.trackId})`);
-    let artwork = hit?.artworkUrl100 ?? null;
-    if (!artwork && ART_ONLY[s.title]) {
-      await wait(3000);
-      const by = ART_ONLY[s.title].toLowerCase();
-      const rows = await itunes('search', { term: `${s.title.replace(/ - .*$/, '')} ${ART_ONLY[s.title]}`, entity: 'song', limit: '25' });
-      const match = rows.find((r) => norm(r.trackName) === norm(s.title) && r.artistName.toLowerCase().includes(by));
-      artwork = match?.artworkUrl100 ?? null;
-      if (!match) console.warn(`No exact Apple match for the artwork of ${s.title}`);
+    const id = idFor(s);
+    const hit = id ? found.get(id) : undefined;
+    if (id && !hit) console.warn(`No lookup result for ${s.title} (${id})`);
+    const preview = s.trackId && s.previewUrl ? { trackId: s.trackId, previewUrl: s.previewUrl, appleUrl: s.appleUrl ?? null }
+      : !s.trackId && hit?.previewUrl ? { trackId: hit.trackId, previewUrl: hit.previewUrl, appleUrl: hit.trackViewUrl?.replace(/[?&]uo=\d+$/, '') ?? null }
+      : null;
+    const file = `track-${slug(s.title)}.webp`;
+    const youtube = BY_HAND[s.title]?.youtube;
+    let art = null;
+    if (hit?.artworkUrl100) art = await saveApple(hit.artworkUrl100, file, 600);
+    else if (youtube) {
+      await toWebp(`https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg`, dir.path(file), 600, true);
+      art = dir.url(file);
     }
-    const preview = s.trackId && s.previewUrl ? { trackId: s.trackId, previewUrl: s.previewUrl, appleUrl: s.appleUrl ?? null } : null;
-    const art = artwork ? await saveApple(artwork, `track-${slug(s.title)}.webp`, 600) : null;
     tracks[s.title] = preview || art ? { trackId: null, previewUrl: null, appleUrl: null, ...preview, artwork: art } : null;
   }
 
@@ -276,7 +285,19 @@ async function music() {
     });
   }
 
-  // Artist photos: free Commons files only, with their credit.
+  // Artist photos: free Commons files, with their credit; otherwise the Apple Music artist
+  // image, read from the artist page's og:image.
+  const fromApple = new Set();
+  const appleArtist = async (artistId, file) => {
+    if (!fromApple.has(file)) {
+      fromApple.add(file);
+      const page = await (await fetch(`https://music.apple.com/us/artist/${artistId}`, { headers: { 'User-Agent': 'Mozilla/5.0' } })).text();
+      const og = page.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+      if (!og) throw new Error(`No artist image on Apple Music for ${artistId}`);
+      await download(og.replace(/\/\d+x\d+\w*\.(png|jpg|webp)$/, '/600x600cc.webp'), dir.path(file));
+    }
+    return dir.url(file);
+  };
   const lead = await leadImages([...new Set(Object.values(ARTISTS))]);
   const files = [...new Set(Object.values(lead).filter(Boolean).map((l) => `File:${l.file}`))];
   const info = files.length ? await wiki({ action: 'query', prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '600', titles: files.join('|') }) : { query: { pages: [] } };
@@ -287,12 +308,12 @@ async function music() {
     const l = lead[article];
     const page = l && byFile.get(l.file.replace(/ /g, '_'));
     const ii = page?.imageinfo?.[0];
+    const file = `artist-${slug(article)}.webp`;
     if (!ii || page.imagerepository !== 'shared') {
-      artists[name] = null;
-      console.warn(`No free photo for ${name}`);
+      artists[name] = APPLE_ARTISTS[article] ? { photo: await appleArtist(APPLE_ARTISTS[article], file), credit: null } : null;
+      if (!artists[name]) console.warn(`No free photo for ${name}`);
       continue;
     }
-    const file = `artist-${slug(article)}.webp`;
     if (!converted.has(file)) await toWebp(ii.thumburl ?? ii.url, dir.path(file), 600);
     converted.add(file);
     const meta = ii.extmetadata ?? {};

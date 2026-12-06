@@ -3,9 +3,9 @@
   "fetched": "2026-12-06",
   "tracks": {
     "Back Outside": {
-      "trackId": null,
-      "previewUrl": null,
-      "appleUrl": null,
+      "trackId": 1890335505,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/db/75/c6db7560-5806-38d3-852d-09d7b41a543f/mzaf_12902087230640253701.plus.aac.p.m4a",
+      "appleUrl": "https://music.apple.com/us/album/back-outside/1890335503?i=1890335505",
       "artwork": "/assets/2026/music/track-back-outside.webp"
     },
     "Ordinary Things": {
@@ -38,14 +38,24 @@
       "appleUrl": "https://music.apple.com/us/album/coping-mechanism/1880890112?i=1880890120",
       "artwork": "/assets/2026/music/track-coping-mechanism.webp"
     },
-    "Aimoye": null,
+    "Aimoye": {
+      "trackId": null,
+      "previewUrl": null,
+      "appleUrl": null,
+      "artwork": "/assets/2026/music/track-aimoye.webp"
+    },
     "Fi Kan We Kan": {
       "trackId": 1769509836,
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/fe/7d/7afe7d1f-ed04-2305-8f8c-efd6cbb9f96b/mzaf_1976358664102578857.plus.aac.p.m4a",
       "appleUrl": "https://music.apple.com/us/album/fi-kan-we-kan/1769509835?i=1769509836",
       "artwork": "/assets/2026/music/track-fi-kan-we-kan.webp"
     },
-    "Buju - Italy (Refix) ft Blaq Diamond": null
+    "Buju - Italy (Refix) ft Blaq Diamond": {
+      "trackId": null,
+      "previewUrl": null,
+      "appleUrl": null,
+      "artwork": "/assets/2026/music/track-buju-italy-refix-ft-blaq-diamond.webp"
+    }
   },
   "albums": {
     "M$NEY": {
@@ -78,8 +88,14 @@
         "href": "https://commons.wikimedia.org/wiki/File:Asake_in_2024_performing_at_a_Toronto_concert.png"
       }
     },
-    "BNXN": null,
-    "BNXN fka Buju": null,
+    "BNXN": {
+      "photo": "/assets/2026/music/artist-bnxn.webp",
+      "credit": null
+    },
+    "BNXN fka Buju": {
+      "photo": "/assets/2026/music/artist-bnxn.webp",
+      "credit": null
+    },
     "Seyi Vibez": {
       "photo": "/assets/2026/music/artist-seyi-vibez.webp",
       "credit": {
