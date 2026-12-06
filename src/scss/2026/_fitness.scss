@@ -4,19 +4,78 @@
 @use 'tokens' as *;
 
 .fi { --pbg: #{map.get($fitness, panel)}; --pfg: #{map.get($fitness, fg)}; --accent: #{map.get($fitness, accent)}; --pmuted: #{map.get($fitness, muted)}; }
-.fi-pr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-items: center; }
-.fi-pr__l { grid-column: 1 / span 6; }
-.fi-pr__r { grid-column: 7 / span 6; }
+.fi { --slow: #{map.get($fitness, slow)}; }
+// The run card: now / chart / splits / efforts on the left, the route standing tall on the right.
+.fi-run { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 48px; align-items: start; }
+.fi-run__now, .fi-run__chart, .fi-run__splits, .fi-run__efforts { grid-column: 1 / span 7; }
+.fi-run__map { grid-column: 9 / span 4; grid-row: 1 / span 4; align-self: stretch; display: flex; flex-direction: column; gap: 20px; }
+.fi-run .t-label + * { margin-top: 12px; }
 .fi-clock { font-weight: 500; font-size: clamp(5.5rem, 12vw, 12rem); line-height: .82; letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--accent); }
 .fi-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(17, 17, 16, .15); }
 .fi-split b { display: block; font-weight: 500; font-size: 1.75rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.fi-scrub { display: block; margin-top: 28px; }
+.fi-run .fi-scrub { display: block; margin-top: 28px; }
 .fi-range { accent-color: var(--accent); }
-.fi-track { width: 100%; display: block; }
-.fi-track .lane { fill: none; stroke: rgba(17, 17, 16, .12); stroke-width: 12; }
-.fi-track .done { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; }
-.fi-track__text { font-family: var(--font); font-size: 15px; fill: $muted; }
-.fi-runner { fill: var(--ink); }
+
+// Pace chart: faster is higher, as on Strava. Axis labels are HTML so they never stretch.
+.fi-chart { padding-left: 44px; }
+.fi-chart__plot { position: relative; height: 200px; }
+.fi-chart__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fi-chart__plot svg * { vector-effect: non-scaling-stroke; }
+.fi-chart__grid { stroke: rgba(17, 17, 16, .08); stroke-width: 1; }
+.fi-chart__area { fill: rgba(17, 17, 16, .05); }
+.fi-chart__line { fill: none; stroke: rgba(17, 17, 16, .28); stroke-width: 1.5; stroke-linejoin: round; }
+.fi-chart__area--done { fill: rgba(210, 58, 34, .14); }
+.fi-chart__line--done { stroke: var(--accent); stroke-width: 2; }
+.fi-chart__y { position: absolute; right: 100%; padding-right: 10px; transform: translateY(-50%); font-size: .75rem; color: var(--pmuted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fi-chart__x { position: relative; height: 28px; }
+.fi-chart__x span { position: absolute; top: 10px; transform: translateX(-50%); font-size: .75rem; color: var(--pmuted); white-space: nowrap; }
+.fi-chart__x span:first-child { transform: none; }
+.fi-chart__x span:last-child { transform: translateX(-100%); }
+.fi-chart__cursor { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--ink); pointer-events: none; }
+.fi-chart__cursor span { position: absolute; left: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--pbg); transform: translateY(-50%); }
+
+// Route: drawn north up, coloured fast (accent) to slow as the run reaches it.
+.fi-route { display: block; width: 100%; flex: 1; min-height: 0; max-height: 720px; }
+.fi-route polyline { fill: none; stroke-linejoin: round; }
+.fi-route__lane { stroke: rgba(17, 17, 16, .1); stroke-width: 7; stroke-linecap: round; }
+.fi-route__done { stroke: color-mix(in oklab, var(--accent) calc((1 - var(--p)) * 100%), var(--slow)); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 1; }
+.fi-route__done[data-off='true'] { visibility: hidden; }
+.fi-route__start { fill: var(--pbg); stroke: var(--ink); stroke-width: 2.5; }
+.fi-route__end { fill: var(--ink); }
+.fi-route__text { font-family: var(--font); font-size: 15px; fill: var(--pmuted); }
+.fi-runner { fill: var(--ink); stroke: var(--pbg); stroke-width: 3; }
+.fi-route__key { display: flex; flex-direction: column; gap: 8px; }
+.fi-run .fi-route__key > * { margin-top: 0; }
+.fi-legend { display: inline-flex; align-items: center; gap: 10px; font-size: .875rem; }
+.fi-legend i { width: 72px; height: 6px; background: linear-gradient(90deg, var(--accent), var(--slow)); }
+
+// Splits (Strava's): the bar is relative speed; the kilometre being scrubbed is lit.
+.fi-splits, .fi-efforts { display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.fi-splits { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.fi-splits li { display: flex; flex-direction: column; gap: 6px; }
+.fi-splits b, .fi-efforts b { font-weight: 500; font-size: 1.5rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .2s; }
+.fi-splits i { display: block; width: var(--w); height: 4px; background: rgba(17, 17, 16, .18); transition: background .2s; }
+.fi-splits li[data-on='true'] b { color: var(--accent); }
+.fi-splits li[data-on='true'] i { background: var(--accent); }
+.fi-efforts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fi-efforts li { display: flex; flex-direction: column; gap: 4px; }
+.fi-efforts__note { font-size: .875rem; color: var(--pmuted); }
+.fi-efforts__note[data-pr='true'] { color: var(--accent); }
+@media (max-width: #{$bp-desktop - 1px}) {
+  .fi-run { row-gap: 40px; }
+  .fi-run > * { grid-column: 1 / -1; grid-row: auto; }
+  .fi-run__map { order: 1; }
+  .fi-run__chart { order: 2; }
+  .fi-run__splits { order: 3; }
+  .fi-run__efforts { order: 4; }
+  .fi-route { height: 440px; flex: none; }
+  .fi-route__text { font-size: 20px; }
+  .fi-split b { font-size: 1.25rem; white-space: nowrap; }
+  .fi-chart__plot { height: 160px; }
+  .fi-splits b, .fi-efforts b { font-size: 1.25rem; }
+  .fi-efforts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .fi-splits b, .fi-splits i { transition: none; } }
 .fi-runlinks { display: flex; gap: 24px; flex-wrap: wrap; }
 .fi-runlinks a { display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -90,7 +149,7 @@
 .fi-belt__line { height: 10px; background: linear-gradient(90deg, #ffffff 0 20%, #e3b21c 20% 40%, #2d8a4e 40% 60%, #2456c7 60% 75%, #c7321f 75% 90%, #111110 90%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
 .fi-belt__text { margin-top: 20px; }
 @media (max-width: #{$bp-desktop - 1px}) {
-  .fi-pr__l, .fi-pr__r, .fi-load__l, .fi-load__r { grid-column: 1 / -1; }
+  .fi-load__l, .fi-load__r { grid-column: 1 / -1; }
   .fi-bar { height: 170px; }
   .fi-plate { width: 16px; }
   .fi-plate[data-kg='25'] { height: 160px; }

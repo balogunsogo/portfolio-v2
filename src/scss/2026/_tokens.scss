@@ -31,7 +31,8 @@ $bar-muted: site.$color-muted-difference;
 $music: (panel: #22090c, fg: #f7e6da, accent: #ff6a2a, tab-on: #f7e6da, tab-off: #b48e80, btn-h: #f7e6da, btn-hc: #22090c, muted: #c9aa9c, deck: #160709);
 $watching: (panel: #1531f5, fg: #ffffff, accent: #ffd43b, tab-on: #ffffff, tab-off: #aeb8ff, btn-h: #ffffff, btn-hc: #1531f5, muted: #d2d9ff, screen: #0a1ca8);
 $screen: (panel: #0c0a09, fg: #f4ede1, accent: #f6c44a, tab-on: #f4ede1, tab-off: #8f877a, btn-h: #f6c44a, btn-hc: #0c0a09, muted: #aba396, title: #fff3d6, pale: #f6dfa4);
-$fitness: (panel: #ecebe6, fg: #111110, accent: #d23a22, muted: #65635d, dark: #141412, dark-fg: #f3f2ee);
+// slow: the slow end of the run route's pace colour (accent is the fast end).
+$fitness: (panel: #ecebe6, fg: #111110, accent: #d23a22, slow: #eeae45, muted: #65635d, dark: #141412, dark-fg: #f3f2ee);
 $built: (panel: #ecebe6, muted: #65635d);
 $writing: (panel: #f6f3eb, muted: #65635d);
 $rabbit: (panel: #0b0f20, fg: #e9ecff, accent: #a9b8ff, btn-h: #e9ecff, btn-hc: #0b0f20, muted: #9ca4cb, dim: #6c7398, dot: #3a4166, text: #c9ceea);

@@ -1,32 +1,10 @@
-// 04 · Fitness & sports: the running PR card (replay and scrub), the gallery with its type
+// 04 · Fitness & sports: the running PR card (run.ts: the real route, pace, splits), the gallery with its type
 // filter and viewer modal, the deadlift plate loader and the Taekwondo note. Gallery tiles
 // come from content.fitness.items; an item without `src` shows its placeholder.
 
 import { fitness, type FitnessItem, type FitType } from './content.js';
-import { ICON, esc, hero, linkAttrs, mount, on, openModal, pressed, reducedMotion, region, render, textBlock, type ModalHandle } from './ui.js';
-
-const RUN_STEPS = Math.round(fitness.run.km * 100);
-
-/** A point along the oval track (the SVG's 400 × 260 viewBox), f from 0 to 1. */
-function point(f: number): [number, number] {
-  const r = 106, sx = 140, arc = Math.PI * r, P = 2 * sx + 2 * arc;
-  let d = (((f % 1) + 1) % 1) * P;
-  if (d < sx) return [130 + d, 24];
-  d -= sx;
-  if (d < arc) { const a = -Math.PI / 2 + d / r; return [270 + r * Math.cos(a), 130 + r * Math.sin(a)]; }
-  d -= arc;
-  if (d < sx) return [270 - d, 236];
-  d -= sx;
-  const a = Math.PI / 2 + d / r;
-  return [130 + r * Math.cos(a), 130 + r * Math.sin(a)];
-}
-
-function runAt(step: number): { clock: string; km: string; dash: number; x: string; y: string } {
-  const secs = Math.round((step / RUN_STEPS) * fitness.run.seconds);
-  const f = step / RUN_STEPS;
-  const [x, y] = point(f * 0.999);
-  return { clock: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, km: (step / 100).toFixed(2), dash: Math.round(f * 1000), x: x.toFixed(1), y: y.toFixed(1) };
-}
+import { initRun, runMarkup } from './run.js';
+import { ICON, esc, hero, linkAttrs, mount, on, openModal, pressed, region, render, textBlock, type ModalHandle } from './ui.js';
 
 const kindLabel = (item: FitnessItem): string => fitness.kindLabel[item.kind];
 
@@ -95,7 +73,6 @@ function adds(plates: number[]): string {
 }
 
 export function markup(): string {
-  const run = runAt(RUN_STEPS);
   const items = fitness.items;
   const counts = (k: FitType | 'all'): number => (k === 'all' ? items.length : items.filter((e) => e.type === k).length);
   const empty = loader([]);
@@ -103,30 +80,7 @@ export function markup(): string {
   <div class="cs-body">
     <figure class="cs-fig">
       <div class="cs-panel">
-        <div class="panel-head">
-          <p class="t-label">${esc(fitness.run.label)}</p>
-          <button class="btn" type="button" data-act="replay">${ICON.replay}${esc(fitness.replay)}</button>
-        </div>
-        <div class="fi-pr">
-          <div class="fi-pr__l">
-            <p class="fi-clock" aria-live="off" data-fi-clock>${run.clock}</p>
-            <div class="fi-split">
-              <div><span class="t-label">${esc(fitness.distance)}</span><b data-fi-km>${run.km} km</b></div>
-              <div><span class="t-label">${esc(fitness.pace)}</span><b>${esc(fitness.run.pace)}</b></div>
-              <div><span class="t-label">${esc(fitness.finish)}</span><b>${esc(fitness.run.finish)}</b></div>
-            </div>
-            <label class="t-label fi-scrub" for="fi-km">${esc(fitness.scrub)}</label>
-            <input class="range fi-range" id="fi-km" type="range" min="0" max="${RUN_STEPS}" step="1" value="${RUN_STEPS}" aria-valuetext="${run.km} kilometres, ${run.clock}" data-fi-range>
-          </div>
-          <div class="fi-pr__r">
-            <svg class="fi-track" viewBox="0 0 400 260" aria-hidden="true">
-              <rect class="lane" x="24" y="24" width="352" height="212" rx="106"></rect>
-              <rect class="done" x="24" y="24" width="352" height="212" rx="106" pathLength="1000" style="stroke-dasharray: ${run.dash} 1000" data-fi-done></rect>
-              <circle class="fi-runner" cx="${run.x}" cy="${run.y}" r="11" data-fi-runner></circle>
-              <text class="fi-track__text" x="200" y="136" text-anchor="middle">${esc(fitness.run.place)}</text>
-            </svg>
-          </div>
-        </div>
+        ${runMarkup()}
       </div>
       <div class="cs-fig__cap fi-runlinks">${fitness.runLinks.map((l) => `<a class="t-label link-u" href="${esc(l.href)}"${linkAttrs(l)}>${esc(l.label)}</a>`).join('')}</div>
     </figure>
@@ -179,9 +133,7 @@ export function markup(): string {
 
 export function init(root: HTMLElement): void {
   mount(root, markup());
-  const range = root.querySelector<HTMLInputElement>('[data-fi-range]');
   const host = root.querySelector<HTMLElement>('[data-modal-host]');
-  let raf = 0;
   let filter: FitType | 'all' = 'all';
   let items = fitness.items;
   let view = -1;
@@ -189,30 +141,7 @@ export function init(root: HTMLElement): void {
   let plates: number[] = [];
 
   // Run card.
-  const showRun = (step: number): void => {
-    const r = runAt(step);
-    const set = (sel: string, fn: (el: Element) => void): void => { const el = root.querySelector(sel); if (el) fn(el); };
-    set('[data-fi-clock]', (el) => { el.textContent = r.clock; });
-    set('[data-fi-km]', (el) => { el.textContent = `${r.km} km`; });
-    set('[data-fi-done]', (el) => { (el as SVGElement).style.strokeDasharray = `${r.dash} 1000`; });
-    set('[data-fi-runner]', (el) => { el.setAttribute('cx', r.x); el.setAttribute('cy', r.y); });
-    if (range) {
-      range.value = String(step);
-      range.setAttribute('aria-valuetext', `${r.km} kilometres, ${r.clock}`);
-    }
-  };
-  range?.addEventListener('input', () => { cancelAnimationFrame(raf); showRun(Number(range.value)); });
-  const replay = (): void => {
-    cancelAnimationFrame(raf);
-    if (reducedMotion()) { showRun(RUN_STEPS); return; }
-    const t0 = performance.now();
-    const tick = (t: number): void => {
-      const p = Math.min(1, (t - t0) / 3300);
-      showRun(Math.round(RUN_STEPS * p));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-  };
+  const replay = initRun(root);
 
   // Gallery and viewer.
   const openView = (i: number): void => {

@@ -81,7 +81,7 @@ Deduplicate overlapping titles across platforms; retain source labels. Do not cl
 
 The strongest measured milestone: Nov 22, 5.03 km morning run in 33:16, 6:36/km, described by me as a new PR. September goal: 200 kg beltless deadlift, NOT an achieved lift. Returned to deadlifts in April; worked on squat depth; bench/incline press, pull-ups, split squats and leg days. January caption: "day one again." Taekwondo since 2015; less active recently. No verified 2026 grading, competition, sparring milestone, lifting PR, bodyweight or measurements. Two dated physique photos are visual checkpoints, not quantified transformation. See full source appendix for dated posts and metrics.
 
-Design: training log meets sports editorial. Lead with the running PR, then a chronological filmstrip of real gym clips. Show 200 kg as a target with no fabricated progress bar. Use opt-in video, poster frames, captions and links. A Taekwondo-to-Dojang transition ties physical practice to creative work without inventing a competition. Public engagement counts are dated snapshots, not lifetime totals. Suggested copy: "I called it day one again in January. By November, I had a new running PR. The 200 kg beltless deadlift is still a number to chase."
+Design: training log meets sports editorial. Lead with the running PR, then a chronological filmstrip of real gym clips. Show 200 kg as a target with no fabricated progress bar. Use opt-in video, poster frames, captions and links. A Taekwondo-to-Dojang transition ties physical practice to creative work without inventing a competition. Public engagement counts are dated snapshots, not lifetime totals. Suggested copy: "I called it day one again in January. By November, I had a new running PR. "
 
 ## 7. Things I built
 

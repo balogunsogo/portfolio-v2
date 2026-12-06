@@ -270,7 +270,7 @@ export const screen = {
   shownOf: (shown: number, total: number): string => `${shown} of ${total} · tap a poster for details`,
   scrollLeft: 'Scroll shelf left',
   scrollRight: 'Scroll shelf right',
-  caption: 'Library snapshots from December, not a full watch history. Genre tags are mine.',
+  caption: 'Library snapshots from December',
   reading: { label: 'Reading the shelf', heading: 'Sci-fi wins, if you don’t count “everything else.”', body: ['Eight sci-fi titles, seven anime and animation, seven about crime or money.'], tldrHides: 'block' } as TextBlock,
   watchHeading: 'Where to watch',
   watchNetflix: 'Netflix',
@@ -353,7 +353,7 @@ const fit = (month: number, date: string, title: string, type: FitType, links: L
 
 export const fitness = {
   title: 'Day one again',
-  sub: 'I called it that in January. By November I had a new running PR. The 200 kg beltless deadlift is still a number to chase.',
+  sub: 'I called it that in January. By November I had a new running PR. ',
   meta: [
     { k: 'Running PR', v: '5.03 km in 33:16' },
     { k: 'Pace', v: '6:36 per km' },
@@ -363,7 +363,27 @@ export const fitness = {
   run: { label: 'Nov 22 · morning run · new PR', km: 5.03, seconds: 1996, finish: '33:16', pace: '6:36 /km', place: 'Lagos · 5.03 km' },
   replay: 'Replay the run',
   distance: 'Distance', pace: 'Pace', finish: 'Finish',
-  scrub: 'Scrub the run · time shown at my average pace',
+  // The run card: the route and pace come from the run's GPX (scripts/run-2026.mjs, run-route.ts);
+  // splits and best efforts are Strava's own figures.
+  paceHere: 'Pace here', average: 'Average',
+  scrub: 'Scrub the run · time and pace from the GPS',
+  start: 'Start',
+  paceChart: 'Pace along the run',
+  paceChartAria: 'Pace along the run, from 5:36 for the first kilometre to 7:32 for the last.',
+  faster: 'Faster', slower: 'Slower',
+  routeAria: 'The route, a 5.03 km run through Lagos, coloured by pace.',
+  routeNote: 'T.',
+  splitsLabel: 'Splits',
+  splits: ['5:36', '6:18', '6:25', '7:09', '7:32'],
+  splitKm: (km: number): string => `${km} km`,
+  effortsLabel: 'Best efforts',
+  efforts: [
+    { name: '5K', time: '33:14', note: 'PR' },
+    { name: '2 mile', time: '19:49', note: 'PR' },
+    { name: '1 mile', time: '9:20', note: 'PR' },
+    { name: '1K', time: '5:35', note: 'Second fastest' },
+  ],
+  perKm: '/km',
   runLinks: [
     { label: 'Instagram post ↗', href: `${INSTAGRAM}/reel/DgCiFPiCyXV/`, external: true },
     { label: 'TikTok post ↗', href: `${TIKTOK}/video/7710930834722770228`, external: true },
