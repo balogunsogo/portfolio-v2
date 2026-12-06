@@ -18,13 +18,11 @@
 
 .op-index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 120px; align-items: start; }
 .op-list { grid-column: 1 / span 6; display: flex; flex-direction: column; }
-.op-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 10px 0; font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); transition: color .2s ease, padding .4s var(--ease); }
-.op-row .d { width: 0; height: 12px; border-radius: 50%; background: var(--c); transition: width .35s var(--ease); align-self: center; }
+.op-row { display: block; padding: 10px 0; font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); transition: color .2s ease, padding .4s var(--ease); }
 // The active chapter (scroll or keyboard) is lit; the others step back. Hover only darkens.
 .op-list:has(.op-row[data-on='true']) .op-row { color: #c8c6c0; }
 .w-root .op-list .op-row:hover, .op-list .op-row:focus-visible { color: var(--ink); }
 .w-root .op-list .op-row[data-on='true'] { color: var(--ink); padding-left: 12px; }
-.op-row[data-on='true'] .d { width: 12px; }
 .op-aside { grid-column: 8 / span 5; display: none; }
 .op-cap { margin-top: 10px; }
 .op-fade { animation: op-fade .35s ease both; }

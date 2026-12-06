@@ -5,13 +5,24 @@
 
 .wr { --pbg: #{map.get($writing, panel)}; --pmuted: #{map.get($writing, muted)}; }
 .wr-index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-items: start; }
-.wr-list { grid-column: 1 / span 6; border-top: 1px solid var(--ink); }
-.wr-list button { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 12px; width: 100%; text-align: left; padding: 20px 0; border-bottom: 1px solid var(--line); color: #b5b2aa; transition: color .2s, padding .35s var(--ease); }
-.wr-list button:hover { color: var(--ink); }
-.wr-list button[aria-pressed='true'] { color: var(--ink); padding-left: 8px; }
+.wr-list { grid-column: 1 / span 6; }
+.wr-list button { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 12px; width: 100%; text-align: left; padding: 10px 0; color: #b5b2aa; transition: color .2s, padding .35s var(--ease); }
+.w-root .wr-list button:hover { color: var(--ink); }
+.w-root .wr-list button[aria-pressed='true'] { color: var(--ink); padding-left: 12px; }
 .wr-list .t { font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; letter-spacing: -.02em; }
 .wr-list .d { font-size: .9375rem; color: var(--muted); }
-.wr-read-slot { grid-column: 8 / span 5; position: sticky; top: 120px; }
+.wr-read-slot { grid-column: 8 / span 5; }
+@media (min-width: $bp-desktop) {
+  // As the chapter list under the hero: each essay gets a stretch of scrolling, and the card is
+  // held on the middle line in a screen-tall sticky box that reaches half a screen past the list
+  // at each end. Only the card takes the pointer.
+  .wr-index { margin-top: 120px; }
+  .wr-list > li { min-height: max(38vh, 240px); }
+  .wr-read-slot { align-self: stretch; margin-block: -50vh; pointer-events: none; }
+  .wr-read-slot__in { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .wr-read { pointer-events: auto; transition: opacity .35s ease, visibility .35s; }
+  .wr-read-slot[data-on='false'] .wr-read { opacity: 0; visibility: hidden; }
+}
 .wr-read { background: var(--pbg); padding: 32px; display: flex; flex-direction: column; gap: 20px; }
 .wr-read__h { font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 .wr-read__link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; }
@@ -19,5 +30,7 @@
 .wr-tags span { font-size: .875rem; padding: 4px 10px; border: 1px solid #d9d7d0; border-radius: 999px; }
 @media (max-width: #{$bp-desktop - 1px}) {
   .wr-list, .wr-read-slot { grid-column: 1 / -1; }
-  .wr-read-slot { position: static; }
+  .wr-list { border-top: 1px solid var(--ink); }
+  .wr-list button { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .w-root .wr-list button[aria-pressed='true'] { padding-left: 8px; }
 }

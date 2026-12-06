@@ -1,8 +1,10 @@
 // 07 · Writing: the essays, newest first, with the selected one's date, reading time,
-// summary, topics and a link to it on the main site. Hover, focus or press picks one.
+// summary, topics and a link to it on the main site. On desktop it works like the chapter list
+// under the hero: the title on the middle line of the screen is the one shown, in a card held there;
+// pressing or tabbing to a title scrolls it to the middle. Below desktop a press picks one.
 
 import { essays, longDate, writing, writingHead } from './content.js';
-import { esc, hero, mount, on, pressed, region, render } from './ui.js';
+import { esc, hero, isDesktop, mount, on, pressed, reducedMotion, region, render } from './ui.js';
 
 const about = (minutes: number): string => `${minutes} min read`;
 
@@ -23,7 +25,7 @@ export function markup(): string {
     <div class="wr-index">
       <ol class="wr-list" aria-label="${esc(writing.listAria)}">${essays.map((e, i) =>
     `<li><button type="button"${pressed(i === 0)} data-act="essay" data-arg="${i}"><span class="t">${esc(e.title)}</span><span class="d">${esc(longDate(e.date))} · ${esc(about(e.minutes))}</span></button></li>`).join('')}</ol>
-      <div class="wr-read-slot" data-region="read">${read(0)}</div>
+      <div class="wr-read-slot"><div class="wr-read-slot__in" data-region="read">${read(0)}</div></div>
     </div>
   </div>`;
 }
@@ -31,13 +33,41 @@ export function markup(): string {
 export function init(root: HTMLElement): void {
   mount(root, markup());
   let idx = 0;
+  const buttons = [...root.querySelectorAll<HTMLElement>('[data-act="essay"]')];
   const pick = (i: number): void => {
     if (i === idx) return;
     idx = i;
-    root.querySelectorAll<HTMLElement>('[data-act="essay"]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.arg) === i)));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.arg) === i)));
     render(region(root, 'read'), read(i));
   };
-  on(root, 'click', '[data-act="essay"]', (el) => pick(Number(el.dataset.arg)));
-  on(root, 'mouseover', '[data-act="essay"]', (el) => pick(Number(el.dataset.arg)));
-  on(root, 'focusin', '[data-act="essay"]', (el) => pick(Number(el.dataset.arg)));
+  const centre = (el: HTMLElement): void => el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+
+  // The essay whose stretch (its title down to the next title) holds the middle of the screen is
+  // the one shown. Outside the list the card fades out, as the chapter list's panel empties, so it
+  // never sits over the intro above or the chapter below.
+  const slot = root.querySelector<HTMLElement>('.wr-read-slot');
+  const items = buttons.map((b) => b.parentElement ?? b);
+  let frame = 0;
+  const update = (): void => {
+    frame = 0;
+    if (!isDesktop()) { slot?.removeAttribute('data-on'); return; }
+    const mid = window.innerHeight / 2;
+    const i = items.findIndex((li) => { const r = li.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+    // The card's height changes with the essay, so it also leaves before it would cross into the
+    // next chapter.
+    const card = root.querySelector<HTMLElement>('.wr-read');
+    const fits = !card || card.getBoundingClientRect().bottom <= root.getBoundingClientRect().bottom;
+    slot?.setAttribute('data-on', String(i >= 0 && fits));
+    if (i >= 0) pick(i);
+  };
+  const queue = (): void => { if (!frame) frame = requestAnimationFrame(update); };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+
+  on(root, 'click', '[data-act="essay"]', (el) => (isDesktop() ? centre(el) : pick(Number(el.dataset.arg))));
+  on(root, 'focusin', '[data-act="essay"]', (el) => {
+    if (!isDesktop()) pick(Number(el.dataset.arg));
+    else if (el.matches(':focus-visible')) centre(el);
+  });
 }

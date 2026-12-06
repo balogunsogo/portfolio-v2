@@ -136,7 +136,7 @@ export function markup(): string {
   </div>
   <div class="op-index">
     <ol class="op-list" aria-label="${esc(opening.listAria)}" data-op-list>${opening.previews.map((p, i) => `
-      <li><a class="op-row" href="#${p.id}" style="--c: ${p.dot}" data-op-row="${i}"><span>${esc(p.title)}</span><span class="d" aria-hidden="true"></span></a></li>`).join('')}
+      <li><a class="op-row" href="#${p.id}" data-op-row="${i}">${esc(p.title)}</a></li>`).join('')}
     </ol>
     <aside class="op-aside" aria-hidden="true"><div class="op-aside__in" data-region="aside">${aside({ active: -1, scene: 0 })}</div></aside>
   </div>`;
