@@ -27,7 +27,7 @@ function marquee(title: string, rolling: boolean): string {
   return `<p class="sc-now">${esc(screen.nowShowing + screen.genreNames[t.tag])}</p>
           <div class="sc-trailer-slot" data-art="${!!posterFor(t.title)}"${posterFor(t.title) ? ` style="--poster: url('${esc(posterFor(t.title)?.poster ?? '')}')"` : ''}>${posterImg(t.title, false) || `<p>${esc(screen.trailerSlot(t.title))}</p>`}</div>
           <p class="sc-title" data-rolling="${rolling}">${esc(t.title)}</p>
-          <div class="sc-src">${t.sources.map((src) => `<span>${esc(src)}</span>`).join('')}</div>
+          <div class="sc-src">${t.sources.map((src) => `<span>${esc(src)}</span>`).join('')}<button class="sc-pick" type="button" aria-label="${esc(screen.pick)}" title="${esc(screen.pick)}" data-act="shuffle"${rolling ? ' aria-disabled="true"' : ''}>${ICON.shuffle}</button></div>
           <a class="sc-trailer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.title} official trailer`)}" target="_blank" rel="noopener">${esc(screen.findTrailer)}</a>`;
 }
 
@@ -83,10 +83,7 @@ export function markup(): string {
         <div class="sc-marquee" aria-live="polite" data-region="marquee">${marquee(s.sel, false)}</div>
         <div class="sc-bar">
           <div class="tabs" role="group" aria-label="Filter by genre" data-region="tags">${tagChips(s)}</div>
-          <div class="sc-bar__r">
-            <div class="tabs" role="group" aria-label="Filter by source" data-region="srcs">${srcChips(s)}</div>
-            <button class="ibtn sc-pick" type="button" aria-label="${esc(screen.pick)}" title="${esc(screen.pick)}" data-act="shuffle">${ICON.shuffle}</button>
-          </div>
+          <div class="tabs" role="group" aria-label="Filter by source" data-region="srcs">${srcChips(s)}</div>
         </div>
         <ul class="sc-shelf" aria-label="${esc(screen.shelfAria)}" data-region="shelf">${shelf(s)}</ul>
         <div class="sc-foot">
@@ -111,7 +108,8 @@ export function init(root: HTMLElement): void {
   const s: State = { tag: 'all', src: 'all', sel: screen.first, rolling: false, md: null };
   const shelfEl = region(root, 'shelf');
   const host = root.querySelector<HTMLElement>('[data-modal-host]');
-  const shuffleBtn = root.querySelector<HTMLElement>('[data-act="shuffle"]');
+  // The shuffle button lives in the marquee, which re-renders, so it is looked up each time.
+  const shuffleBtn = (): HTMLElement | null => root.querySelector<HTMLElement>('[data-act="shuffle"]');
   let modal: ModalHandle | null = null;
   let roll = 0;
 
@@ -165,14 +163,14 @@ export function init(root: HTMLElement): void {
     if (reducedMotion()) { select(final); reveal(final); return; }
     s.rolling = true;
     // aria-disabled, not disabled, so a keyboard user's focus stays on the button.
-    shuffleBtn?.setAttribute('aria-disabled', 'true');
+    shuffleBtn()?.setAttribute('aria-disabled', 'true');
     let k = 0;
     roll = window.setInterval(() => {
       k++;
       if (k > 12) {
         window.clearInterval(roll);
         s.rolling = false;
-        shuffleBtn?.removeAttribute('aria-disabled');
+        shuffleBtn()?.removeAttribute('aria-disabled');
         select(final);
         reveal(final);
         return;
