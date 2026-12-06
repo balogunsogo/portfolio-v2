@@ -82,7 +82,6 @@ export function markup(): string {
       <div class="cs-panel">
         ${runMarkup()}
       </div>
-      <div class="cs-fig__cap fi-runlinks">${fitness.runLinks.map((l) => `<a class="t-label link-u" href="${esc(l.href)}"${linkAttrs(l)}>${esc(l.label)}</a>`).join('')}</div>
     </figure>
 
     ${textBlock(fitness.gallery)}

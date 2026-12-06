@@ -353,41 +353,41 @@ const fit = (month: number, date: string, title: string, type: FitType, links: L
 
 export const fitness = {
   title: 'Day one again',
-  sub: 'I called it that in January. By November I had a new running PR. ',
+  sub: 'I called it that in January. By December I had a new running PR. ',
   meta: [
-    { k: 'Running PR', v: '5.03 km in 33:16' },
-    { k: 'Pace', v: '6:36 per km' },
+    { k: 'Latest run', v: '11.80 km, 1:15:21 moving' },
+    { k: '5K PR', v: '29:23, down from 33:14' },
     { k: 'Lifting goal', v: '200 kg beltless, set Sep 1' },
     { k: 'Taekwondo', v: 'Since 2015' },
   ] as MetaRow[],
-  run: { label: 'Nov 22 · morning run · new PR', km: 5.03, seconds: 1996, finish: '33:16', pace: '6:36 /km', place: 'Lagos · 5.03 km' },
+  run: { label: 'Dec 6 · morning run · new 5K PR', km: 11.8, seconds: 4521, finish: '1:15:21', pace: '6:23 /km', place: 'Lagos · 11.80 km' },
   replay: 'Replay the run',
   distance: 'Distance', pace: 'Pace', finish: 'Finish',
-  // The run card: the route and pace come from the run's GPX (scripts/run-2026.mjs, run-route.ts);
-  // splits and best efforts are Strava's own figures.
+  // The run card, from the watch's recording (scripts/run-2026.mjs prints these figures and writes
+  // run-route.ts): 11.80 km is the watch's own distance; moving time, splits and best efforts come
+  // from its every-second track with GPS jumps removed. Strava's copy of this run (14.31 km at
+  // 4:34 /km) was inflated by jumps and isn't used. The 22 November figures are Strava's.
   paceHere: 'Pace here', average: 'Average',
-  scrub: 'Scrub the run · time and pace from the GPS',
+  scrub: 'Scrub the run · time and pace from my watch',
   start: 'Start',
   paceChart: 'Pace along the run',
-  paceChartAria: 'Pace along the run, from 5:36 for the first kilometre to 7:32 for the last.',
+  paceChartAria: 'Pace along the 11.80 km run: 6:23 per km on average, fastest in the first kilometre, slowest in the sixth.',
   faster: 'Faster', slower: 'Slower',
-  routeAria: 'The route, a 5.03 km run through Lagos, coloured by pace.',
+  routeAria: 'The route, an 11.80 km run through Lagos, coloured by pace.',
   routeNote: 'T.',
   splitsLabel: 'Splits',
-  splits: ['5:36', '6:18', '6:25', '7:09', '7:32'],
-  splitKm: (km: number): string => `${km} km`,
+  splits: [
+    ...['4:37', '5:28', '6:08', '6:43', '6:28', '8:28', '6:03', '6:11', '6:20', '6:25', '6:38'].map((pace, k) => ({ km: `${k + 1} km`, pace })),
+    { km: 'Last 0.80 km', pace: '7:22' },
+  ],
   effortsLabel: 'Best efforts',
   efforts: [
-    { name: '5K', time: '33:14', note: 'PR' },
-    { name: '2 mile', time: '19:49', note: 'PR' },
-    { name: '1 mile', time: '9:20', note: 'PR' },
-    { name: '1K', time: '5:35', note: 'Second fastest' },
+    { name: '10K', time: '1:02:51', note: '' },
+    { name: '5K', time: '29:23', note: 'PR · Nov 22: 33:14' },
+    { name: '2 mile', time: '17:39', note: 'Nov 22: 19:49' },
+    { name: '1 mile', time: '8:03', note: 'Nov 22: 9:20' },
   ],
   perKm: '/km',
-  runLinks: [
-    { label: 'Instagram post ↗', href: `${INSTAGRAM}/reel/DgCiFPiCyXV/`, external: true },
-    { label: 'TikTok post ↗', href: `${TIKTOK}/video/7710930834722770228`, external: true },
-  ] as Link[],
   gallery: { label: 'The gallery', heading: 'Squat depth, back to deadlifts, a lot of pull-up bar.', body: ['Clips and photos from the year. Tap one to see it properly.'], tldrHides: 'body' } as TextBlock,
   filterAria: 'Filter',
   galleryAria: 'Training clips and photos',
@@ -644,6 +644,7 @@ export const recap = {
     { month: 10, day: 29, text: 'Gym check-in number two', kind: 'post', href: `${INSTAGRAM}/p/DgVeg0lAhSK/`, go: 'See it on Instagram' },
     { month: 10, day: 30, text: 'Fifth essay: Metrics, Not Just for Metrics’ Sake', kind: 'date', href: '#writing', go: 'Writing' },
     { month: 11, day: 2, text: 'Dojang gets new arenas: Championship Arena, Courtyard, Community Gym', kind: 'date', href: 'https://dojang.balogunoluwasogo.com', go: 'Play Dojang' },
+    { month: 11, day: 6, text: '11.80 km morning run, with a new 5K PR: 29:23', kind: 'hl', href: '#fitness', go: 'Fitness & sports' },
   ] as Moment[],
   startAgain: 'Start again',
   backToTop: 'Back to the top ↑',
@@ -698,7 +699,7 @@ export const recapRows: { href: string; v: string; l: string; c: string }[] = [
   { href: '#music', v: String(music.topSong.plays), l: `plays of ${music.topSong.name}`, c: '#FF6A2A' },
   { href: '#watching', v: 'Top 0.2%', l: 'of Marques Brownlee viewers', c: '#1531F5' },
   { href: '#screen', v: String(derived.titleCount), l: 'titles across Netflix and my library', c: '#F6C44A' },
-  { href: '#fitness', v: fitness.run.finish, l: 'for 5.03 km, my November PR', c: '#D23A22' },
+  { href: '#fitness', v: fitness.run.finish, l: 'for 11.80 km on December 6, with a new 5K PR', c: '#D23A22' },
   { href: '#built', v: '63', l: 'JobTrackr accounts at the Nov 11 snapshot', c: '#8FB51F' },
   { href: '#work', v: 'Sep', l: 'promoted to Intermediate Software Engineer', c: '#111110' },
   { href: '#writing', v: String(essayCount), l: 'essays in November', c: '#B5B2AA' },
@@ -753,9 +754,9 @@ export const opening = {
         T('4/7', '7/13', 'media', 'Heroes', 'The Boys', '#8A1C1C', '#FFF5E6'),
         T('7/10', '7/13', 'media', 'Still going', 'The Mentalist', '#1F4437', '#FFF5E6'),
         T('10/13', '7/13', 'media', 'Still going', 'The Gentlemen', '#1F4437', '#FFF5E6')] }] },
-    { id: 'fitness', title: 'Fitness & sports', bg: '#ECEBE6', fg: '#111110', dot: '#D23A22', v: fitness.run.finish, l: 'for 5.03 km in November. A new running PR.',
+    { id: 'fitness', title: 'Fitness & sports', bg: '#ECEBE6', fg: '#111110', dot: '#D23A22', v: fitness.run.finish, l: 'for 11.80 km in December, with a new 5K PR.',
       scenes: [{ cap: 'Moments from the gym, and the run', tiles: [
-        T('1/7', '1/13', 'clip', 'Clip · Nov 22', 'Running PR · 5.03 km in 33:16', '#D23A22', W, true),
+        T('1/7', '1/13', 'text', 'Run · Dec 6', '11.80 km, and a new 5K PR', '#D23A22', W, true),
         T('7/10', '1/7', 'clip', 'Clip · Sep 1', 'Beltless deadlift, 200 kg goal', '#E3B21C', W),
         T('10/13', '1/7', 'clip', 'Clip · Apr 1', 'Back to deadlifts', '#2456C7', W),
         T('7/10', '7/13', 'clip', 'Clip · Jan 8', '“Day one again”', '#2D8A4E', W),
@@ -789,7 +790,7 @@ export const opening = {
       scenes: [{ cap: 'The year in six numbers', tiles: [
         T('1/5', '1/7', 'text', 'Spotify minutes', derived.spotifyMinutes, '#22090C', '#F7E6DA', true),
         T('5/9', '1/7', 'text', 'Marques Brownlee viewers', 'Top 0.2%', '#1531F5', '#FFFFFF', true),
-        T('9/13', '1/7', 'text', 'Run PR', fitness.run.finish, '#D23A22', '#FFFFFF', true),
+        T('9/13', '1/7', 'text', 'Run · 11.80 km', fitness.run.finish, '#D23A22', '#FFFFFF', true),
         T('1/5', '7/13', 'text', 'JobTrackr accounts', '50 → 63', '#C6F432', I, true),
         T('5/9', '7/13', 'text', 'Essays', String(essayCount), '#F6F3EB', I, true),
         T('9/13', '7/13', 'text', 'Promoted', 'Sep', I, W, true)] }] },

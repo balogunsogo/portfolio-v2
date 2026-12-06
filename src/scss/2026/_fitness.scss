@@ -10,7 +10,7 @@
 .fi-run__now, .fi-run__chart, .fi-run__splits, .fi-run__efforts { grid-column: 1 / span 7; }
 .fi-run__map { grid-column: 9 / span 4; grid-row: 1 / span 4; align-self: stretch; display: flex; flex-direction: column; gap: 20px; }
 .fi-run .t-label + * { margin-top: 12px; }
-.fi-clock { font-weight: 500; font-size: clamp(5.5rem, 12vw, 12rem); line-height: .82; letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.fi-clock { font-weight: 500; font-size: clamp(4rem, 9.6vw, 9.5rem); line-height: .82; letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--accent); }
 .fi-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(17, 17, 16, .15); }
 .fi-split b { display: block; font-weight: 500; font-size: 1.75rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .fi-run .fi-scrub { display: block; margin-top: 28px; }
@@ -30,7 +30,7 @@
 .fi-chart__x { position: relative; height: 28px; }
 .fi-chart__x span { position: absolute; top: 10px; transform: translateX(-50%); font-size: .75rem; color: var(--pmuted); white-space: nowrap; }
 .fi-chart__x span:first-child { transform: none; }
-.fi-chart__x span:last-child { transform: translateX(-100%); }
+.fi-chart__x span[data-end] { transform: translateX(-100%); }
 .fi-chart__cursor { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--ink); pointer-events: none; }
 .fi-chart__cursor span { position: absolute; left: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--pbg); transform: translateY(-50%); }
 
@@ -51,7 +51,7 @@
 
 // Splits (Strava's): the bar is relative speed; the kilometre being scrubbed is lit.
 .fi-splits, .fi-efforts { display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
-.fi-splits { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.fi-splits { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 24px; }
 .fi-splits li { display: flex; flex-direction: column; gap: 6px; }
 .fi-splits b, .fi-efforts b { font-weight: 500; font-size: 1.5rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .2s; }
 .fi-splits i { display: block; width: var(--w); height: 4px; background: rgba(17, 17, 16, .18); transition: background .2s; }
@@ -72,12 +72,12 @@
   .fi-route__text { font-size: 20px; }
   .fi-split b { font-size: 1.25rem; white-space: nowrap; }
   .fi-chart__plot { height: 160px; }
+  .fi-chart [data-minor] { display: none; }
+  .fi-splits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .fi-splits b, .fi-efforts b { font-size: 1.25rem; }
   .fi-efforts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .fi-splits b, .fi-splits i { transition: none; } }
-.fi-runlinks { display: flex; gap: 24px; flex-wrap: wrap; }
-.fi-runlinks a { display: inline-flex; align-items: center; min-height: 44px; }
 
 // Gallery: one sideways row with snap; the run spans two columns.
 .fi-gal { display: grid; grid-auto-flow: column; grid-template-rows: 440px; grid-auto-columns: clamp(200px, 18vw, 250px); gap: 12px; margin: 0; padding: 0 0 16px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--ink) transparent; }

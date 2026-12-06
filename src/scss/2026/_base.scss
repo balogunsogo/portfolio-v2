@@ -89,7 +89,7 @@ body { margin: 0; background: $ground; }
   .cs-foot__links a, .copy-btn { display: inline-flex; align-items: center; min-height: 44px; }
   .cs-foot__link { min-height: 44px; }
   // Standalone text links (not inside a sentence) are 44px tap targets too.
-  .fi-runlinks .link-u, .fi-dlg__links .link-u, .wr-read__link { display: inline-flex; align-items: center; min-height: 44px; }
+  .fi-dlg__links .link-u, .wr-read__link { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 // Panel-local label colours.

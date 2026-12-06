@@ -1,6 +1,6 @@
-// 04 · Fitness: the 22 November run card. The real route (run-route.ts, from the run's GPX) is
-// drawn north up and coloured by pace as the run reaches it; a pace chart, the Strava splits
-// and best efforts sit beside it. One slider scrubs the whole card by distance; Replay plays
+// 04 · Fitness: the run card (the latest run in content.fitness.run). The real route
+// (run-route.ts, from the run's GPX) is drawn north up and coloured by pace as the run reaches
+// it; a pace chart, the Strava splits and best efforts sit beside it. The scales follow the run. One slider scrubs the whole card by distance; Replay plays
 // the run back in proportion to its own time, so the slow stretches take longer. Reduced
 // motion shows the finished run. Without JS the card shows the finished run.
 
@@ -9,16 +9,26 @@ import { RUN_ROUTE as R } from './run-route.js';
 import { ICON, esc, reducedMotion } from './ui.js';
 
 const LAST = R.t.length - 1;
-const CHUNK = 5;                       // samples per coloured stretch of route (50 m)
+const CHUNK = 5;                       // samples per coloured stretch of route
 const FIRST = Math.round(R.trim / R.step);
 const END = LAST - FIRST;
-// Pace scales: the route's colour runs fast → slow over 5:30–8:00; the chart spans 4:00–11:00.
-const COLOUR: [number, number] = [330, 480];
-const CHART: [number, number] = [240, 660];
+// Pace scales from the run itself: the route's colour runs fast → slow between the 10th and 90th
+// percentile; the chart spans whole minutes around the 2nd to 98th, faster higher.
+const SORTED = [...R.pace].sort((a, b) => a - b);
+const pct = (f: number): number => SORTED[Math.round(f * (SORTED.length - 1))];
+const COLOUR: [number, number] = [pct(0.1), Math.max(pct(0.9), pct(0.1) + 1)];
+const CHART: [number, number] = [Math.floor(pct(0.02) / 60) * 60, Math.ceil((pct(0.98) + 1) / 60) * 60];
+const TICKS = Array.from({ length: (CHART[1] - CHART[0]) / 60 + 1 }, (_, k) => CHART[0] + k * 60);
+// Phones label every other minute and distance mark (data-minor hides the rest below desktop).
 const CHART_W = 1000, CHART_H = 240;
-const TICKS = [300, 420, 540, 660];
+const KMS = Math.floor(fitness.run.km);
+const KM_LABEL = KMS > 8 ? 2 : 1;      // a distance label every km, or every 2 km on long runs
 
-const clock = (s: number): string => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
+const two = (v: number): string => String(v).padStart(2, '0');
+const clock = (secs: number): string => {
+  const s = Math.round(secs);
+  return s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`;
+};
 const km = (i: number): number => Math.min(i * R.step, fitness.run.km * 1000) / 1000;
 const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
 const chartX = (i: number): number => (i / LAST) * CHART_W;
@@ -49,7 +59,8 @@ export function runMarkup(): string {
   const [sx, sy] = [R.x[FIRST], R.y[FIRST]];
   const [ex, ey] = [R.x[END], R.y[END]];
   const line = linePath();
-  const fastest = Math.min(...fitness.splits.map((v) => Number(v.split(':')[0]) * 60 + Number(v.split(':')[1])));
+  const secsOf = (v: string): number => Number(v.split(':')[0]) * 60 + Number(v.split(':')[1]);
+  const fastest = Math.min(...fitness.splits.map((v) => secsOf(v.pace)));
   return `<div class="panel-head">
           <p class="t-label">${esc(fitness.run.label)}</p>
           <button class="btn" type="button" data-act="replay">${ICON.replay}${esc(fitness.replay)}</button>
@@ -73,7 +84,7 @@ export function runMarkup(): string {
                 <svg viewBox="0 0 ${CHART_W} ${CHART_H}" preserveAspectRatio="none">
                   <defs><clipPath id="fi-chart-done"><rect x="0" y="0" width="${CHART_W}" height="${CHART_H}" data-fi-clip></rect></clipPath></defs>
                   ${TICKS.map((p) => `<line class="fi-chart__grid" x1="0" x2="${CHART_W}" y1="${chartY(p)}" y2="${chartY(p)}"></line>`).join('')}
-                  ${[1, 2, 3, 4, 5].map((k) => `<line class="fi-chart__grid" x1="${chartX(k * 1000 / R.step)}" x2="${chartX(k * 1000 / R.step)}" y1="0" y2="${CHART_H}"></line>`).join('')}
+                  ${Array.from({ length: KMS }, (_, k) => chartX(((k + 1) * 1000) / R.step)).map((x) => `<line class="fi-chart__grid" x1="${x}" x2="${x}" y1="0" y2="${CHART_H}"></line>`).join('')}
                   <path class="fi-chart__area" d="${line}L${CHART_W},${CHART_H}L0,${CHART_H}Z"></path>
                   <path class="fi-chart__line" d="${line}"></path>
                   <g clip-path="url(#fi-chart-done)">
@@ -82,9 +93,13 @@ export function runMarkup(): string {
                   </g>
                 </svg>
                 <span class="fi-chart__cursor" style="left: 100%" data-fi-cursor><span style="top: ${(chartY(R.pace[LAST]) / CHART_H * 100).toFixed(2)}%" data-fi-dot></span></span>
-                ${TICKS.map((p) => `<span class="fi-chart__y" style="top: ${(chartY(p) / CHART_H * 100).toFixed(2)}%">${clock(p)}</span>`).join('')}
+                ${TICKS.map((p, k) => `<span class="fi-chart__y" style="top: ${(chartY(p) / CHART_H * 100).toFixed(2)}%"${k % 2 ? ' data-minor' : ''}>${clock(p)}</span>`).join('')}
               </div>
-              <div class="fi-chart__x" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((k) => `<span style="left: ${(chartX(k * 1000 / R.step) / CHART_W * 100).toFixed(2)}%">${k} km</span>`).join('')}</div>
+              <div class="fi-chart__x" aria-hidden="true">${Array.from({ length: Math.floor(KMS / KM_LABEL) + 1 }, (_, k) => k * KM_LABEL).map((k) => {
+    const left = (chartX((k * 1000) / R.step) / CHART_W) * 100;
+    // A label at the right edge is right-aligned; the rest centre on their mark.
+    return `<span style="left: ${left.toFixed(2)}%"${left > 95 ? ' data-end' : ''}${(k / KM_LABEL) % 2 ? ' data-minor' : ''}>${k} km</span>`;
+  }).join('')}</div>
             </div>
           </div>
 
@@ -107,15 +122,13 @@ export function runMarkup(): string {
 
           <div class="fi-run__splits">
             <p class="t-label">${esc(fitness.splitsLabel)}</p>
-            <ul class="fi-splits">${fitness.splits.map((v, k) => {
-    const secs = Number(v.split(':')[0]) * 60 + Number(v.split(':')[1]);
-    return `<li data-on="${k === s.split}" data-fi-split="${k}"><span class="t-label">${esc(fitness.splitKm(k + 1))}</span><b>${esc(v)}</b><i style="--w: ${(fastest / secs * 100).toFixed(1)}%"></i></li>`;
-  }).join('')}</ul>
+            <ul class="fi-splits">${fitness.splits.map((v, k) =>
+    `<li data-on="${k === s.split}" data-fi-split="${k}"><span class="t-label">${esc(v.km)}</span><b>${esc(v.pace)}</b><i style="--w: ${(fastest / secsOf(v.pace) * 100).toFixed(1)}%"></i></li>`).join('')}</ul>
           </div>
 
           <div class="fi-run__efforts">
             <p class="t-label">${esc(fitness.effortsLabel)}</p>
-            <ul class="fi-efforts">${fitness.efforts.map((e) => `<li><span>${esc(e.name)}</span><b>${esc(e.time)}</b><span class="fi-efforts__note" data-pr="${e.note === 'PR'}">${esc(e.note)}</span></li>`).join('')}</ul>
+            <ul class="fi-efforts">${fitness.efforts.map((e) => `<li><span>${esc(e.name)}</span><b>${esc(e.time)}</b>${e.note ? `<span class="fi-efforts__note" data-pr="${e.note.startsWith('PR')}">${esc(e.note)}</span>` : ''}</li>`).join('')}</ul>
           </div>
         </div>`;
 }
