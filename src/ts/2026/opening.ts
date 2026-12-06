@@ -7,20 +7,22 @@ import { built, essays, opening, site, type Preview, type Tile } from './content
 import { media, posterFor } from './media.js';
 import { esc, isDesktop, mount, on, reducedMotion, region, render } from './ui.js';
 
-// The 0 of the year is a window onto media from across the page: the font's own zero in ink
-// (Neue Montreal, measured in thousandths of an em), with pictures showing through its
-// counter. The pictures are clipped to an ellipse that ends halfway into the stroke and the
-// ink "0" is drawn over them, so the opening is exactly the glyph's counter and the stroke
-// matches the 2 and the 6. The line box is .8em tall, so the baseline sits at 758
-// (half-leading -200 plus the 958 ascent). Until a picture loads, the counter is empty.
+// The 0 of the year is a window onto media from across the page, with no border. Its outline
+// is the font's own zero (Neue Montreal, measured in thousandths of an em): a <text> "0" in
+// a clipPath, with an ellipse filling its counter. The line box is .8em tall, so the baseline
+// sits at 758 (half-leading -200 plus the 958 ascent). Pictures whose edges are as pale as
+// the page are skipped, so the zero never loses its outline.
 const ZERO = { advance: 622, baseline: 758, cx: 312, cy: 399, rx: 220, ry: 334 };
 const CYCLE_MS = 2000;
+/** The picture the markup starts on: dark, so the zero reads at once. */
+const FIRST = 'M$NEY Live in London';
 
 /** Pictures for the window, one group per chapter: album and song covers, posters, project
  * stills and essay stills. Artist photos are left out: their licences need a credit. */
 function windowGroups(): string[][] {
   const music = media().music;
-  const covers = [...Object.values(music?.albums ?? {}), ...Object.values(music?.tracks ?? {})]
+  const albums = Object.entries(music?.albums ?? {}).sort(([a], [b]) => Number(b === FIRST) - Number(a === FIRST)).map(([, m]) => m);
+  const covers = [...albums, ...Object.values(music?.tracks ?? {})]
     .map((m) => m?.artwork).filter((src): src is string => !!src);
   const posters = Object.values(media().screen?.titles ?? {}).map((p) => p?.poster).filter((src): src is string => !!src);
   const projects = built.projects.map((p) => p.video?.poster ?? p.image).filter((src): src is string => !!src);
@@ -31,20 +33,47 @@ function windowGroups(): string[][] {
 /** Shuffles each group, then takes one from each in turn, so two pictures from the same
  * chapter rarely follow each other. The first picture stays where the markup put it. */
 function windowOrder(first: string): string[] {
-  const groups = windowGroups().map((g) => g.filter((src) => src !== first).sort(() => Math.random() - 0.5));
+  const seen = new Set([first]);
+  const groups = windowGroups().map((g) => g.filter((src) => !seen.has(src) && !!seen.add(src)).sort(() => Math.random() - 0.5));
   const out = [first];
   for (let i = 0; groups.some((g) => i < g.length); i++) groups.forEach((g) => { if (i < g.length) out.push(g[i]); });
   return out;
 }
 
+/** True when a picture's edge, where it meets the page inside the zero, is mostly pale:
+ * sampled on an oval near the edge of the zero's crop, on a small canvas. */
+function paleEdge(img: HTMLImageElement): boolean {
+  const size = 48;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx || !img.naturalWidth) return false;
+  // The slice crop the <image> uses: the zero's 622:800 box, centred.
+  const box = ZERO.advance / 800;
+  const ratio = img.naturalWidth / img.naturalHeight;
+  const [sw, sh] = ratio > box ? [img.naturalHeight * box, img.naturalHeight] : [img.naturalWidth, img.naturalWidth / box];
+  ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, size, size);
+  let data: Uint8ClampedArray;
+  try { data = ctx.getImageData(0, 0, size, size).data; } catch { return false; }
+  let pale = 0;
+  const n = 64;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const x = Math.round(size / 2 + Math.cos(a) * size * 0.42);
+    const y = Math.round(size / 2 + Math.sin(a) * size * 0.46);
+    const o = (y * size + x) * 4;
+    if (0.2126 * data[o] + 0.7152 * data[o + 1] + 0.0722 * data[o + 2] > 190) pale++;
+  }
+  return pale / n > 0.3;
+}
+
 function zeroWindow(): string {
   const first = windowGroups()[0]?.[0] ?? '';
-  const box = `x="${ZERO.cx - ZERO.rx}" y="${ZERO.cy - ZERO.ry}" width="${ZERO.rx * 2}" height="${ZERO.ry * 2}"`;
-  const img = (on: boolean): string => `<image class="op-win__img" href="${esc(on ? first : '')}" ${box} preserveAspectRatio="xMidYMid slice" data-on="${on && !!first}"></image>`;
+  const img = (on: boolean): string => `<image class="op-win__img" href="${esc(on ? first : '')}" width="${ZERO.advance}" height="800" preserveAspectRatio="xMidYMid slice" data-on="${on && !!first}"></image>`;
   return `<svg class="op-win" viewBox="0 0 ${ZERO.advance} 800" aria-hidden="true" focusable="false">
-          <defs><clipPath id="op-zero"><ellipse cx="${ZERO.cx}" cy="${ZERO.cy}" rx="${ZERO.rx}" ry="${ZERO.ry}"></ellipse></clipPath></defs>
+          <defs><clipPath id="op-zero"><text x="0" y="${ZERO.baseline}" font-size="1000">0</text><ellipse cx="${ZERO.cx}" cy="${ZERO.cy}" rx="${ZERO.rx}" ry="${ZERO.ry}"></ellipse></clipPath></defs>
           <g clip-path="url(#op-zero)">${img(true)}${img(false)}</g>
-          <text class="op-win__ink" x="0" y="${ZERO.baseline}" font-size="1000">0</text>
         </svg>`;
 }
 
@@ -189,10 +218,14 @@ export function init(root: HTMLElement): void {
       if (running()) timer = window.setTimeout(step, CYCLE_MS);
     };
     const step = (): void => {
+      if (order.length < 2) return;
       k = (k + 1) % order.length;
       const src = order[k];
       const pre = new Image();
-      pre.onload = pre.onerror = () => {
+      pre.onerror = () => { order.splice(k, 1); k -= 1; step(); };
+      pre.onload = () => {
+        // A pale-edged picture would leave the zero without an outline: drop it, try the next.
+        if (paleEdge(pre)) { order.splice(k, 1); k -= 1; step(); return; }
         const back = imgs[1 - front];
         back.setAttribute('href', src);
         back.dataset.on = 'true';
