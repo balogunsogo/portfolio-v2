@@ -497,7 +497,7 @@ export const built = {
       links: [ext('Visit', SITE)] },
     { group: 'Client & portfolio', name: 'Ace Trail Tutors', why: 'Responsive education experiences, from design through implementation.',
       meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Scope', v: 'Design to build' }, { k: 'Year', v: 'Not all 2026' }],
-      media: 'Ace Trail Tutors · case study assets', video: clip('acetrail/reel', 'case/acetrail/reel'),
+      media: 'Ace Trail Tutors · the hero opening up as you scroll', video: clip('acetrail/hero-scroll-desktop', 'case/acetrail/hero-scroll-desktop'),
       links: [ext('Case study', `${SITE}/work/acetrail`)] },
     { group: 'Client & portfolio', name: 'Triangle', why: 'A polished Webflow implementation.',
       meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Stack', v: 'Webflow' }, { k: 'Year', v: 'Not all 2026' }],
