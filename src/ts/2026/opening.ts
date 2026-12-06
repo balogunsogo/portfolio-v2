@@ -7,12 +7,12 @@ import { built, essays, opening, site, type Preview, type Tile } from './content
 import { media, posterFor } from './media.js';
 import { esc, isDesktop, mount, on, reducedMotion, region, render } from './ui.js';
 
-// The 0 of the year is a window onto media from across the page. Its outline is the font's
-// own zero (Neue Montreal, measured in thousandths of an em): a <text> "0" in a clipPath,
-// with an ellipse filling its counter. The line box is .8em tall, so the baseline sits at
-// 758 (half-leading -200 plus the 958 ascent). Until a picture loads, the zero is ink. A
-// thin ink edge follows the outline, so pale pictures don't melt into the page: the same
-// shape, stroked, behind the picture, so only the outer half of the stroke shows.
+// The 0 of the year is a window onto media from across the page: the font's own zero in ink
+// (Neue Montreal, measured in thousandths of an em), with pictures showing through its
+// counter. The pictures are clipped to an ellipse that ends halfway into the stroke and the
+// ink "0" is drawn over them, so the opening is exactly the glyph's counter and the stroke
+// matches the 2 and the 6. The line box is .8em tall, so the baseline sits at 758
+// (half-leading -200 plus the 958 ascent). Until a picture loads, the counter is empty.
 const ZERO = { advance: 622, baseline: 758, cx: 312, cy: 399, rx: 220, ry: 334 };
 const CYCLE_MS = 2000;
 
@@ -39,11 +39,12 @@ function windowOrder(first: string): string[] {
 
 function zeroWindow(): string {
   const first = windowGroups()[0]?.[0] ?? '';
-  const img = (on: boolean): string => `<image class="op-win__img" href="${esc(on ? first : '')}" width="${ZERO.advance}" height="800" preserveAspectRatio="xMidYMid slice" data-on="${on && !!first}"></image>`;
+  const box = `x="${ZERO.cx - ZERO.rx}" y="${ZERO.cy - ZERO.ry}" width="${ZERO.rx * 2}" height="${ZERO.ry * 2}"`;
+  const img = (on: boolean): string => `<image class="op-win__img" href="${esc(on ? first : '')}" ${box} preserveAspectRatio="xMidYMid slice" data-on="${on && !!first}"></image>`;
   return `<svg class="op-win" viewBox="0 0 ${ZERO.advance} 800" aria-hidden="true" focusable="false">
-          <defs><clipPath id="op-zero"><text x="0" y="${ZERO.baseline}" font-size="1000">0</text><ellipse cx="${ZERO.cx}" cy="${ZERO.cy}" rx="${ZERO.rx}" ry="${ZERO.ry}"></ellipse></clipPath></defs>
-          <g class="op-win__edge"><text x="0" y="${ZERO.baseline}" font-size="1000">0</text><ellipse cx="${ZERO.cx}" cy="${ZERO.cy}" rx="${ZERO.rx}" ry="${ZERO.ry}"></ellipse></g>
-          <g clip-path="url(#op-zero)"><rect width="${ZERO.advance}" height="800" fill="currentColor"></rect>${img(true)}${img(false)}</g>
+          <defs><clipPath id="op-zero"><ellipse cx="${ZERO.cx}" cy="${ZERO.cy}" rx="${ZERO.rx}" ry="${ZERO.ry}"></ellipse></clipPath></defs>
+          <g clip-path="url(#op-zero)">${img(true)}${img(false)}</g>
+          <text class="op-win__ink" x="0" y="${ZERO.baseline}" font-size="1000">0</text>
         </svg>`;
 }
 
