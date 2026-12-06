@@ -49,7 +49,7 @@ export function markup(): string {
       <h3 class="t-h cs-text__h">${esc(d.heading)}</h3>
       <div class="cs-text__b tl-x">
         <p class="t-body">${esc(d.body)}</p>
-        <p class="t-body">${esc(d.before)}<a class="link-u" href="${esc(d.link.href)}" target="_blank" rel="noopener">${esc(d.link.label)}</a>${esc(d.after)}</p>
+        <p class="t-body">${esc(d.before)}<a class="link-u" href="${esc(d.link.href)}" target="_blank" rel="noopener">${esc(d.link.label)}<span aria-hidden="true"> ↗</span></a>${esc(d.after)}</p>
       </div>
     </div>
   </div>`;
