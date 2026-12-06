@@ -1,19 +1,32 @@
 // 02 · YouTube (id "watching"): the TV panel (five channels, up / down and list buttons, ↑ / ↓ while the
 // panel has focus, a static flash on change), the interests ticker, the eras slider, the
-// daily rhythm and the two quiz questions. The video slot stays a placeholder until
-// media-prompts/02 lands.
+// daily rhythm and the two quiz questions. Each channel shows its photo and its three latest
+// uploads (thumbnails opening on YouTube, from media.youtube.json).
 
 import { watching } from './content.js';
+import { channelFor } from './media.js';
 import { ICON, MONTH_LETTERS, esc, hero, mount, on, pressed, region, render, textBlock } from './ui.js';
 import { MONTHS } from './content.js';
 
 interface State { ch: number; month: number; guesses: (number | null)[] }
 
+/** The channel's three latest uploads as thumbnails, each opening on YouTube; the
+ * placeholder stays until media.youtube.json has them. */
+function videos(name: string): string {
+  const m = channelFor(name);
+  if (!m?.videos.length) return `<div class="wa-slot-video"><p class="t-label wa-slot-video__text">${esc(watching.videoSlot(name))}</p></div>`;
+  return `<div class="wa-vids">
+              <p class="t-label wa-vids__label">${esc(watching.latest)}</p>
+              <div class="wa-vids__grid">${m.videos.map((v) => `<a class="wa-vid" href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="${esc(watching.watchVideo(v.title))}"><img src="${esc(v.thumb)}" alt="" width="640" height="360" loading="lazy" decoding="async"></a>`).join('')}</div>
+            </div>`;
+}
+
 function screenView(ch: number): string {
   const c = watching.channels[ch];
+  const m = channelFor(c.name);
   return `<div class="w-swap wa-show">
-            <div class="wa-slot-video"><p class="t-label wa-slot-video__text">${esc(watching.videoSlot(c.name))}</p></div>
-            <p class="wa-name">${esc(c.name)}</p>${c.top ? `
+            ${videos(c.name)}
+            <p class="wa-name">${m ? `<img class="wa-avatar" src="${esc(m.avatar)}" alt="" width="240" height="240" decoding="async">` : ''}<span>${esc(c.name)}</span></p>${c.top ? `
             <span class="wa-badge">${esc(watching.badge)}</span>` : ''}
             <p class="wa-open"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(watching.openChannel)}</a></p>
           </div>`;

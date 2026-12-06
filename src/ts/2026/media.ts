@@ -23,7 +23,11 @@ export interface Watch {
   appletv?: string | null; disney?: string | null; crunchyroll?: string | null;
 }
 export interface ScreenMedia { titles: Record<string, Poster | null>; watch?: Record<string, Watch> }
-export interface Media { music: MusicMedia | null; screen: ScreenMedia | null }
+/** A YouTube channel's photo and latest uploads (src/2026/data/media.youtube.json). */
+export interface YoutubeVideo { id: string; title: string; url: string; thumb: string }
+export interface YoutubeChannel { handle: string; url: string; avatar: string; videos: YoutubeVideo[] }
+export interface YoutubeMedia { channels: Record<string, YoutubeChannel> }
+export interface Media { music: MusicMedia | null; screen: ScreenMedia | null; youtube?: YoutubeMedia | null }
 
 let data: Media | null = null;
 
@@ -33,16 +37,17 @@ export function setMedia(value: Media): void { data = value; }
 const isMusic = (v: unknown): v is MusicMedia => !!v && typeof v === 'object'
   && 'tracks' in v && 'albums' in v && 'artists' in v && Array.isArray((v as MusicMedia).asake);
 const isScreen = (v: unknown): v is ScreenMedia => !!v && typeof v === 'object' && 'titles' in v;
+const isYoutube = (v: unknown): v is YoutubeMedia => !!v && typeof v === 'object' && 'channels' in v;
 
 export function media(): Media {
   if (data) return data;
-  data = { music: null, screen: null };
+  data = { music: null, screen: null, youtube: null };
   if (typeof document === 'undefined') return data;
   const text = document.querySelector('script[data-media]')?.textContent;
   if (!text) return data;
   try {
     const json = JSON.parse(text) as Record<string, unknown>;
-    data = { music: isMusic(json.music) ? json.music : null, screen: isScreen(json.screen) ? json.screen : null };
+    data = { music: isMusic(json.music) ? json.music : null, screen: isScreen(json.screen) ? json.screen : null, youtube: isYoutube(json.youtube) ? json.youtube : null };
   } catch { /* keep the placeholders */ }
   return data;
 }
@@ -51,3 +56,5 @@ export function media(): Media {
 export const posterFor = (title: string): Poster | null => media().screen?.titles[title] ?? null;
 /** Where a Film & TV title streams, or null. */
 export const watchFor = (title: string): Watch | null => media().screen?.watch?.[title] ?? null;
+/** A YouTube channel's photo and latest uploads, or null. */
+export const channelFor = (name: string): YoutubeChannel | null => media().youtube?.channels[name] ?? null;
