@@ -5,7 +5,7 @@
 // and providers stay placeholders until media-prompts/03 lands.
 
 import { screen, type Genre, type ScreenSource, type Title } from './content.js';
-import { posterFor } from './media.js';
+import { posterFor, watchFor } from './media.js';
 import { ICON, esc, hero, mount, on, openModal, pressed, reducedMotion, region, render, textBlock, type ModalHandle } from './ui.js';
 
 interface State { tag: Genre | 'all'; src: ScreenSource; sel: string; rolling: boolean; md: string | null }
@@ -41,6 +41,20 @@ function shelf(s: State): string {
   return shown(s).map((t) => `<li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="${t.tag}" data-art="${!!posterFor(t.title)}"${pressed(t.title === s.sel)} aria-haspopup="dialog" data-act="poster" data-arg="${esc(t.title)}">${posterImg(t.title, true)}<b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreShort[t.tag])}</span></button></li>`).join('');
 }
 
+/** Netflix and Prime Video where the title streams in Nigeria; IMDb when it's on neither. */
+function watchLinks(t: Title): string {
+  const w = watchFor(t.title);
+  const netflix = w?.netflix ?? (t.nf ? `https://www.netflix.com/search?q=${encodeURIComponent(t.title)}` : null);
+  const links: [string, string][] = [];
+  if (netflix) links.push([screen.watchNetflix, netflix]);
+  if (w?.prime) links.push([screen.watchPrime, w.prime]);
+  const streaming = links.length > 0;
+  if (!streaming && w?.imdb) links.push([screen.watchImdb, `https://www.imdb.com/title/${w.imdb}/`]);
+  const a = links.map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}${ICON.out}</a>`).join('');
+  return `${a ? `<div class="sc-watch">${a}</div>` : ''}
+              <p class="t-label sc-dlg__note">${esc(streaming ? screen.watchStreaming : screen.watchElsewhere)}</p>`;
+}
+
 /** The modal's neighbours in the list it was opened from. */
 function neighbours(s: State, md: string): { nav: Title[]; i: number; prev: Title; next: Title } {
   const nav = shown(s).some((t) => t.title === md) ? shown(s) : all;
@@ -71,9 +85,8 @@ function dialogInner(s: State): string {
             <h3 class="sc-dlg__t" id="sc-dlg-title">${esc(t.title)}</h3>
             <p class="sc-dlg__p">${esc(screen.blurbs[t.title] ?? screen.blurbFallback)}</p>
             <div>
-              <p class="sc-dlg__h">${esc(screen.watchHeading)}</p>${t.nf ? `
-              <div class="sc-watch"><a href="https://www.netflix.com/search?q=${encodeURIComponent(t.title)}" target="_blank" rel="noopener">Netflix${ICON.out}</a></div>` : ''}
-              <p class="t-label sc-dlg__note">${esc(t.nf ? screen.watchNetflix : screen.watchOther)}</p>
+              <p class="sc-dlg__h">${esc(screen.watchHeading)}</p>
+              ${watchLinks(t)}
             </div>
           </div>
           <div class="sc-dlg__nav">

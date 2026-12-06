@@ -43,7 +43,12 @@
 .sc-shelf__item { display: contents; }
 .sc-poster { position: relative; scroll-snap-align: start; aspect-ratio: 2 / 3; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; color: #fff5e6; overflow: hidden; transition: transform .5s var(--ease), box-shadow .25s; }
 .sc-poster:hover { transform: translateY(-8px); }
-.sc-poster[aria-pressed='true'] { box-shadow: 0 0 0 2px map.get($screen, panel), 0 0 0 4px var(--accent); transform: translateY(-8px); }
+// The 12px inset beats the .w-root button reset, so placeholder titles don't touch the edge.
+.w-root .sc-poster:not(.sc-big) { padding: 12px; }
+// One ring only: the selection draws it with outline, and keyboard focus recolours that same
+// ring instead of adding the browser's outline outside it.
+.sc-poster[aria-pressed='true'] { outline: 2px solid var(--accent); outline-offset: 2px; transform: translateY(-8px); }
+.sc-poster:focus-visible { outline: 2px solid map.get($screen, fg); outline-offset: 2px; }
 .sc-poster::before { content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none; }
 .sc-poster[data-tag='anime'] { background: #4a2aa8; }
 .sc-poster[data-tag='anime']::before { background: radial-gradient(circle at 80% 18%, rgba(255, 255, 255, .35) 0 18%, transparent 18.5%); }

@@ -1,6 +1,6 @@
 // Real media for the 2026 page, downloaded into src/assets/2026/ by
 // scripts/fetch-2026-media.mjs: Apple artwork and Wikimedia Commons artist photos
-// (src/2026/data/media.music.json) and Wikipedia posters (media.screen.json). The prerender
+// (src/2026/data/media.music.json) and Wikipedia or JustWatch posters with streaming links (media.screen.json). The prerender
 // inlines both files as one <script type="application/json" data-media> block and calls
 // setMedia() in Node, so the static markup carries the art; in the browser, media() reads that
 // block once. Anything unknown is null and keeps its placeholder.
@@ -16,7 +16,9 @@ export interface MusicMedia {
   liked?: { title: string; artist: string; album: string; artwork: string; large?: string }[];
 }
 export interface Poster { poster: string; width: number; height: number; article: string }
-export interface ScreenMedia { titles: Record<string, Poster | null> }
+/** Where a title streams in Nigeria (JustWatch), and its IMDb ID. */
+export interface Watch { imdb: string; netflix: string | null; prime: string | null }
+export interface ScreenMedia { titles: Record<string, Poster | null>; watch?: Record<string, Watch> }
 export interface Media { music: MusicMedia | null; screen: ScreenMedia | null }
 
 let data: Media | null = null;
@@ -43,3 +45,5 @@ export function media(): Media {
 
 /** A poster for a Film & TV title, or null. */
 export const posterFor = (title: string): Poster | null => media().screen?.titles[title] ?? null;
+/** Where a Film & TV title streams, or null. */
+export const watchFor = (title: string): Watch | null => media().screen?.watch?.[title] ?? null;

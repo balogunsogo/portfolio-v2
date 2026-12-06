@@ -12,8 +12,10 @@
 // source stays null, so the page hides that row's play control; nothing is guessed.
 //
 // screen: the lead image of each title's Wikipedia article (articles pinned in TITLES below),
-// kept only when it is a portrait poster, so logos and title cards never fill a poster slot.
-// Saved as WebP under src/assets/2026/screen/; writes src/2026/data/media.screen.json.
+// kept only when it is a portrait poster, so logos and title cards never fill a poster slot;
+// otherwise JustWatch's poster. Also JustWatch's Nigerian Netflix and Prime Video listings, by
+// IMDb ID (IMDB below). Saved as WebP under src/assets/2026/screen/; writes
+// src/2026/data/media.screen.json.
 //
 // liked: 200px covers (and 600px, for the panel background) for the grid's other 88 squares, from the author's Spotify Liked Songs
 // (LIKED below, as of 6 December 2026, newest first, leaving out anything credited to Asake,
@@ -340,32 +342,88 @@ async function music() {
   console.log(`Wrote ${file}: ${Object.keys(tracks).length} tracks (no preview: ${noPreview.join(', ') || 'none'}; no art: ${noArt.join(', ') || 'none'}), ${Object.values(albums).filter(Boolean).length}/${ALBUMS.length} album covers, ${Object.values(artists).filter(Boolean).length}/${Object.keys(ARTISTS).length} artist photos, ${asake.length} Asake covers.`);
 }
 
+/** IMDb IDs for every Film & TV title (from Wikidata, checked by hand on 6 December 2026): the
+ * key for JustWatch matches, and the "IMDb" link for titles on neither Netflix nor Prime. */
+const IMDB = {
+  'Solo Leveling': 'tt21209876', 'Jujutsu Kaisen': 'tt12343534', 'Severance': 'tt11280740', 'Dark Matter': 'tt19231492',
+  'Common Side Effects': 'tt28093628', 'Atlanta': 'tt4288182', 'Wonder Man': 'tt21066182', 'Agatha All Along': 'tt15571732',
+  'A Knight of the Seven Kingdoms': 'tt27497448', 'Daredevil: Born Again': 'tt18923754', 'The Boys': 'tt1190634', 'The Gorge': 'tt13654226',
+  'Mortal Kombat II': 'tt17490712', 'The Wild Robot': 'tt29623480', 'Crime 101': 'tt32430579', 'Margin Call': 'tt1615147',
+  'Project Hail Mary': 'tt12042730', 'The Gentlemen': 'tt13210838', 'F1: The Movie': 'tt16311594', 'Dune: Part Two': 'tt15239678',
+  'Star Wars: The Mandalorian and Grogu': 'tt30825738', 'Marty Supreme': 'tt32916440', 'Obsession': 'tt37287335', 'The Big Short': 'tt1596363',
+  'Wolfs': 'tt14257582', 'Dune': 'tt1160419', 'The Summit of the Gods': 'tt7014378', 'Jerry Maguire': 'tt0116695',
+  'The Mentalist': 'tt1196946', 'GOAT': 'tt27613895', 'Swapped': 'tt29552248', 'Furiosa: A Mad Max Saga': 'tt12037194',
+  'Troll 2': 'tt29232158', 'War Machine': 'tt15940132', 'His & Hers': 'tt33035373', 'Splinter Cell: Deathwatch': 'tt12809802',
+  'Vinland Saga': 'tt10233448', 'No Country for Old Men': 'tt0477348', 'The Diplomat': 'tt17491088',
+};
+/** JustWatch search terms where the page's title doesn't find the right entry. */
+const JW_SEARCH = { 'F1: The Movie': 'F1', 'Star Wars: The Mandalorian and Grogu': 'The Mandalorian and Grogu', 'GOAT': 'Goat' };
+const JW_QUERY = `query S($country: Country!, $language: Language!, $first: Int!, $filter: TitleFilter) {
+  popularTitles(country: $country, first: $first, filter: $filter) { edges { node {
+    content(country: $country, language: $language) { fullPath posterUrl externalIds { imdbId } }
+    offers(country: $country, platform: WEB) { monetizationType standardWebURL package { technicalName } } } } } }`;
+
+/** JustWatch's Nigerian listing for a title, matched by IMDb ID: subscription offers and poster. */
+async function justWatch(title) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const res = await fetch('https://apis.justwatch.com/graphql', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ query: JW_QUERY, variables: { country: 'NG', language: 'en', first: 8, filter: { searchQuery: JW_SEARCH[title] ?? title } } }),
+    });
+    if (res.ok) {
+      const edges = (await res.json()).data?.popularTitles?.edges ?? [];
+      return edges.map((e) => e.node).find((n) => n.content?.externalIds?.imdbId === IMDB[title]) ?? null;
+    }
+    await wait(10000 * (attempt + 1));
+  }
+  throw new Error(`JustWatch failed for ${title}`);
+}
+
 async function screen() {
   const dir = assetDir('screen');
   const lead = await leadImages([...new Set(Object.values(TITLES).flat())], 'any');
   const titles = {};
+  const watch = {};
   for (const [title, articles] of Object.entries(TITLES)) {
-    // A poster is portrait; anything wider is a logo or a title card.
+    const jw = await justWatch(title);
+    await wait(600);
+    if (!jw) console.warn(`No JustWatch match for ${title} (${IMDB[title]})`);
+    const offer = (pkg) => jw?.offers.find((o) => o.monetizationType === 'FLATRATE' && o.package.technicalName === pkg)?.standardWebURL ?? null;
+    const prime = offer('amazonprimevideo');
+    watch[title] = {
+      imdb: IMDB[title],
+      netflix: offer('netflix'),
+      // The app link redirects; the www form opens the same title page directly.
+      prime: prime ? prime.replace(/^https:\/\/app\.primevideo\.com\/detail\?gti=/, 'https://www.primevideo.com/detail/') : null,
+    };
+
+    // A poster is portrait; anything wider is a logo or a title card. JustWatch's poster
+    // stands in where Wikipedia only has a logo.
     const hit = articles.map((a) => lead[a]).find((l) => l && l.height >= l.width * 1.2);
-    if (!hit) {
+    const source = hit ? { url: hit.url, width: hit.width, height: hit.height, page: hit.article }
+      : jw?.content.posterUrl ? { url: `https://images.justwatch.com${jw.content.posterUrl.replace('{profile}', 's592').replace('{format}', 'jpg')}`, width: 592, height: 845, page: `https://www.justwatch.com${jw.content.fullPath}` }
+      : null;
+    if (!source) {
       titles[title] = null;
       continue;
     }
     const file = `${slug(title)}.webp`;
-    await toWebp(hit.url, dir.path(file), 500);
-    const [width, height] = hit.width > 500 ? [500, Math.round((hit.height * 500) / hit.width / 2) * 2] : [hit.width, hit.height - (hit.height % 2)];
-    titles[title] = { poster: dir.url(file), width, height, article: hit.article };
+    await toWebp(source.url, dir.path(file), 500);
+    const probe = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', dir.path(file)]).toString().trim().split(',').map(Number);
+    titles[title] = { poster: dir.url(file), width: probe[0], height: probe[1], article: source.page };
   }
   dir.prune();
   const out = {
-    _note: 'Generated by scripts/fetch-2026-media.mjs screen. Posters are each title\'s Wikipedia lead image, kept only when it is a portrait poster, saved under src/assets/2026/screen. null = no poster: the placeholder stays.',
+    _note: 'Generated by scripts/fetch-2026-media.mjs screen. Posters are each title\'s Wikipedia lead image when it is a portrait poster, otherwise JustWatch\'s poster, saved under src/assets/2026/screen ("article" is the page it came from). watch: JustWatch\'s Nigerian subscription listings on Netflix and Prime Video, plus the IMDb ID. null = none.',
     fetched: new Date().toISOString().slice(0, 10),
     titles,
+    watch,
   };
   const file = join(root, 'src/2026/data/media.screen.json');
   writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);
   const missing = Object.entries(titles).filter(([, v]) => !v).map(([k]) => k);
-  console.log(`Wrote ${file}: ${Object.keys(titles).length - missing.length}/${Object.keys(titles).length} posters (none for: ${missing.join(', ') || '—'}).`);
+  const elsewhere = Object.entries(watch).filter(([, w]) => !w.netflix && !w.prime).map(([k]) => k);
+  console.log(`Wrote ${file}: ${Object.keys(titles).length - missing.length}/${Object.keys(titles).length} posters (none for: ${missing.join(', ') || '—'}); on neither Netflix nor Prime: ${elsewhere.join(', ') || '—'}.`);
 }
 
 /** A title without "(feat. …)", "- from …" or other trailing qualifiers, for matching. */

@@ -286,8 +286,11 @@ export const screen = {
   caption: 'Library snapshots from December, not a full watch history. Genre tags are mine.',
   reading: { label: 'Reading the shelf', heading: 'Sci-fi wins, if you don’t count “everything else.”', body: ['Eight sci-fi titles, seven anime and animation, seven about crime or money.'], tldrHides: 'block' } as TextBlock,
   watchHeading: 'Where to watch',
-  watchNetflix: 'It’s on my Netflix. Every official option for Nigeria loads live on the site.',
-  watchOther: 'Official streaming and rental options for Nigeria load live on the site.',
+  watchNetflix: 'Netflix',
+  watchPrime: 'Prime Video',
+  watchImdb: 'IMDb',
+  watchStreaming: 'Streaming in Nigeria, as listed by JustWatch in December 2026.',
+  watchElsewhere: 'Not on Netflix or Prime Video in Nigeria. IMDb has the details.',
   blurbFallback: 'A short synopsis loads from TMDB on the live site.',
   blurbs: {
     'Solo Leveling': 'The weakest hunter in a world of monster-filled dungeons gets a second chance, and a way to level up nobody else has.',
@@ -323,6 +326,12 @@ export const screen = {
     'Vinland Saga': 'A young Viking warrior lives for revenge, until he has to find something else to live for.',
     'No Country for Old Men': 'A hunter finds a bag of drug money, and a killer comes looking for it.',
     'The Diplomat': 'A career diplomat lands a high-profile post as the US ambassador to the UK, in the middle of an international crisis.',
+    'Obsession': 'A shop clerk uses a novelty toy to wish that his friend would fall in love with him. She does, dangerously.',
+    'GOAT': 'A young goat sets out to become the greatest of all time at roarball, a basketball-like sport.',
+    'Swapped': 'Two very different animals are accidentally turned into each other’s species and have to work together to survive.',
+    'Troll 2': 'The team from the first film reunites to stop another giant troll, with help from a friendlier one.',
+    'War Machine': 'An army staff sergeant on a punishing training exercise runs into an otherworldly killing machine.',
+    'His & Hers': 'A news anchor and a detective, once married, find themselves on opposite sides of the same murder case.',
   } as Record<string, string>,
 };
 export type ScreenSource = 'all' | 'netflix' | 'library';
