@@ -15,27 +15,43 @@
 .ra-col--in { grid-column: 1; }
 .ra-col--out { grid-column: 3; }
 .ra-wire { grid-row: 2; grid-column: 2; width: 100%; height: calc(var(--ra-row) * 6); overflow: visible; pointer-events: none; }
-.ra-wire__base { fill: none; stroke: rgba(169, 184, 255, .16); stroke-width: 1; transition: stroke .4s ease; }
-.ra-wire__base[data-on='true'] { stroke: rgba(169, 184, 255, .6); }
-.ra-wire__flow { fill: none; stroke: map.get($rabbit, fg); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2 12; opacity: 0; transition: opacity .4s ease; }
-.ra-wire__flow[data-on='true'] { opacity: .95; }
-@media (prefers-reduced-motion: no-preference) { .ra-wire__flow[data-on='true'] { animation: ra-flow 1.4s linear infinite; } }
+// A join's wire: a match is solid with the flowing dots; a miss is dashed in the miss colour. The
+// temporary wire follows the pointer while dragging.
+.ra-wire__base { fill: none; stroke: rgba(169, 184, 255, .6); stroke-width: 1; }
+.ra-wire__base[data-state='miss'] { stroke: map.get($rabbit, miss); stroke-dasharray: 4 5; opacity: .8; }
+.ra-wire__temp { fill: none; stroke: map.get($rabbit, fg); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .8; }
+.ra-wire__flow { fill: none; stroke: map.get($rabbit, fg); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2 12; opacity: .95; }
+@media (prefers-reduced-motion: no-preference) { .ra-wire__flow { animation: ra-flow 1.4s linear infinite; } }
 @keyframes ra-flow { to { stroke-dashoffset: -28; } }
 .ra-row { position: relative; box-sizing: border-box; border-bottom: 1px solid rgba(233, 236, 255, .14); transition: opacity .35s ease; }
-.ra-row[data-dim='true'] { opacity: .5; }
+// Rows: unjoined ones step back; a match is lit; a miss keeps its text and takes the miss colour on
+// its dot; the picked row (first half of a join) is lit with a pulsing dot.
+.ra-row { opacity: .6; }
+.ra-row[data-state='ok'], .ra-row[data-state='miss'], .ra-row[data-state='armed'] { opacity: 1; }
 .ra-row::after { content: ''; position: absolute; top: calc(var(--ra-row) / 2 - 4px); right: -4px; width: 8px; height: 8px; border-radius: 50%; background: map.get($rabbit, dot); transition: background .3s ease, box-shadow .3s ease, transform .45s var(--ease); }
 .ra-row--out::after { right: auto; left: -4px; }
-.ra-row[data-on='true']::after { background: #ffffff; box-shadow: 0 0 0 4px rgba(169, 184, 255, .18), 0 0 16px rgba(169, 184, 255, .7); transform: scale(1.15); }
+.ra-row[data-state='ok']::after, .ra-row[data-state='armed']::after { background: #ffffff; box-shadow: 0 0 0 4px rgba(169, 184, 255, .18), 0 0 16px rgba(169, 184, 255, .7); transform: scale(1.15); }
+.ra-row[data-state='miss']::after { background: map.get($rabbit, miss); }
+@media (prefers-reduced-motion: no-preference) { .ra-row[data-state='armed']::after { animation: ra-pulse 1.2s ease-in-out infinite; } }
+@keyframes ra-pulse { 50% { box-shadow: 0 0 0 8px rgba(169, 184, 255, .08), 0 0 22px rgba(169, 184, 255, .9); } }
 .ra .ra-row__btn { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 100%; height: calc(var(--ra-row) - 1px); padding: 0 28px 0 0; text-align: left; color: map.get($rabbit, muted); text-decoration: none; transition: color .25s ease, padding .45s var(--ease); }
 .ra .ra-row--out .ra-row__btn { padding: 0 0 0 28px; }
-.ra .ra-row[data-on='true'] .ra-row__btn, .ra .ra-row__btn[aria-pressed='true'] { color: #ffffff; }
-.ra .ra-row:not(.ra-row--out)[data-on='true'] .ra-row__btn { padding-left: 12px; }
-.ra .ra-row--out[data-on='true'] .ra-row__btn { padding-left: 40px; }
+.ra .ra-row__btn[data-cue] { cursor: default; }
+.ra-map[data-dragging='true'] { user-select: none; cursor: grabbing; }
+.ra .ra-row[data-state='ok'] .ra-row__btn, .ra .ra-row[data-state='armed'] .ra-row__btn { color: #ffffff; }
+.ra .ra-row[data-state='miss'] .ra-row__btn { color: map.get($rabbit, text); }
+// Hover lifts a row; while one side is picked, the other side's rows invite the second half.
+.ra .ra-row__btn:not([data-cue]):hover { color: #ffffff; }
+.ra-map[data-armed='in'] .ra-row--out:not([data-state='ok']), .ra-map[data-armed='out'] .ra-row:not(.ra-row--out):not([data-state='ok']) { opacity: 1; }
+.ra .ra-row:not(.ra-row--out)[data-state='ok'] .ra-row__btn, .ra .ra-row:not(.ra-row--out)[data-state='armed'] .ra-row__btn { padding-left: 12px; }
+.ra .ra-row--out[data-state='ok'] .ra-row__btn, .ra .ra-row--out[data-state='armed'] .ra-row__btn { padding-left: 40px; }
 .ra-row__name { font-weight: 500; font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.05; letter-spacing: -.025em; }
 .ra-row__meta { font-size: .875rem; line-height: 1.3; color: map.get($rabbit, dim); transition: color .25s ease; }
-.ra-row[data-on='true'] .ra-row__meta { color: var(--accent); }
+.ra-row[data-state='ok'] .ra-row__meta { color: var(--accent); }
 .ra-row__note { display: none; }
-.ra-detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 5fr); margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(233, 236, 255, .14); }
+.ra-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-top: 28px; }
+.ra-bar__count { font-size: .9375rem; color: map.get($rabbit, muted); font-variant-numeric: tabular-nums; }
+.ra-detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 5fr); margin-top: 28px; padding-top: 32px; border-top: 1px solid rgba(233, 236, 255, .14); }
 .ra-detail__head { grid-column: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-right: 28px; }
 .ra-detail__body { grid-column: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-left: 28px; }
 .ra-tag { display: inline-flex; align-items: center; gap: 10px; font-size: .875rem; line-height: 1; color: var(--accent); }
@@ -48,11 +64,12 @@
 .ra-detail__link:hover svg { transform: translateX(4px); }
 @media (max-width: #{$bp-desktop - 1px}) {
   .ra-map { display: block; }
-  .ra-map__head--out, .ra-wire, .ra-col--out, .ra-detail { display: none; }
+  .ra-map__head--out, .ra-wire, .ra-col--out, .ra-detail, .ra-bar { display: none; }
   .ra-row::after { display: none; }
-  .ra-row[data-dim='true'] { opacity: 1; }
+  .ra-row { opacity: 1; }
   .ra .ra-row__btn { height: auto; min-height: 72px; padding: 18px 0; }
-  .ra .ra-row:not(.ra-row--out)[data-on='true'] .ra-row__btn { padding-left: 0; }
+  .ra .ra-row:not(.ra-row--out)[data-state] .ra-row__btn { padding-left: 0; color: map.get($rabbit, muted); }
+  .ra .ra-row:not(.ra-row--out)[data-open] .ra-row__btn { color: #ffffff; }
   .ra-row__note { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 0 20px; }
   .ra-row__note p { font-size: 1rem; line-height: 1.45; color: map.get($rabbit, text); }
 }

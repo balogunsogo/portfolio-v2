@@ -1,17 +1,33 @@
-// 08 · Rabbit holes: the map. Topics on the left, where each went on the right (in another
-// order, so the curves cross), joined by SVG curves. Hovering or focusing either side lights
-// that pair; pressing a topic selects it for the detail strip; an outcome is a link.
+// 08 · Rabbit holes: a matching game. Topics on the left, where each went on the right (in
+// another order), and the visitor joins them: drag from one side to the other with a mouse, or
+// press one on each side (touch, pen and keyboard). Each topic joins one outcome and each outcome
+// one topic; a new join replaces the old. A join's wire and dots say whether it matches. One pair,
+// `rabbit.cue`, starts joined as a cue and can't be changed. A match fills the detail strip,
+// whose link opens the outcome. Escape drops a half-made join; Start again clears the rest.
 // Below 1024px the map is a single list: pressing a topic opens its note in place.
 
 import { rabbit } from './content.js';
-import { ICON, esc, hero, mount, on, pressed, region, render } from './ui.js';
+import { ICON, esc, hero, isDesktop, mount, on, region, render } from './ui.js';
 
 const ROW = 10;
-const wire = (i: number): string => {
-  const y1 = i * ROW + ROW / 2;
-  const y2 = rabbit.outOrder.indexOf(i) * ROW + ROW / 2;
-  return `M0 ${y1} C50 ${y1} 50 ${y2} 100 ${y2}`;
-};
+const CUE = rabbit.cue;
+const total = rabbit.holes.length;
+type Side = 'in' | 'out';
+/** joins[topic] = the outcome (by topic index) it's joined to, or null. */
+type Joins = (number | null)[];
+
+const y = (row: number): number => row * ROW + ROW / 2;
+const curve = (y1: number, x2: number, y2: number, x1 = 0): string => `M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+const wire = (i: number, j: number): string => curve(y(i), 100, y(rabbit.outOrder.indexOf(j)));
+
+function wires(joins: Joins): string {
+  return joins.map((j, i) => {
+    if (j === null) return '';
+    const state = j === i ? 'ok' : 'miss';
+    return `<path class="ra-wire__base" vector-effect="non-scaling-stroke" d="${wire(i, j)}" data-state="${state}"></path>${state === 'ok'
+      ? `<path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="${wire(i, j)}"></path>` : ''}`;
+  }).join('');
+}
 
 function note(i: number): string {
   const h = rabbit.holes[i];
@@ -20,7 +36,7 @@ function note(i: number): string {
 
 function detail(i: number): string {
   const h = rabbit.holes[i];
-  return `<div class="ra-detail w-swap" aria-live="polite">
+  return `<div class="ra-detail w-swap">
           <div class="ra-detail__head"><span class="ra-tag">${esc(h.kind)}</span><h3>${esc(h.title)}</h3></div>
           <div class="ra-detail__body">
             <p>${esc(h.text)}</p>
@@ -29,8 +45,13 @@ function detail(i: number): string {
         </div>`;
 }
 
+const start = (): Joins => rabbit.holes.map((_, i) => (i === CUE ? CUE : null));
+const count = (joins: Joins): number => joins.filter((j, i) => j === i).length;
+
 export function markup(): string {
-  const lit = (i: number): string => ` data-on="${i === 0}" data-dim="${i !== 0}"`;
+  const joins = start();
+  const st = (i: number): string => (i === CUE ? ' data-state="ok"' : '');
+  const lock = (i: number): string => (i === CUE ? ' data-cue' : '');
   return `${hero('rabbit-holes', rabbit.title, rabbit.sub, [], 'rabbit-title')}
   <div class="cs-body">
     <figure class="cs-fig">
@@ -39,27 +60,32 @@ export function markup(): string {
           <p class="t-label ra-map__head">${esc(rabbit.inHead)}</p>
           <p class="t-label ra-map__head ra-map__head--out">${esc(rabbit.outHead)}</p>
           <ul class="ra-col ra-col--in" role="list">${rabbit.holes.map((h, i) => `
-            <li class="ra-row" data-ra-hole="${i}"${lit(i)}>
-              <button class="ra-row__btn" type="button"${pressed(i === 0)} data-act="hole" data-arg="${i}" data-ra-hover="${i}">
+            <li class="ra-row" data-ra-row="in" data-arg="${i}"${st(i)}${i === CUE ? ' data-open' : ''}>
+              <button class="ra-row__btn" type="button" aria-pressed="false" data-ra-join="in" data-arg="${i}"${lock(i)}>
                 <span class="ra-row__name">${esc(h.name)}</span><span class="ra-row__meta">${esc(h.tools)}</span>
               </button>
-              <div data-ra-note="${i}">${i === 0 ? note(i) : ''}</div>
+              <div data-ra-note="${i}">${i === CUE ? note(i) : ''}</div>
             </li>`).join('')}
           </ul>
           <svg class="ra-wire" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
-            ${rabbit.holes.map((_, i) => `<path class="ra-wire__base" vector-effect="non-scaling-stroke" d="${wire(i)}" data-ra-wire="${i}" data-on="${i === 0}"></path>`).join('')}
-            ${rabbit.holes.map((_, i) => `<path class="ra-wire__flow" vector-effect="non-scaling-stroke" d="${wire(i)}" data-ra-wire="${i}" data-on="${i === 0}"></path>`).join('')}
+            <g data-ra-wires>${wires(joins)}</g>
+            <path class="ra-wire__temp" vector-effect="non-scaling-stroke" d="" data-ra-temp></path>
           </svg>
           <ul class="ra-col ra-col--out" role="list">${rabbit.outOrder.map((i) => {
     const h = rabbit.holes[i];
     return `
-            <li class="ra-row ra-row--out" data-ra-hole="${i}"${lit(i)}>
-              <a class="ra-row__btn" href="${esc(h.href)}" data-ra-hover="${i}"><span class="ra-row__name">${esc(h.became)}</span><span class="ra-row__meta">${esc(h.what)}</span></a>
+            <li class="ra-row ra-row--out" data-ra-row="out" data-arg="${i}"${st(i)}>
+              <button class="ra-row__btn" type="button" aria-pressed="false" data-ra-join="out" data-arg="${i}"${lock(i)}><span class="ra-row__name">${esc(h.became)}</span><span class="ra-row__meta">${esc(h.what)}</span></button>
             </li>`;
   }).join('')}
           </ul>
         </div>
-        <div data-region="detail">${detail(0)}</div>
+        <div class="ra-bar">
+          <p class="ra-bar__count" data-ra-count>${esc(rabbit.matched(count(joins), total))}</p>
+          <button class="btn ra-bar__reset" type="button" data-ra-reset hidden>${esc(rabbit.reset)}</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-ra-say></p>
+        <div data-region="detail">${detail(CUE)}</div>
       </div>
       <p class="t-cap cs-fig__cap">${esc(rabbit.caption)}</p>
     </figure>
@@ -68,32 +94,115 @@ export function markup(): string {
 
 export function init(root: HTMLElement): void {
   mount(root, markup());
-  let sel = 0;
-  let hover: number | null = null;
   const map = root.querySelector<HTMLElement>('[data-ra-map]');
+  const svg = root.querySelector<SVGSVGElement>('.ra-wire');
+  const temp = root.querySelector<SVGPathElement>('[data-ra-temp]');
+  const say = root.querySelector<HTMLElement>('[data-ra-say]');
+  const reset = root.querySelector<HTMLButtonElement>('[data-ra-reset]');
+  if (!map || !svg || !temp) return;
 
-  const light = (): void => {
-    const focus = hover ?? sel;
-    root.querySelectorAll<HTMLElement>('[data-ra-hole]').forEach((row) => {
-      const on2 = Number(row.dataset.raHole) === focus;
-      row.dataset.on = String(on2);
-      row.dataset.dim = String(!on2);
+  let joins = start();
+  let armed: { side: Side; i: number } | null = null;
+  let shown = CUE;
+
+  const draw = (): void => {
+    const into = new Map<number, number>();
+    joins.forEach((j, i) => { if (j !== null) into.set(j, i); });
+    root.querySelectorAll<HTMLElement>('[data-ra-row]').forEach((row) => {
+      const side = row.dataset.raRow as Side;
+      const i = Number(row.dataset.arg);
+      const other = side === 'in' ? joins[i] : into.get(i);
+      const isArmed = armed?.side === side && armed.i === i;
+      row.dataset.state = isArmed ? 'armed' : other === undefined || other === null ? '' : other === i ? 'ok' : 'miss';
+      row.querySelector('button')?.setAttribute('aria-pressed', String(isArmed));
     });
-    root.querySelectorAll<SVGElement>('[data-ra-wire]').forEach((path) => { path.dataset.on = String(Number(path.dataset.raWire) === focus); });
+    map.dataset.armed = armed ? armed.side : '';
+    const g = svg.querySelector('[data-ra-wires]');
+    if (g) g.innerHTML = wires(joins);
+    const n = count(joins);
+    const c = root.querySelector('[data-ra-count]');
+    if (c) c.textContent = rabbit.matched(n, total);
+    if (reset) reset.hidden = joins.every((j, i) => i === CUE || j === null);
   };
-  const select = (i: number): void => {
-    if (i === sel) return;
-    sel = i;
-    root.querySelectorAll<HTMLElement>('[data-act="hole"]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.arg) === i)));
-    root.querySelectorAll<HTMLElement>('[data-ra-note]').forEach((slot) => { slot.innerHTML = Number(slot.dataset.raNote) === i ? note(i) : ''; });
-    render(region(root, 'detail'), detail(i));
-    light();
-  };
-  const hoverTo = (i: number | null): void => { if (hover !== i) { hover = i; light(); } };
+  const tell = (text: string): void => { if (say) say.textContent = text; };
 
-  on(root, 'click', '[data-act="hole"]', (el) => select(Number(el.dataset.arg)));
-  on(root, 'mouseover', '[data-ra-hover]', (el) => hoverTo(Number(el.dataset.raHover)));
-  on(root, 'focusin', '[data-ra-hover]', (el) => hoverTo(Number(el.dataset.raHover)));
-  map?.addEventListener('mouseleave', () => { if (!map.contains(document.activeElement)) hoverTo(null); });
-  map?.addEventListener('focusout', (e) => { if (!map.contains(e.relatedTarget as Node | null)) hoverTo(null); });
+  const join = (i: number, j: number): void => {
+    if (i === CUE || j === CUE) return;
+    joins = joins.map((v, k) => (k === i ? j : v === j ? null : v));
+    armed = null;
+    draw();
+    tell(rabbit.joined(rabbit.holes[i].name, rabbit.holes[j].became, i === j));
+    if (i === j) render(region(root, 'detail'), detail(i));
+  };
+  const arm = (side: Side, i: number): void => {
+    if (armed && armed.side !== side) { join(side === 'in' ? i : armed.i, side === 'in' ? armed.i : i); return; }
+    armed = armed?.side === side && armed.i === i ? null : { side, i };
+    draw();
+    tell(armed ? rabbit.picked(side === 'in' ? rabbit.holes[i].name : rabbit.holes[i].became) : rabbit.cancelled);
+  };
+  const disarm = (): void => { if (armed) { armed = null; draw(); tell(rabbit.cancelled); } };
+
+  // Below desktop the map is a list: a topic opens its note in place.
+  const openNote = (i: number): void => {
+    if (i === shown) return;
+    shown = i;
+    root.querySelectorAll<HTMLElement>('[data-ra-note]').forEach((slot) => {
+      slot.innerHTML = Number(slot.dataset.raNote) === i ? note(i) : '';
+      slot.parentElement?.toggleAttribute('data-open', Number(slot.dataset.raNote) === i);
+    });
+  };
+
+  let dragged = false;
+  on(root, 'click', '[data-ra-join]', (el) => {
+    if (dragged) { dragged = false; return; }
+    const side = el.dataset.raJoin as Side;
+    const i = Number(el.dataset.arg);
+    if (!isDesktop()) { if (side === 'in') openNote(i); return; }
+    if (i !== CUE) arm(side, i);
+  });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && armed) { e.stopPropagation(); disarm(); } });
+  reset?.addEventListener('click', () => {
+    joins = start();
+    armed = null;
+    draw();
+    render(region(root, 'detail'), detail(CUE));
+    tell(rabbit.matched(count(joins), total));
+  });
+
+  // Mouse and pen: drag from a row on one side to a row on the other. A wire follows the
+  // pointer from the row's dot. Touch scrolls the page instead, and joins by pressing.
+  const point = (x: number, yy: number): [number, number] => {
+    const r = svg.getBoundingClientRect();
+    return [((x - r.left) / r.width) * 100, ((yy - r.top) / r.height) * 60];
+  };
+  let drag: { side: Side; i: number; x: number; y: number; moved: boolean } | null = null;
+  map.addEventListener('pointerdown', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-ra-join]');
+    if (!btn || btn.hasAttribute('data-cue') || e.pointerType === 'touch' || e.button !== 0 || !isDesktop()) return;
+    drag = { side: btn.dataset.raJoin as Side, i: Number(btn.dataset.arg), x: e.clientX, y: e.clientY, moved: false };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    if (!drag.moved) { drag.moved = true; map.dataset.dragging = 'true'; armed = { side: drag.side, i: drag.i }; draw(); }
+    const [px, py] = point(e.clientX, e.clientY);
+    const row = drag.side === 'in' ? drag.i : rabbit.outOrder.indexOf(drag.i);
+    temp.setAttribute('d', drag.side === 'in' ? curve(y(row), px, py) : curve(y(row), px, py, 100));
+  });
+  window.addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (!d.moved) return;
+    dragged = true;
+    setTimeout(() => { dragged = false; }, 0);
+    temp.setAttribute('d', '');
+    delete map.dataset.dragging;
+    const target = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLButtonElement>('[data-ra-join]');
+    const side = target?.dataset.raJoin as Side | undefined;
+    if (target && !target.hasAttribute('data-cue') && side && side !== d.side) {
+      const j = Number(target.dataset.arg);
+      join(d.side === 'in' ? d.i : j, d.side === 'in' ? j : d.i);
+    } else disarm();
+  });
 }

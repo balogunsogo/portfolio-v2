@@ -591,7 +591,14 @@ export const rabbit = {
   /** The right-hand column's order, by index into `holes`, so the curves cross. */
   outOrder: [4, 0, 3, 1, 5, 2],
   open: 'Open ',
-  caption: 'Areas I spent time in, not a bookmarks list. Hover or tap one to see where it went.',
+  caption: 'Areas I spent time in. Join each one to where it went: drag across, or tap one on each side.',
+  /** The pair already joined, as a cue: an index into `holes`, joined to its own outcome. */
+  cue: 0,
+  matched: (n: number, total: number) => (n === total ? `All ${total} matched` : `${n} of ${total} matched`),
+  reset: 'Start again',
+  joined: (from: string, to: string, ok: boolean) => `${from} joined to ${to}: ${ok ? 'a match' : 'not a match'}.`,
+  picked: (name: string) => `${name} picked. Now pick the other side.`,
+  cancelled: 'Join cancelled.',
 };
 
 // ---------- 09 recap ----------
