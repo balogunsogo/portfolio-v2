@@ -3,9 +3,46 @@
 // touch screen wide enough to show the preview, the first tap previews and the second
 // follows the link. Below 1024px the preview is hidden and a tap just follows the link.
 
-import { opening, site, type Preview, type Tile } from './content.js';
+import { built, essays, opening, site, type Preview, type Tile } from './content.js';
 import { media, posterFor } from './media.js';
-import { esc, isDesktop, mount, on, region, render } from './ui.js';
+import { esc, isDesktop, mount, on, reducedMotion, region, render } from './ui.js';
+
+// The 0 of the year is a window onto media from across the page. Its outline is the font's
+// own zero (Neue Montreal, measured in thousandths of an em): a <text> "0" in a clipPath,
+// with an ellipse filling its counter. The line box is .8em tall, so the baseline sits at
+// 758 (half-leading -200 plus the 958 ascent). Until a picture loads, the zero is ink.
+const ZERO = { advance: 622, baseline: 758, cx: 312, cy: 399, rx: 220, ry: 334 };
+const CYCLE_MS = 3000;
+
+/** Pictures for the window, one group per chapter: album and song covers, posters, project
+ * stills and essay stills. Artist photos are left out: their licences need a credit. */
+function windowGroups(): string[][] {
+  const music = media().music;
+  const covers = [...Object.values(music?.albums ?? {}), ...Object.values(music?.tracks ?? {})]
+    .map((m) => m?.artwork).filter((src): src is string => !!src);
+  const posters = Object.values(media().screen?.titles ?? {}).map((p) => p?.poster).filter((src): src is string => !!src);
+  const projects = built.projects.map((p) => p.video?.poster ?? p.image).filter((src): src is string => !!src);
+  const stills = essays.map((e) => e.image).filter((src): src is string => !!src);
+  return [covers, posters, projects, stills].filter((g) => g.length);
+}
+
+/** Shuffles each group, then takes one from each in turn, so two pictures from the same
+ * chapter rarely follow each other. The first picture stays where the markup put it. */
+function windowOrder(first: string): string[] {
+  const groups = windowGroups().map((g) => g.filter((src) => src !== first).sort(() => Math.random() - 0.5));
+  const out = [first];
+  for (let i = 0; groups.some((g) => i < g.length); i++) groups.forEach((g) => { if (i < g.length) out.push(g[i]); });
+  return out;
+}
+
+function zeroWindow(): string {
+  const first = windowGroups()[0]?.[0] ?? '';
+  const img = (on: boolean): string => `<image class="op-win__img" href="${esc(on ? first : '')}" width="${ZERO.advance}" height="800" preserveAspectRatio="xMidYMid slice" data-on="${on && !!first}"></image>`;
+  return `<svg class="op-win" viewBox="0 0 ${ZERO.advance} 800" aria-hidden="true" focusable="false">
+          <defs><clipPath id="op-zero"><text x="0" y="${ZERO.baseline}" font-size="1000">0</text><ellipse cx="${ZERO.cx}" cy="${ZERO.cy}" rx="${ZERO.rx}" ry="${ZERO.ry}"></ellipse></clipPath></defs>
+          <g clip-path="url(#op-zero)"><rect width="${ZERO.advance}" height="800" fill="currentColor"></rect>${img(true)}${img(false)}</g>
+        </svg>`;
+}
 
 interface State { hover: number; phase: number }
 
@@ -63,7 +100,7 @@ export function markup(): string {
       <h1 class="op-year" id="op-title">
         <span class="sr-only">${esc(opening.title)}</span>
         <span class="op-digit" style="--i: 0" aria-hidden="true">${site.year[0]}</span>
-        <button class="op-disc" type="button" data-paused="false" data-disc aria-label="${esc(opening.discStop)}"><i aria-hidden="true"></i></button>
+        <button class="op-disc" type="button" data-paused="false" data-disc aria-label="${esc(opening.discStop)}">${zeroWindow()}</button>
         <span class="op-digit" style="--i: 2" aria-hidden="true">${site.year[2]}</span>
         <span class="op-digit" style="--i: 3" aria-hidden="true">${site.year[3]}</span>
       </h1>
@@ -131,9 +168,47 @@ export function init(root: HTMLElement): void {
     lastPointer = '';
   });
 
-  on(root, 'click', '[data-disc]', (disc) => {
-    const paused = disc.dataset.paused !== 'true';
-    disc.dataset.paused = String(paused);
-    disc.setAttribute('aria-label', paused ? opening.discSpin : opening.discStop);
-  });
+  // The zero's pictures: a new one every 3 seconds while the hero is on screen and the tab
+  // is visible. Reduced motion starts paused; the button pauses and plays either way.
+  const disc = root.querySelector<HTMLElement>('[data-disc]');
+  const imgs = disc ? [...disc.querySelectorAll<SVGImageElement>('.op-win__img')] : [];
+  if (disc && imgs.length === 2) {
+    const order = windowOrder(imgs[0].getAttribute('href') ?? '');
+    let k = 0;
+    let front = 0;
+    let timer = 0;
+    let inView = true;
+    let playing = !reducedMotion();
+    const running = (): boolean => playing && inView && !document.hidden && order.length > 1;
+    const schedule = (): void => {
+      window.clearTimeout(timer);
+      if (running()) timer = window.setTimeout(step, CYCLE_MS);
+    };
+    const step = (): void => {
+      k = (k + 1) % order.length;
+      const src = order[k];
+      const pre = new Image();
+      pre.onload = pre.onerror = () => {
+        const back = imgs[1 - front];
+        back.setAttribute('href', src);
+        back.dataset.on = 'true';
+        imgs[front].dataset.on = 'false';
+        front = 1 - front;
+        schedule();
+      };
+      pre.src = src;
+    };
+    const label = (): void => {
+      disc.dataset.paused = String(!playing);
+      disc.setAttribute('aria-label', playing ? opening.discStop : opening.discSpin);
+    };
+    label();
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; schedule(); }).observe(disc);
+    document.addEventListener('visibilitychange', schedule);
+    on(root, 'click', '[data-disc]', () => {
+      playing = !playing;
+      label();
+      schedule();
+    });
+  }
 }

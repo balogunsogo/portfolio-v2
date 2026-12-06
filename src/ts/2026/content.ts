@@ -702,8 +702,8 @@ const T = (c: string, r: string, kind: Tile['kind'], k: string, t: string, bg: s
 export const opening = {
   label: 'A year in review',
   title: site.title,
-  discStop: 'Stop the record',
-  discSpin: 'Spin the record',
+  discStop: 'Pause the pictures',
+  discSpin: 'Play the pictures',
   listAria: 'Chapters',
   clockLabel: `${site.place} · GMT+1`,
   hint: 'Hover a chapter for the short version.',
