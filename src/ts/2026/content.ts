@@ -374,7 +374,6 @@ export const fitness = {
   paceChartAria: 'Pace along the 11.80 km run: 6:23 per km on average, fastest in the first kilometre, slowest in the sixth.',
   faster: 'Faster', slower: 'Slower',
   routeAria: 'The route, an 11.80 km run through Lagos, coloured by pace.',
-  routeNote: 'T.',
   splitsLabel: 'Splits',
   splits: [
     ...['4:37', '5:28', '6:08', '6:43', '6:28', '8:28', '6:03', '6:11', '6:20', '6:25', '6:38'].map((pace, k) => ({ km: `${k + 1} km`, pace })),

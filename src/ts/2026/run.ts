@@ -116,7 +116,6 @@ export function runMarkup(): string {
             <div class="fi-route__key">
               <span class="t-label">${esc(fitness.run.place)}</span>
               <span class="fi-legend" aria-hidden="true"><span>${esc(fitness.faster)}</span><i></i><span>${esc(fitness.slower)}</span></span>
-              <span class="t-label">${esc(fitness.routeNote)}</span>
             </div>
           </div>
 

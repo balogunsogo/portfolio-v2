@@ -53,6 +53,8 @@
 .fi-splits, .fi-efforts { display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 .fi-splits { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 24px; }
 .fi-splits li { display: flex; flex-direction: column; gap: 6px; }
+// Labels stay on one line so every value sits on the same baseline.
+.fi-splits .t-label { white-space: nowrap; }
 .fi-splits b, .fi-efforts b { font-weight: 500; font-size: 1.5rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .2s; }
 .fi-splits i { display: block; width: var(--w); height: 4px; background: rgba(17, 17, 16, .18); transition: background .2s; }
 .fi-splits li[data-on='true'] b { color: var(--accent); }
