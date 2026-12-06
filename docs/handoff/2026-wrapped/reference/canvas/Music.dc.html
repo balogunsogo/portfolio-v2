@@ -320,7 +320,7 @@ class Component extends DCLogic {
       : unit === 'h' ? { v: '597h 45m', u: 'hours and minutes on Spotify' }
       : { v: '24d 21h 45m', u: 'days, hours and minutes, back to back' };
     const facts = platform === 'spotify'
-      ? [{ v: '234', l: 'genres' }, { v: '300', l: 'artists played for the first time' }, { v: '1,327', l: 'artists in total' }, { v: '3,389', l: 'songs' }, { v: '20', l: 'Spotify’s guess at my listening age' }]
+      ? [{ v: '234', l: 'genres' }, { v: '300', l: 'artists played for the first time' }, { v: '1,327', l: 'artists in total' }, { v: '3,389', l: 'songs' }, { v: '20', l: 'Spotify listening age' }]
       : [{ v: '1,755', l: 'minutes, or 29h 15m' }, { v: '216', l: 'artists' }, { v: '3 days', l: 'longest streak' }, { v: '23', l: 'days I played Asake' }];
     const gc = ['#111110', '#65635D', '#95979B', '#B5B2AA', '#D9D7D0', '#ECEBE6'];
     const gsel = typeof s.g === 'number' ? s.g : 0;

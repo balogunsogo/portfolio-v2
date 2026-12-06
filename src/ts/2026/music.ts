@@ -119,7 +119,6 @@ function now(s: State): string {
   return `<div class="w-swap">
             <p class="mu-name">${esc(cur.name)}</p>${cur.by ? `
             <p class="mu-by">${esc(cur.by)}</p>` : ''}
-            <p class="mu-meta">${esc(cur.meta)}</p>
             <div class="mu-listen">${links(cur, s.platform).map((l) => `<a class="btn" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}${ICON.out}</a>`).join('')}</div>
           </div>`;
 }
@@ -425,6 +424,23 @@ export function init(root: HTMLElement): void {
     playBtn.setAttribute('aria-label', music.player.label(cur.name, cur.by));
   };
 
+  // The title stays on one line: a name wider than its column is set smaller until it fits.
+  const fitName = (): void => {
+    const name = root.querySelector<HTMLElement>('[data-region="now"] .mu-name');
+    if (!name) return;
+    name.style.fontSize = '';
+    if (name.scrollWidth <= name.clientWidth) return;
+    name.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(name).fontSize) * name.clientWidth / name.scrollWidth)}px`;
+  };
+  const nowRegion = region(root, 'now');
+  if (nowRegion && 'ResizeObserver' in window) {
+    let lastWidth = 0;
+    new ResizeObserver(([entry]) => {
+      const width = Math.round(entry.contentRect.width);
+      if (width !== lastWidth) { lastWidth = width; fitName(); }
+    }).observe(nowRegion);
+  }
+
   // Deck.
   const drawDeck = (lists = false): void => {
     const cur = rows(s)[s.idx];
@@ -434,6 +450,7 @@ export function init(root: HTMLElement): void {
     updateRecord(cur);
     updatePlayButton();
     render(region(root, 'now'), now(s));
+    fitName();
     render(region(root, 'list'), list(s));
     render(region(root, 'facts'), facts(s));
     render(region(root, 'hint'), hint(s));

@@ -132,7 +132,7 @@ export const music = {
   facts: {
     spotify: [
       { v: '234', l: 'genres' }, { v: '300', l: 'artists played for the first time' }, { v: '1,327', l: 'artists in total' },
-      { v: '3,389', l: 'songs' }, { v: '20', l: 'Spotify’s guess at my listening age' },
+      { v: '3,389', l: 'songs' }, { v: '20', l: 'Spotify listening age' },
     ],
     ytm: [
       { v: '1,755', l: 'minutes, or 29h 15m' }, { v: '216', l: 'artists' }, { v: '3 days', l: 'longest streak' }, { v: '23', l: 'days I played Asake' },
