@@ -174,7 +174,7 @@ export const music = {
     label: 'Right now',
     heading: 'For what I’m playing today, there’s a thing I built.',
     link: { label: 'Spotify Now Playing ↗', href: 'https://now-playing.balogunoluwasogo.com/', external: true } as Link,
-    after: ' shows my current track, live. It has nothing to do with these Wrapped numbers. It’s in ',
+    after: ' shows my current track, live.  It’s in ',
     chapterLink: 'chapter 05',
   },
 };
