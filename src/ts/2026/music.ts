@@ -137,6 +137,11 @@ function share(s: State): string {
   return `<p class="mu-share__v">${pct}%</p><p class="t-mid mu-share__name">${esc(name)}</p>`;
 }
 
+/** "Top albums on Spotify", the record sleeves, is off the page: it repeated the deck's
+ * Albums list. Its markup, styles (.mu-sleeve*) and pull-out interaction are kept for a
+ * possible Artifacts entry; set this to true to bring it back. */
+const SHOW_SLEEVES = false;
+
 function sleeves(): string {
   return music.data.spotify.albums.map((a, i) => {
     const url = artworkFor('albums', a.name);
@@ -231,11 +236,11 @@ export function markup(): string {
       </table>
     </div>
 
-    <figure class="cs-fig">
+    ${SHOW_SLEEVES ? `<figure class="cs-fig">
       <p class="t-label">${esc(music.albumsLabel)}</p>
       <ul class="mu-sleeves">${sleeves()}</ul>
       <p class="t-cap cs-fig__cap">${esc(music.albumsCaption)}</p>
-    </figure>
+    </figure>` : ''}
 
     <div class="cs-text tl-x">
       <p class="t-label cs-text__label">${esc(music.rightNow.label)}</p>
