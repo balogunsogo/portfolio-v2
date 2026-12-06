@@ -1,15 +1,25 @@
 // 04 · Fitness & sports: the running PR card (run.ts: the real route, pace, splits), the gallery with its type
-// filter and viewer modal, the deadlift plate loader and the Taekwondo note. Gallery tiles
-// come from content.fitness.items; an item without `src` shows its placeholder.
+// filter, shelf controls and viewer modal, the deadlift plate loader and the Taekwondo note. Gallery
+// tiles come from content.fitness.items; a clip downloaded from the item's TikTok post
+// (media.fitness.json) or the item's own `src` fills it, otherwise it shows its placeholder.
 
 import { fitness, type FitnessItem, type FitType } from './content.js';
 import { initRun, runMarkup } from './run.js';
-import { ICON, esc, hero, linkAttrs, mount, on, openModal, pressed, region, render, textBlock, type ModalHandle } from './ui.js';
+import { clipFor } from './media.js';
+import { ICON, esc, hero, linkAttrs, mount, on, openModal, pressed, reducedMotion, region, render, textBlock, type ModalHandle } from './ui.js';
 
 const kindLabel = (item: FitnessItem): string => fitness.kindLabel[item.kind];
 
+/** The item's video and poster: its own files, or the clip downloaded from its TikTok post. */
+function mediaOf(item: FitnessItem): { src?: string; poster?: string } {
+  if (item.src) return { src: item.src, poster: item.poster };
+  const clip = item.kind === 'video' ? clipFor(item.links) : null;
+  return clip ? { src: clip.video, poster: clip.poster } : {};
+}
+
 function tileMedia(item: FitnessItem): string {
-  const still = item.kind === 'image' ? item.src : item.poster;
+  const m = mediaOf(item);
+  const still = item.kind === 'image' ? m.src : m.poster;
   if (still) return `<img src="${esc(still)}" alt="" loading="lazy" decoding="async">`;
   return `<span class="fi-tile__ph">${esc(fitness.tilePlaceholder[item.kind])}</span>`;
 }
@@ -22,20 +32,29 @@ function gallery(items: FitnessItem[]): string {
 }
 
 function viewerMedia(item: FitnessItem): string {
-  if (item.src && item.kind === 'video') {
-    return `<video src="${esc(item.src)}"${item.poster ? ` poster="${esc(item.poster)}"` : ''} controls playsinline preload="metadata"></video>`;
+  const m = mediaOf(item);
+  // Opt-in playback: nothing downloads until the viewer presses play. The clips carry no audio.
+  if (m.src && item.kind === 'video') {
+    return `<video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ''} controls playsinline muted preload="none" aria-label="${esc(item.title)}"></video>`;
   }
-  if (item.src) return `<img src="${esc(item.src)}" alt="${esc(item.alt ?? '')}" decoding="async">`;
+  if (m.src) return `<img src="${esc(m.src)}" alt="${esc(item.alt ?? '')}" decoding="async">`;
   return `<span class="fi-tile__ph fi-mm__ph">${esc(fitness.viewerPlaceholder(item.kind, item.date))}</span>`;
 }
 
+/** The viewer's shell: the scrim, the box and Close stay put while Previous / Next swap the inside. */
 function viewer(items: FitnessItem[], i: number): string {
-  const item = items[i];
-  const n = items.length;
   return `<div class="sc-modal" data-scrim>
       <div class="sc-dlg fi-dlg" role="dialog" aria-modal="true" aria-labelledby="fi-dlg-title" tabindex="-1">
         <button class="ibtn sc-dlg__close fi-dlg__close" type="button" aria-label="Close" data-act="view-close">${ICON.close}</button>
-        <div class="fi-mm w-swap" data-kind="${item.kind === 'image' ? 'photo' : 'video'}">${viewerMedia(item)}</div>
+        <div class="sc-dlg__in" data-fi-in>${viewerInner(items, i)}</div>
+      </div>
+    </div>`;
+}
+
+function viewerInner(items: FitnessItem[], i: number): string {
+  const item = items[i];
+  const n = items.length;
+  return `<div class="fi-mm w-swap" data-kind="${item.kind === 'image' ? 'photo' : 'video'}">${viewerMedia(item)}</div>
         <div class="sc-dlg__body">
           <div class="w-swap sc-dlg__main">
             <div class="sc-dlg__kick"><span>${esc(item.date)}</span><span>${esc(fitness.types[item.type])}</span><span>${esc(kindLabel(item))}</span></div>
@@ -47,13 +66,11 @@ function viewer(items: FitnessItem[], i: number): string {
             </div>
           </div>
           <div class="sc-dlg__nav fi-dlg__nav">
-            <button type="button" data-act="view-step" data-arg="-1"><small>Previous</small><b>← ${esc(items[(i - 1 + n) % n].title)}</b></button>
+            <button type="button" data-act="view-step" data-arg="-1"><small>Previous</small><b>${esc(items[(i - 1 + n) % n].title)}</b></button>
             <span class="sc-dlg__count">${i + 1} of ${n}</span>
-            <button type="button" data-act="view-step" data-arg="1"><small>Next</small><b>${esc(items[(i + 1) % n].title)} →</b></button>
+            <button type="button" data-act="view-step" data-arg="1"><small>Next</small><b>${esc(items[(i + 1) % n].title)}</b></button>
           </div>
-        </div>
-      </div>
-    </div>`;
+        </div>`;
 }
 
 function loader(plates: number[]): { total: number; msg: string } {
@@ -89,6 +106,15 @@ export function markup(): string {
       <div class="tabs" role="group" aria-label="${esc(fitness.filterAria)}" data-region="filters">${fitness.filters.map((k) =>
     `<button class="tab" type="button"${pressed(k === 'all')} data-act="filter" data-arg="${k}">${esc(k === 'all' ? 'All' : fitness.types[k])} <small>${counts(k)}</small></button>`).join('')}</div>
       <ul class="fi-gal" aria-label="${esc(fitness.galleryAria)}" data-region="gallery">${gallery(items)}</ul>
+      <div class="sc-foot fi-foot">
+        <div class="sc-foot__l">
+          <span class="t-label" aria-live="polite" data-region="count">${esc(fitness.shownOf(items.length, items.length))}</span>
+        </div>
+        <div class="sc-foot__r">
+          <button class="ibtn" type="button" aria-label="${esc(fitness.scrollLeft)}" data-act="scroll" data-arg="-1">${ICON.left}</button>
+          <button class="ibtn" type="button" aria-label="${esc(fitness.scrollRight)}" data-act="scroll" data-arg="1">${ICON.right}</button>
+        </div>
+      </div>
       <div class="fi-social">
         <p class="t-label">${esc(fitness.socialNote)}</p>
         <div class="fi-social__links">${fitness.social.map((l) => `<a class="btn" href="${esc(l.href)}"${linkAttrs(l)}>${esc(l.label)}</a>`).join('')}</div>
@@ -147,6 +173,7 @@ export function init(root: HTMLElement): void {
     if (!host) return;
     view = i;
     host.innerHTML = viewer(items, view);
+    warm(view);
     modal = openModal(host, {
       onClose: () => { view = -1; modal = null; },
       onKey: (e) => {
@@ -155,13 +182,44 @@ export function init(root: HTMLElement): void {
       },
     });
   };
+  // As in Film & TV: the next picture is decoded before it is shown, only the inside of the box
+  // changes, and the neighbours are warmed up after each step so the next one is instant.
+  const decoded = new Map<string, Promise<void>>();
+  const decodeStill = (item: FitnessItem): Promise<void> => {
+    const m = mediaOf(item);
+    const url = item.kind === 'image' ? m.src : m.poster;
+    if (!url) return Promise.resolve();
+    let ready = decoded.get(url);
+    if (!ready) {
+      const img = new Image();
+      img.src = url;
+      ready = img.decode().catch(() => undefined);
+      decoded.set(url, ready);
+    }
+    return ready;
+  };
+  const warm = (i: number): void => {
+    void decodeStill(items[(i + 1) % items.length]);
+    void decodeStill(items[(i - 1 + items.length) % items.length]);
+  };
+  let stepToken = 0;
   const stepView = (d: number): void => {
     if (view < 0 || !host) return;
     host.querySelectorAll('video').forEach((v) => v.pause());
-    view = (view + d + items.length) % items.length;
-    const hadFocus = host.contains(document.activeElement);
-    render(host, viewer(items, view));
-    if (hadFocus && !host.contains(document.activeElement)) host.querySelector<HTMLElement>('[role="dialog"]')?.focus({ preventScroll: true });
+    const next = (view + d + items.length) % items.length;
+    view = next;
+    const token = ++stepToken;
+    const show = (): void => {
+      if (token !== stepToken || view !== next) return;
+      const box = host.querySelector<HTMLElement>('[role="dialog"]');
+      const hadFocus = host.contains(document.activeElement);
+      render(host.querySelector<HTMLElement>('[data-fi-in]'), viewerInner(items, next));
+      if (box) box.scrollTop = 0;
+      if (hadFocus && !host.contains(document.activeElement)) box?.focus({ preventScroll: true });
+      warm(next);
+    };
+    // A slow network never holds the step back for long.
+    void Promise.race([decodeStill(items[next]), new Promise((r) => window.setTimeout(r, 250))]).then(show);
   };
 
   // Plate loader.
@@ -188,7 +246,14 @@ export function init(root: HTMLElement): void {
         items = fitness.items.filter((e) => filter === 'all' || e.type === filter);
         root.querySelectorAll<HTMLElement>('[data-act="filter"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arg === filter)));
         render(region(root, 'gallery'), gallery(items));
+        render(region(root, 'count'), esc(fitness.shownOf(items.length, fitness.items.length)));
+        { const g = region(root, 'gallery'); if (g) g.scrollLeft = 0; }
         break;
+      case 'scroll': {
+        const g = region(root, 'gallery');
+        g?.scrollBy({ left: Number(arg) * g.clientWidth * 0.8, behavior: reducedMotion() ? 'auto' : 'smooth' });
+        break;
+      }
       case 'view': openView(Number(arg)); break;
       case 'view-close': modal?.close(); break;
       case 'view-step': stepView(Number(arg)); break;

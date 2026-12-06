@@ -82,7 +82,8 @@
 @media (prefers-reduced-motion: reduce) { .fi-splits b, .fi-splits i { transition: none; } }
 
 // Gallery: one sideways row with snap; the run spans two columns.
-.fi-gal { display: grid; grid-auto-flow: column; grid-template-rows: 440px; grid-auto-columns: clamp(200px, 18vw, 250px); gap: 12px; margin: 0; padding: 0 0 16px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--ink) transparent; }
+.fi-gal { display: grid; grid-auto-flow: column; grid-template-rows: 440px; grid-auto-columns: clamp(200px, 18vw, 250px); gap: 12px; margin: 0; padding: 4px 2px 24px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; scroll-behavior: smooth; }
+.fi-gal::-webkit-scrollbar { display: none; }
 .fi-gal__item { display: contents; }
 .fi-tile { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; grid-row: 1; scroll-snap-align: start; text-align: left; color: var(--ink); }
 .fi-tile[data-hl='true'] { grid-column: span 2; }
@@ -97,7 +98,9 @@
 .fi-tile__c b { font-weight: 500; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fi-tile__c span { color: var(--muted); font-size: .8125rem; }
 .fi-tile:focus-visible { outline-offset: 4px; }
-.fi-social { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
+// The shelf's foot is Film & TV's (count and ‹ › buttons), on the light ground.
+.sc-foot.fi-foot { border-top-color: var(--line); }
+.fi-social { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; }
 .fi-social__links { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 760px) {
   .fi-gal { gap: 10px; }

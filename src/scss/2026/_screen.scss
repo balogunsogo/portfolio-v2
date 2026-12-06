@@ -97,7 +97,7 @@
 .sc-dlg__nav small { font-size: .8125rem; color: map.get($screen, muted); }
 .sc-dlg__nav b { font-weight: 500; font-size: 1.0625rem; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .sc-dlg__nav button:hover b { color: map.get($screen, accent); }
-.sc-dlg__count { font-size: .875rem; color: map.get($screen, muted); font-variant-numeric: tabular-nums; }
+.sc-dlg__count { flex-shrink: 0; white-space: nowrap; font-size: .875rem; color: map.get($screen, muted); font-variant-numeric: tabular-nums; }
 @keyframes sc-fade { from { opacity: 0; } }
 @keyframes sc-rise { from { opacity: 0; transform: translateY(24px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .sc-modal, .sc-dlg { animation: none; } }

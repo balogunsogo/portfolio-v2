@@ -424,6 +424,10 @@ export const fitness = {
   viewerPlaceholder: (kind: 'image' | 'video', date: string): string => `${kind === 'image' ? 'Photos' : 'The clip'} from ${date} goes here`,
   openViewer: (date: string, title: string): string => `${date}, ${title}. Open viewer.`,
   original: 'Original post',
+  // The gallery's foot, as Film & TV's shelf.
+  shownOf: (shown: number, total: number): string => `${shown} of ${total} · tap one to watch`,
+  scrollLeft: 'Scroll gallery left',
+  scrollRight: 'Scroll gallery right',
   socialNote: 'More on my socials. Not everything’s here.',
   social: [
     { label: 'Instagram · @balogunoluwasogo ↗', href: `${INSTAGRAM}/`, external: true },
