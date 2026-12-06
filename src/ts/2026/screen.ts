@@ -83,12 +83,14 @@ export function markup(): string {
         <div class="sc-marquee" aria-live="polite" data-region="marquee">${marquee(s.sel, false)}</div>
         <div class="sc-bar">
           <div class="tabs" role="group" aria-label="Filter by genre" data-region="tags">${tagChips(s)}</div>
-          <div class="tabs" role="group" aria-label="Filter by source" data-region="srcs">${srcChips(s)}</div>
+          <div class="sc-bar__r">
+            <div class="tabs" role="group" aria-label="Filter by source" data-region="srcs">${srcChips(s)}</div>
+            <button class="ibtn sc-pick" type="button" aria-label="${esc(screen.pick)}" title="${esc(screen.pick)}" data-act="shuffle">${ICON.shuffle}</button>
+          </div>
         </div>
         <ul class="sc-shelf" aria-label="${esc(screen.shelfAria)}" data-region="shelf">${shelf(s)}</ul>
         <div class="sc-foot">
           <div class="sc-foot__l">
-            <button class="btn" type="button" data-act="shuffle">${ICON.shuffle}${esc(screen.pick)}</button>
             <span class="t-label" aria-live="polite" data-region="count">${esc(screen.shownOf(shown(s).length, all.length))}</span>
           </div>
           <div class="sc-foot__r">

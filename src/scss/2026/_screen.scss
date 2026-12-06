@@ -29,7 +29,14 @@
 .w-root .sc-trailer { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; color: map.get($screen, pale); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
 .w-root .sc-trailer:hover { color: map.get($screen, title); }
 .sc-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: center; margin-top: 40px; }
-.sc-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(140px, 13vw, 190px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 12px; padding: 20px 2px 24px; scrollbar-color: var(--accent) transparent; scroll-behavior: smooth; margin-top: 8px; }
+// "Pick one for me": an icon button beside the source filters.
+.sc-bar__r { display: flex; align-items: center; gap: 24px; }
+.w-root .sc-pick { flex: none; background: var(--accent); border-color: var(--accent); color: #0b0a09; }
+.w-root .sc-pick:hover { background: map.get($screen, title); border-color: map.get($screen, title); color: #0b0a09; }
+.sc-pick[aria-disabled='true'] { cursor: progress; }
+// No scrollbar: the arrows, swipe and the trackpad scroll the shelf.
+.sc-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(140px, 13vw, 190px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 12px; padding: 20px 2px 24px; scrollbar-width: none; scroll-behavior: smooth; margin-top: 8px; }
+.sc-shelf::-webkit-scrollbar { display: none; }
 .sc-shelf__item { display: contents; }
 .sc-poster { position: relative; scroll-snap-align: start; aspect-ratio: 2 / 3; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; color: #fff5e6; overflow: hidden; transition: transform .5s var(--ease), box-shadow .25s; }
 .sc-poster:hover { transform: translateY(-8px); }
