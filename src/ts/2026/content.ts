@@ -153,11 +153,6 @@ export const music = {
   shares: [['Afrobeats', 62], ['Nigerian Street Music', 9], ['Hip hop', 5], ['Pop', 4], ['Afroswing', 4], ['Everything else', 16]] as [string, number][],
   shareColors: ['#111110', '#65635D', '#95979B', '#B5B2AA', '#D9D7D0', '#ECEBE6'],
   shareNote: 'Afrobeats 62 · Nigerian Street Music 9 · Hip hop 5 · Pop 4 · Afroswing 4 · everything else 16',
-  compareText: { label: 'Top five artists, side by side', heading: 'Both apps agree on the top two.', body: ['After that they drift. Seyi Vibez only shows up on Spotify, Ayra Starr only on YouTube Music, and the top songs don’t match at all.'], tldrHides: 'body' } as TextBlock,
-  compareCaption: 'Top five artists on each platform',
-  compareHead: ['Artist', 'Spotify', 'YouTube Music'],
-  /** [artist, Spotify rank, YouTube Music rank]; 0 means not in that top five. */
-  compare: [['Asake', 1, 1], ['BNXN', 2, 2], ['Seyi Vibez', 3, 0], ['Omah Lay', 4, 3], ['Victony', 5, 4], ['Ayra Starr', 0, 5]] as [string, number, number][],
   albumsLabel: 'Top albums on Spotify',
   albumColors: [['#FF6A2A', '#22090C'], ['#F7E6DA', '#22090C'], ['#4A1219', '#F7E6DA'], ['#C98B74', '#22090C'], ['#FFB8C8', '#22090C']] as [string, string][],
   albumsCaption: 'Hover or tap a sleeve to pull the record out.',

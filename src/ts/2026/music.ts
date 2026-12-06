@@ -1,7 +1,7 @@
 // 01 · Music: listening time (Minutes / Hours / Days) beside the 100-square Asake grid, the
 // turntable panel (platform, list, an unnumbered list that swaps the record's art, drag-to-scrub,
 // platform-matched links and a 30-second preview player), the genre ladder and share bar,
-// the comparison table and the album sleeves.
+// and the album sleeves.
 //
 // Artwork (Apple covers, Wikimedia Commons artist photos) is downloaded into
 // src/assets/2026/music by scripts/fetch-2026-media.mjs and read through media.ts, so the
@@ -223,17 +223,6 @@ export function markup(): string {
     `<button class="mu-seg" type="button"${pressed(i === 0)} aria-label="${esc(`${name}, ${pct}%`)}" data-act="genre" data-arg="${i}" style="flex: ${pct} 1 0px; background: ${music.shareColors[i]}"></button>`).join('')}</div>
         <p class="t-label mu-share__note">${esc(music.shareNote)}</p>
       </div>
-    </div>
-
-    ${textBlock(music.compareText)}
-    <div class="g12">
-      <table class="mu-cmp w-rv">
-        <caption class="sr-only">${esc(music.compareCaption)}</caption>
-        <thead><tr>${music.compareHead.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>${music.compare.map(([name, sp, yt]) => `
-          <tr><th scope="row">${esc(name)}</th><td><span class="mu-rk" data-top="${sp > 0 && sp <= 2}" data-none="${!sp}">${sp || '—'}</span></td><td><span class="mu-rk" data-top="${yt > 0 && yt <= 2}" data-none="${!yt}">${yt || '—'}</span></td></tr>`).join('')}
-        </tbody>
-      </table>
     </div>
 
     ${SHOW_SLEEVES ? `<figure class="cs-fig">

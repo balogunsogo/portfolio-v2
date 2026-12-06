@@ -121,17 +121,6 @@
 .mu-bar:hover .mu-seg { opacity: .45; }
 .mu-bar .mu-seg:hover, .mu-bar .mu-seg:focus-visible, .mu-seg[aria-pressed='true'] { opacity: 1; }
 
-// Comparison table.
-.mu-cmp { grid-column: 1 / span 8; width: 100%; border-collapse: collapse; }
-.mu-cmp th, .mu-cmp td { text-align: left; font-weight: 400; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.mu-cmp thead th { color: var(--muted); padding-top: 0; }
-.mu-cmp tbody th { font-weight: 500; font-size: 1.5rem; letter-spacing: -.015em; }
-.mu-cmp tbody tr { transition: background .2s; }
-.mu-cmp tbody tr:hover { background: var(--panel); }
-.mu-rk { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line2); font-variant-numeric: tabular-nums; }
-.mu-rk[data-top='true'] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
-.mu-rk[data-none='true'] { color: var(--faint); border-style: dashed; }
-
 // Album sleeves: the record slides out from behind, then settles centred on its sleeve.
 .mu-sleeves { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); padding-right: 7%; }
 .mu-sleeves li { position: relative; }
