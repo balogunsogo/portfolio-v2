@@ -1,7 +1,7 @@
 // 00 · Opening: the hero year with its record, the Lagos clock and the chapter index.
-// From 1024px the chapter list scrolls past a fixed panel: the Lagos clock until a heading
-// reaches the middle of the screen, then that chapter's collage (a chapter with two scenes
-// swaps halfway through its stretch), and the clock again once the last one has passed.
+// From 1024px the chapter list scrolls past a fixed panel: empty until a heading reaches the
+// middle of the screen, then that chapter's collage (a chapter with two scenes swaps halfway
+// through its stretch), and empty again once the last one has passed.
 // Keyboard focus scrolls a row to the middle, so it shows the same way; hover only darkens
 // the row. Below 1024px the panel is hidden and the rows are plain links.
 
@@ -108,12 +108,7 @@ function tiles(preview: Preview, scene: number): string {
 }
 
 function aside(state: State): string {
-  if (state.active < 0) {
-    return `<div class="op-clock op-fade">
-        <p class="t-label">${esc(opening.clockLabel)}</p>
-        <p class="op-time" data-lagos-time></p>
-      </div>`;
-  }
+  if (state.active < 0) return '';
   const p = opening.previews[state.active];
   return `<div class="op-fade">
         <div class="op-stage">${tiles(p, state.scene)}</div>
@@ -152,7 +147,6 @@ export function init(root: HTMLElement): void {
   const draw = (): void => {
     render(region(root, 'aside'), aside(state));
     rows.forEach((row) => { row.dataset.on = String(Number(row.dataset.opRow) === state.active); });
-    document.dispatchEvent(new CustomEvent('w26:clock'));
   };
   const preload = (i: number): void => {
     const p = opening.previews[i];

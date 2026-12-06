@@ -26,8 +26,6 @@
 .w-root .op-list .op-row[data-on='true'] { color: var(--ink); padding-left: 12px; }
 .op-row[data-on='true'] .d { width: 12px; }
 .op-aside { grid-column: 8 / span 5; display: none; }
-.op-clock { display: flex; flex-direction: column; gap: 20px; }
-.op-time { min-height: .9em; font-weight: 500; font-size: clamp(3rem, 5vw, 5rem); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .op-cap { margin-top: 10px; }
 .op-fade { animation: op-fade .35s ease both; }
 @keyframes op-fade { from { opacity: 0; } }

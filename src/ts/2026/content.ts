@@ -718,7 +718,6 @@ export const opening = {
   discStop: 'Pause the pictures',
   discSpin: 'Play the pictures',
   listAria: 'Chapters',
-  clockLabel: `${site.place} · GMT+1`,
   previews: [
     // Layouts are clean rows on a 12 × 12 grid (even gaps, edge to edge): "top" is two tiles
     // over three, and so on. The music covers sit two over three, Film & TV is four posters
