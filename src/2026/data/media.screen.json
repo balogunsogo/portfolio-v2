@@ -4,9 +4,9 @@
   "titles": {
     "Solo Leveling": {
       "poster": "/assets/2026/screen/solo-leveling.webp",
-      "width": 286,
-      "height": 348,
-      "article": "https://en.wikipedia.org/wiki/Solo_Leveling_season_1"
+      "width": 500,
+      "height": 710,
+      "article": "https://www.justwatch.com"
     },
     "Jujutsu Kaisen": {
       "poster": "/assets/2026/screen/jujutsu-kaisen.webp",
@@ -241,197 +241,314 @@
     "Solo Leveling": {
       "imdb": "tt21209876",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": "https://www.crunchyroll.com/watch/G14U415QM/im-used-to-it"
     },
     "Jujutsu Kaisen": {
       "imdb": "tt12343534",
       "netflix": "https://www.netflix.com/title/81278456",
-      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.7f4a4aae-cf85-49e4-a5bf-dc9041ab21a2"
+      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.7f4a4aae-cf85-49e4-a5bf-dc9041ab21a2",
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": "https://www.crunchyroll.com/watch/G69XGG44R/ryomen-sukuna"
     },
     "Severance": {
       "imdb": "tt11280740",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": "https://tv.apple.com/show/umc.cmc.1srk2goyh2q2zdxcx605w8vtx",
+      "disney": null,
+      "crunchyroll": null
     },
     "Dark Matter": {
       "imdb": "tt19231492",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": "https://tv.apple.com/show/umc.cmc.4luj45vtqpmjsvb6sc2675oeg",
+      "disney": null,
+      "crunchyroll": null
     },
     "Common Side Effects": {
       "imdb": "tt28093628",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Atlanta": {
       "imdb": "tt4288182",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Wonder Man": {
       "imdb": "tt21066182",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": "https://www.disneyplus.com/browse/entity-25ee768f-06e3-491c-ad8f-876b4c87ac42",
+      "crunchyroll": null
     },
     "Agatha All Along": {
       "imdb": "tt15571732",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": "https://www.disneyplus.com/browse/entity-5e474669-a4a2-4b90-a928-5ae7f845090c",
+      "crunchyroll": null
     },
     "A Knight of the Seven Kingdoms": {
       "imdb": "tt27497448",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Daredevil: Born Again": {
       "imdb": "tt18923754",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": "https://www.disneyplus.com/browse/entity-85e7a914-c8e6-41db-95df-c740dc2cf1b7",
+      "crunchyroll": null
     },
     "The Boys": {
       "imdb": "tt1190634",
       "netflix": null,
-      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.05a4b489-b151-49b2-8ce1-a6d109e02bf9"
+      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.05a4b489-b151-49b2-8ce1-a6d109e02bf9",
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "The Gorge": {
       "imdb": "tt13654226",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": "https://tv.apple.com/movie/the-gorge/umc.cmc.26o403koqo2klixc0jtqy6tmc",
+      "disney": null,
+      "crunchyroll": null
     },
     "Mortal Kombat II": {
       "imdb": "tt17490712",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "The Wild Robot": {
       "imdb": "tt29623480",
       "netflix": null,
-      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.21ee1ac6-e382-43f4-8939-0e76f98b6664"
+      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.21ee1ac6-e382-43f4-8939-0e76f98b6664",
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Crime 101": {
       "imdb": "tt32430579",
       "netflix": null,
-      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.b1f68c99-5fbf-4c13-aaea-90fca60db187"
+      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.b1f68c99-5fbf-4c13-aaea-90fca60db187",
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Margin Call": {
       "imdb": "tt1615147",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Project Hail Mary": {
       "imdb": "tt12042730",
       "netflix": null,
-      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.414eb1af-ee27-476c-bc46-bedd48595f59"
+      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.414eb1af-ee27-476c-bc46-bedd48595f59",
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "The Gentlemen": {
       "imdb": "tt13210838",
       "netflix": "https://www.netflix.com/title/81437051",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "F1: The Movie": {
       "imdb": "tt16311594",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": "https://tv.apple.com/movie/f1-the-movie/umc.cmc.3t6dvnnr87zwd4wmvpdx5came",
+      "disney": null,
+      "crunchyroll": null
     },
     "Dune: Part Two": {
       "imdb": "tt15239678",
       "netflix": "https://www.netflix.com/title/81602836",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Star Wars: The Mandalorian and Grogu": {
       "imdb": "tt30825738",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": "https://www.disneyplus.com/browse/entity-d830ec57-499e-498c-b6b3-2b85a18a5f51",
+      "crunchyroll": null
     },
     "Marty Supreme": {
       "imdb": "tt32916440",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Obsession": {
       "imdb": "tt37287335",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "The Big Short": {
       "imdb": "tt1596363",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Wolfs": {
       "imdb": "tt14257582",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": "https://tv.apple.com/movie/wolfs/umc.cmc.c3xhu25rw4jxxxzq4oio6snu",
+      "disney": null,
+      "crunchyroll": null
     },
     "Dune": {
       "imdb": "tt1160419",
       "netflix": "https://www.netflix.com/title/81199139",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "The Summit of the Gods": {
       "imdb": "tt7014378",
       "netflix": "https://www.netflix.com/title/81439550",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Jerry Maguire": {
       "imdb": "tt0116695",
       "netflix": null,
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "The Mentalist": {
       "imdb": "tt1196946",
       "netflix": "https://www.netflix.com/title/70155590",
-      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.df50e4a1-2a2f-4886-953e-e9793658df1d"
+      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.df50e4a1-2a2f-4886-953e-e9793658df1d",
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "GOAT": {
       "imdb": "tt27613895",
       "netflix": "https://www.netflix.com/title/82710848",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Swapped": {
       "imdb": "tt29552248",
       "netflix": "https://www.netflix.com/title/81749852",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Furiosa: A Mad Max Saga": {
       "imdb": "tt12037194",
       "netflix": "https://www.netflix.com/title/81610642",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Troll 2": {
       "imdb": "tt29232158",
       "netflix": "https://www.netflix.com/title/81667085",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "War Machine": {
       "imdb": "tt15940132",
       "netflix": "https://www.netflix.com/title/81768525",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "His & Hers": {
       "imdb": "tt33035373",
       "netflix": "https://www.netflix.com/title/81662954",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Splinter Cell: Deathwatch": {
       "imdb": "tt12809802",
       "netflix": "https://www.netflix.com/title/81306317",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "Vinland Saga": {
       "imdb": "tt10233448",
       "netflix": "https://www.netflix.com/title/81249833",
-      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.80d4a3ed-21d5-4ed1-b3f4-054b29da3ec2"
+      "prime": "https://www.primevideo.com/detail/amzn1.dv.gti.80d4a3ed-21d5-4ed1-b3f4-054b29da3ec2",
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": "https://www.crunchyroll.com/watch/GVWU05X92/somewhere-not-here"
     },
     "No Country for Old Men": {
       "imdb": "tt0477348",
       "netflix": "https://www.netflix.com/title/70071613",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     },
     "The Diplomat": {
       "imdb": "tt17491088",
       "netflix": "https://www.netflix.com/title/81288983",
-      "prime": null
+      "prime": null,
+      "appletv": null,
+      "disney": null,
+      "crunchyroll": null
     }
   }
 }

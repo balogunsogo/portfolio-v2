@@ -356,6 +356,8 @@ const IMDB = {
   'Troll 2': 'tt29232158', 'War Machine': 'tt15940132', 'His & Hers': 'tt33035373', 'Splinter Cell: Deathwatch': 'tt12809802',
   'Vinland Saga': 'tt10233448', 'No Country for Old Men': 'tt0477348', 'The Diplomat': 'tt17491088',
 };
+/** Titles whose Wikipedia image crops badly on the shelf: JustWatch's poster is used instead. */
+const JW_POSTER = new Set(['Solo Leveling']);
 /** JustWatch search terms where the page's title doesn't find the right entry. */
 const JW_SEARCH = { 'F1: The Movie': 'F1', 'Star Wars: The Mandalorian and Grogu': 'The Mandalorian and Grogu', 'GOAT': 'Goat' };
 const JW_QUERY = `query S($country: Country!, $language: Language!, $first: Int!, $filter: TitleFilter) {
@@ -363,12 +365,12 @@ const JW_QUERY = `query S($country: Country!, $language: Language!, $first: Int!
     content(country: $country, language: $language) { fullPath posterUrl externalIds { imdbId } }
     offers(country: $country, platform: WEB) { monetizationType standardWebURL package { technicalName } } } } } }`;
 
-/** JustWatch's Nigerian listing for a title, matched by IMDb ID: subscription offers and poster. */
-async function justWatch(title) {
+/** JustWatch's listing for a title in a country, matched by IMDb ID: subscription offers and poster. */
+async function justWatch(title, country = 'NG') {
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch('https://apis.justwatch.com/graphql', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ query: JW_QUERY, variables: { country: 'NG', language: 'en', first: 8, filter: { searchQuery: JW_SEARCH[title] ?? title } } }),
+      body: JSON.stringify({ query: JW_QUERY, variables: { country, language: 'en', first: 8, filter: { searchQuery: JW_SEARCH[title] ?? title } } }),
     });
     if (res.ok) {
       const edges = (await res.json()).data?.popularTitles?.edges ?? [];
@@ -379,6 +381,15 @@ async function justWatch(title) {
   throw new Error(`JustWatch failed for ${title}`);
 }
 
+/** A clean Apple TV page: the show rather than its first episode, without JustWatch's tracking
+ * parameters or the US storefront, so Apple opens the visitor's own country. */
+function appleTv(url) {
+  if (!url) return null;
+  const u = new URL(url);
+  const show = u.searchParams.get('showId');
+  return show ? `https://tv.apple.com/show/${show}` : `https://tv.apple.com${u.pathname.replace(/^\/us\//, '/')}`;
+}
+
 async function screen() {
   const dir = assetDir('screen');
   const lead = await leadImages([...new Set(Object.values(TITLES).flat())], 'any');
@@ -387,19 +398,27 @@ async function screen() {
   for (const [title, articles] of Object.entries(TITLES)) {
     const jw = await justWatch(title);
     await wait(600);
+    // JustWatch tracks only Netflix, Prime Video and Crunchyroll in Nigeria, so Apple TV and
+    // Disney+ come from the US listing: their official title pages.
+    const us = await justWatch(title, 'US');
+    await wait(600);
     if (!jw) console.warn(`No JustWatch match for ${title} (${IMDB[title]})`);
-    const offer = (pkg) => jw?.offers.find((o) => o.monetizationType === 'FLATRATE' && o.package.technicalName === pkg)?.standardWebURL ?? null;
-    const prime = offer('amazonprimevideo');
+    const offer = (node, pkg) => node?.offers.find((o) => o.monetizationType === 'FLATRATE' && o.package.technicalName === pkg)?.standardWebURL ?? null;
+    const prime = offer(jw, 'amazonprimevideo');
+    const appletv = offer(us, 'appletvplus');
     watch[title] = {
       imdb: IMDB[title],
-      netflix: offer('netflix'),
+      netflix: offer(jw, 'netflix'),
       // The app link redirects; the www form opens the same title page directly.
       prime: prime ? prime.replace(/^https:\/\/app\.primevideo\.com\/detail\?gti=/, 'https://www.primevideo.com/detail/') : null,
+      appletv: appleTv(appletv),
+      disney: offer(us, 'disneyplus'),
+      crunchyroll: offer(jw, 'crunchyroll'),
     };
 
     // A poster is portrait; anything wider is a logo or a title card. JustWatch's poster
     // stands in where Wikipedia only has a logo.
-    const hit = articles.map((a) => lead[a]).find((l) => l && l.height >= l.width * 1.2);
+    const hit = JW_POSTER.has(title) ? null : articles.map((a) => lead[a]).find((l) => l && l.height >= l.width * 1.2);
     const source = hit ? { url: hit.url, width: hit.width, height: hit.height, page: hit.article }
       : jw?.content.posterUrl ? { url: `https://images.justwatch.com${jw.content.posterUrl.replace('{profile}', 's592').replace('{format}', 'jpg')}`, width: 592, height: 845, page: `https://www.justwatch.com${jw.content.fullPath}` }
       : null;
@@ -422,8 +441,8 @@ async function screen() {
   const file = join(root, 'src/2026/data/media.screen.json');
   writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);
   const missing = Object.entries(titles).filter(([, v]) => !v).map(([k]) => k);
-  const elsewhere = Object.entries(watch).filter(([, w]) => !w.netflix && !w.prime).map(([k]) => k);
-  console.log(`Wrote ${file}: ${Object.keys(titles).length - missing.length}/${Object.keys(titles).length} posters (none for: ${missing.join(', ') || '—'}); on neither Netflix nor Prime: ${elsewhere.join(', ') || '—'}.`);
+  const elsewhere = Object.entries(watch).filter(([, w]) => !w.netflix && !w.prime && !w.appletv && !w.disney && !w.crunchyroll).map(([k]) => k);
+  console.log(`Wrote ${file}: ${Object.keys(titles).length - missing.length}/${Object.keys(titles).length} posters (none for: ${missing.join(', ') || '—'}); IMDb only: ${elsewhere.join(', ') || '—'}.`);
 }
 
 /** A title without "(feat. …)", "- from …" or other trailing qualifiers, for matching. */

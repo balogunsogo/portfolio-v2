@@ -16,8 +16,12 @@ export interface MusicMedia {
   liked?: { title: string; artist: string; album: string; artwork: string; large?: string }[];
 }
 export interface Poster { poster: string; width: number; height: number; article: string }
-/** Where a title streams in Nigeria (JustWatch), and its IMDb ID. */
-export interface Watch { imdb: string; netflix: string | null; prime: string | null }
+/** Where a title streams (JustWatch: Netflix, Prime Video and Crunchyroll for Nigeria, Apple TV
+ * and Disney+ from the US listing), and its IMDb ID. */
+export interface Watch {
+  imdb: string; netflix: string | null; prime: string | null;
+  appletv?: string | null; disney?: string | null; crunchyroll?: string | null;
+}
 export interface ScreenMedia { titles: Record<string, Poster | null>; watch?: Record<string, Watch> }
 export interface Media { music: MusicMedia | null; screen: ScreenMedia | null }
 

@@ -41,13 +41,16 @@ function shelf(s: State): string {
   return shown(s).map((t) => `<li class="sc-shelf__item"><button class="sc-poster" type="button" data-tag="${t.tag}" data-art="${!!posterFor(t.title)}"${pressed(t.title === s.sel)} aria-haspopup="dialog" data-act="poster" data-arg="${esc(t.title)}">${posterImg(t.title, true)}<b>${esc(t.title)}</b><span class="sc-g">${esc(screen.genreShort[t.tag])}</span></button></li>`).join('');
 }
 
-/** Netflix and Prime Video where the title streams in Nigeria; IMDb when it's on neither. */
+/** Each service the title streams on; IMDb when it's on none of them. */
 function watchLinks(t: Title): string {
   const w = watchFor(t.title);
   const netflix = w?.netflix ?? (t.nf ? `https://www.netflix.com/search?q=${encodeURIComponent(t.title)}` : null);
   const links: [string, string][] = [];
   if (netflix) links.push([screen.watchNetflix, netflix]);
   if (w?.prime) links.push([screen.watchPrime, w.prime]);
+  if (w?.appletv) links.push([screen.watchAppleTv, w.appletv]);
+  if (w?.disney) links.push([screen.watchDisney, w.disney]);
+  if (w?.crunchyroll) links.push([screen.watchCrunchyroll, w.crunchyroll]);
   const streaming = links.length > 0;
   if (!streaming && w?.imdb) links.push([screen.watchImdb, `https://www.imdb.com/title/${w.imdb}/`]);
   const a = links.map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}${ICON.out}</a>`).join('');
