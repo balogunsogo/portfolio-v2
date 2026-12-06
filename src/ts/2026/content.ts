@@ -769,7 +769,7 @@ export const opening = {
       scenes: [{ cap: 'Work and school', tiles: [
         T('1/9', '1/7', 'text', 'September', 'Intermediate Software Engineer', I, W, true),
         T('9/13', '1/7', 'text', 'May', 'Back to school', '#C6F432', I),
-        T('1/13', '7/13', 'text', 'November', 'Cybersecurity certificate', '#ECEBE6', I)] }] },
+        T('1/13', '7/13', 'text', 'November', 'Google AI and Cybersecurity certificates', '#ECEBE6', I)] }] },
     { id: 'writing', title: 'Writing', bg: '#F6F3EB', fg: '#111110', dot: '#B5B2AA', v: String(essayCount), l: 'essays in November, on design, engineering and what I built.',
       scenes: [{ cap: `${numberWord(essayCount)} essays`, tiles: (() => {
         const look: [string, string, string, string, boolean][] = [
