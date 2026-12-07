@@ -1,0 +1,71 @@
+// 00 · Opening. The record in the year is a decoration exception (CLAUDE.md, "2026 experience").
+
+@use 'tokens' as *;
+
+.op { padding-top: 180px; }
+.op-year { display: flex; align-items: center; font-weight: 500; font-size: clamp(7rem, 27vw, 26rem); line-height: .8; letter-spacing: -.06em; margin-left: -.04em; user-select: none; }
+.op-digit { display: inline-block; animation: op-in 1.1s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes op-in { from { opacity: 0; transform: translateY(30%); } }
+// The year's 0: a zero-shaped window of media (see opening.ts). One digit wide (.622em, less
+// the line's letter-spacing) and one line box tall, so it sits exactly where the 0 would.
+.op-disc { position: relative; display: block; flex: none; width: .622em; height: .8em; margin-right: -.06em; color: var(--ink); animation: op-in 1.1s var(--ease) both; animation-delay: 180ms; }
+.op-win { display: block; width: 100%; height: 100%; overflow: visible; }
+.op-win text { font-family: inherit; font-weight: inherit; letter-spacing: 0; fill: currentColor; }
+.op-win__img { opacity: 0; transition: opacity .4s ease; }
+.op-win__img[data-on='true'] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .op-digit, .op-disc { animation: none !important; } .op-win__img { transition: none; } }
+.op-sub { max-width: 22ch; margin-top: 12px; }
+
+.op-index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 120px; align-items: start; }
+.op-list { grid-column: 1 / span 6; display: flex; flex-direction: column; }
+.op-row { display: block; padding: 10px 0; font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); transition: color .2s ease, padding .4s var(--ease); }
+// The active chapter (scroll or keyboard) is lit; the others step back. Hover only darkens.
+.op-list:has(.op-row[data-on='true']) .op-row { color: #c8c6c0; }
+.w-root .op-list .op-row:hover, .op-list .op-row:focus-visible { color: var(--ink); }
+.w-root .op-list .op-row[data-on='true'] { color: var(--ink); padding-left: 12px; }
+.op-aside { grid-column: 8 / span 5; display: none; }
+.op-cap { margin-top: 10px; }
+.op-fade { animation: op-fade .35s ease both; }
+@keyframes op-fade { from { opacity: 0; } }
+@media (min-width: $bp-desktop) {
+  // Each chapter gets a stretch of scrolling: from its heading down to the next one. The
+  // panel is a screen-tall sticky box with its content centred on the middle line, where a
+  // heading becomes active.
+  // The panel's box reaches half a screen above and below the list, so its centre is on the
+  // middle line from the first heading's arrival to the last one's exit. It holds nothing
+  // clickable and never blocks the hero above or the chapter below.
+  .op-list > li { min-height: max(38vh, 240px); }
+  .op-aside { display: block; align-self: stretch; margin-block: -50vh; pointer-events: none; }
+  .op-aside__in { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+}
+@media (max-width: #{$bp-desktop - 1px}) {
+  .op { padding-top: 120px; }
+  .op-index { margin-top: 72px; }
+  .op-list { grid-column: 1 / -1; }
+}
+
+// The collage: a 12 × 12 grid with even gaps, every tile edge to edge on a row. Nothing moves.
+.op-stage { position: relative; aspect-ratio: 4 / 3; }
+.op-stage > * { position: absolute; inset: 0; }
+.op-col { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(12, minmax(0, 1fr)); gap: 10px; }
+.op-tile { position: relative; min-width: 0; min-height: 0; }
+.op-tile__in { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background: var(--tb); color: var(--tf); }
+.op-tile small { font-size: .75rem; line-height: 1.2; opacity: .85; }
+.op-tile__k { display: flex; align-items: center; gap: 8px; }
+.op-tile__av { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.op-tile[data-big='true'] .op-tile__av { width: 40px; height: 40px; }
+.op-tile b { font-weight: 500; font-size: clamp(.95rem, 1.25vw, 1.3rem); line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.op-tile[data-big='true'] b { font-size: clamp(1.4rem, 2.2vw, 2.25rem); letter-spacing: -.03em; }
+.op-tile[data-kind='clip'] .op-tile__in { background: #15140f; color: #f3f2ee; }
+.op-tile[data-kind='clip'] .op-tile__in::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .04) 0 10px, transparent 10px 20px); }
+.op-tile[data-kind='clip'] .op-tile__in::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; z-index: 3; background: var(--tb); }
+.op-tile[data-kind='clip'] .op-tile__in > * { position: relative; }
+// Real artwork, posters and stills: the picture fills the tile under a scrim that keeps the
+// label and title readable. A picture-only tile has no scrim.
+.op-tile__in[data-art='true'] { color: #fff; padding: 12px; }
+.op-tile__in[data-art='true'] > * { position: relative; z-index: 2; }
+.op-tile__in[data-art='true'] > .op-tile__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+// .op-tile in front: it must beat the clip tiles' striped placeholder, which shares ::before.
+.op-tile .op-tile__in[data-art='true']::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0, 0, 0, .5), rgba(0, 0, 0, .08) 34%, rgba(0, 0, 0, .08) 50%, rgba(0, 0, 0, .68)); }
+.op-tile[data-kind='media'] .op-tile__in[data-art='true']::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .op-fade { animation: none; } }

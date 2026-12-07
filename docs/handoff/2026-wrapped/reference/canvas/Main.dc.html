@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2026, in retrospect — Balogun Oluwasogo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0;background:#FAFAF8}
+</style>
+</helmet>
+<div class="w-root {{ rootCls }}" id="top" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8; min-height: 100vh">
+  <header class="tb" data-hidden="{{ barHidden }}">
+    <a class="tb__name" href="#top">Balogun Oluwasogo</a>
+    <div class="tb__right" role="group" aria-label="Reading mode">
+      <button class="tb__opt" type="button" aria-pressed="{{ isFull }}" onClick="{{ toFull }}">Full story</button>
+      <button class="tb__opt" type="button" aria-pressed="{{ isTldr }}" onClick="{{ toTldr }}">TL;DR</button>
+      <span class="tb__year">2026</span>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <div class="rail__marks" aria-hidden="true">
+      <sc-for list="{{ chapters }}" as="c" hint-placeholder-count="10">
+        <span class="rail__mark" data-on="{{ c.on }}"></span>
+      </sc-for>
+    </div>
+    <ol class="rail__panel">
+      <sc-for list="{{ chapters }}" as="c" hint-placeholder-count="10">
+        <li><a class="rail__link" href="{{ c.href }}" aria-current="{{ c.on }}"><span>{{ c.label }}</span><span class="rail__mark"></span></a></li>
+      </sc-for>
+    </ol>
+  </nav>
+
+  <main>
+    <dc-import name="Opening" hint-size="100%,1700px"></dc-import>
+    <dc-import name="Music" hint-size="100%,5750px"></dc-import>
+    <dc-import name="Watching" hint-size="100%,3850px"></dc-import>
+    <dc-import name="Screen" hint-size="100%,2550px"></dc-import>
+    <dc-import name="Fitness" hint-size="100%,3750px"></dc-import>
+    <dc-import name="Built" hint-size="100%,3450px"></dc-import>
+    <dc-import name="Work" hint-size="100%,2450px"></dc-import>
+    <dc-import name="Writing" hint-size="100%,1600px"></dc-import>
+    <dc-import name="RabbitHoles" hint-size="100%,1800px"></dc-import>
+    <dc-import name="Closing" hint-size="100%,2800px"></dc-import>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.ids = ['opening', 'music', 'watching', 'screen', 'fitness', 'built', 'work', 'writing', 'rabbit-holes', 'closing'];
+    this.lastY = window.scrollY;
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => {
+        this.raf = null;
+        const y = window.scrollY;
+        const line = window.innerHeight * 0.4;
+        let cur = 0;
+        this.ids.forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= line) cur = i;
+        });
+        const hidden = y > 240 && y > this.lastY + 4 ? true : (y < this.lastY - 4 || y <= 240 ? false : !!(this.state && this.state.hidden));
+        this.lastY = y;
+        const s = this.state || {};
+        if (s.cur !== cur || s.hidden !== hidden) this.setState({ cur, hidden });
+      });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  renderVals() {
+    const s = this.state || {};
+    const labels = ['Opening', 'Music', 'YouTube', 'Film & TV', 'Fitness & sports', 'Things I built', 'Work & learning', 'Writing', 'Rabbit holes', 'Recap'];
+    const ids = ['opening', 'music', 'watching', 'screen', 'fitness', 'built', 'work', 'writing', 'rabbit-holes', 'closing'];
+    const tldr = !!s.tldr;
+    return {
+      rootCls: tldr ? 'is-tldr' : '',
+      isTldr: tldr,
+      isFull: !tldr,
+      toFull: () => this.setState({ tldr: false }),
+      toTldr: () => this.setState({ tldr: true }),
+      barHidden: !!s.hidden,
+      chapters: labels.map((label, i) => ({ label, href: '#' + ids[i], on: (s.cur || 0) === i }))
+    };
+  }
+}
+</script>
+</body>
+</html>

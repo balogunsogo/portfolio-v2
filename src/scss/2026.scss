@@ -1,0 +1,18 @@
+// "2026, in retrospect" (src/2026/index.html, served at 2026.balogunoluwasogo.com).
+// A self-contained stylesheet: the page loads this file only, not main.css. It shares the
+// site's font face and tokens; its scoped design-rule exceptions are listed in CLAUDE.md
+// under "2026 experience".
+
+@use 'fonts';
+@use '2026/base';
+@use '2026/shell';
+@use '2026/opening';
+@use '2026/music';
+@use '2026/watching';
+@use '2026/screen';
+@use '2026/fitness';
+@use '2026/built';
+@use '2026/work';
+@use '2026/writing';
+@use '2026/rabbit-holes';
+@use '2026/closing';

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>05 Things I built — 2026, in retrospect</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0}
+</style>
+</helmet>
+<section id="built" class="w-root cs bu" aria-labelledby="built-title" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8">
+  <div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker">
+        
+        <button class="copy-btn" type="button" onClick="{{ copy }}"><span aria-live="polite">{{ copyLabel }}</span></button>
+      </div>
+      <h2 class="t-display" id="built-title">Things I built</h2>
+      <p class="t-sub">Products, experiments and client work. Not all of it started this year. All of it got worked on.</p>
+    </div>
+    <dl class="cs-meta">
+      <div><dt>Products</dt><dd>JobTrackr, Dojang</dd></div>
+      <div><dt>Experiments</dt><dd>Artifacts, Morrow Studio, Now Playing</dd></div>
+      <div><dt>Client &amp; portfolio</dt><dd>Four</dd></div>
+      <div><dt>Browse</dt><dd>Pick one, or use ← →</dd></div>
+    </dl>
+  </div>
+
+  <div class="cs-body">
+    <div class="bu-layout" onKeyDown="{{ keys }}">
+      <nav class="bu-index" aria-label="Projects">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+          <div class="bu-group">
+            <h3>{{ g.label }}</h3>
+            <ul>
+              <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+                <li><button type="button" aria-pressed="{{ it.on }}" onClick="{{ it.pick }}" style="grid-template-columns: minmax(0, 1fr)"><span>{{ it.name }}</span></button></li>
+              </sc-for>
+            </ul>
+          </div>
+        </sc-for>
+      </nav>
+
+      <article class="bu-ex w-swap" style="animation-name: {{ anim }}" aria-live="polite" aria-labelledby="bu-ex-title">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <p class="t-label">{{ ex.group }}</p>
+          <h3 class="bu-ex__t" id="bu-ex-title">{{ ex.name }}</h3>
+          <p class="t-sub" style="max-width: 26ch">{{ ex.why }}</p>
+        </div>
+        <dl class="bu-ex__meta">
+          <sc-for list="{{ ex.meta }}" as="m" hint-placeholder-count="3">
+            <div><dt class="k">{{ m.k }}</dt><dd style="margin: 0">{{ m.v }}</dd></div>
+          </sc-for>
+        </dl>
+
+        <div class="bu-media"><p><b>{{ ex.media }}</b>Placeholder. Real footage goes here.</p></div>
+
+
+
+
+        <sc-if value="{{ ex.hasLinks }}" hint-placeholder-val="{{ true }}">
+          <div class="bu-links">
+            <sc-for list="{{ ex.links }}" as="l" hint-placeholder-count="1">
+              <a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.label }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div class="bu-nav">
+          <button type="button" onClick="{{ prev }}"><small>Previous</small><b>← {{ prevName }}</b></button>
+          <button type="button" onClick="{{ next }}"><small>Next</small><b>{{ nextName }} →</b></button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#work" style="--c: #111110"><span class="cs-foot__dot" aria-hidden="true"></span>Work &amp; learning</a>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3450}}'>
+class Component extends DCLogic {
+  copyLink(id) {
+    const url = location.href.split('#')[0] + '#' + id;
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); };
+    try { navigator.clipboard.writeText(url).then(done, done); } catch (e) { done(); }
+  }
+  componentWillUnmount() { clearTimeout(this.ct); }
+  renderVals() {
+    const s = this.state || {};
+    const idx = s.idx || 0;
+    const n = s.n || 0;
+    const site = 'https://www.balogunoluwasogo.com';
+    const ext = (label, href) => ({ label, href, target: '_blank' });
+    const inn = (label, href) => ({ label, href, target: '_self' });
+    const X = [
+      { key: 'jobtrackr', group: 'Products', name: 'JobTrackr',
+        why: 'A job application tracker. I designed it, built it, and this year learned what it takes to run it.',
+        meta: [{ k: 'Role', v: 'Product design and full-stack engineering' }, { k: 'Stack', v: 'Next.js, NestJS, Supabase, Drizzle' }, { k: 'Status', v: 'Live, in beta' }],
+        media: 'JobTrackr · import wizard and URL extraction',
+        points: ['An import wizard for CSV and XLSX, shipped Oct 1', 'Batch actions, attachments, pagination preferences', 'The first rollout of extraction didn’t hold up. I rolled it back and shipped it properly later.', 'Moved to jobtrackr.site on Oct 19'],
+        links: [ext('jobtrackr.site', 'https://jobtrackr.site'), ext('Case study', site + '/work/jobtrackr'), inn('The write-up', '#writing')] },
+      { key: 'dojang', group: 'Products', name: 'Dojang',
+        why: 'I’ve practised Taekwondo since 2015. This year I tried making it playable in a browser.',
+        meta: [{ k: 'Kind', v: '3D fighting game' }, { k: 'Stack', v: 'React, Three.js, TypeScript' }, { k: 'Started as', v: 'A way to use expiring Claude credits' }],
+        media: 'Dojang · gameplay footage',
+        points: ['First playable build, then fighters with faces', 'Mobile radial input, plus keyboard and gamepad', 'Invite-based online PvP, tested with a colleague', 'Knockdowns and KO falls', 'Deterministic simulation, performance-aware rendering, tests'],
+        links: [ext('Play Dojang', 'https://dojang.balogunoluwasogo.com'), ext('GitHub', 'https://github.com/balogunsogo/dojang'), ext('The essay', site + '/writing/making-a-fighting-game-feel-right-in-the-browser')] },
+      { key: 'artifacts', group: 'Experiments & studies', name: 'Artifacts',
+        why: 'A lab for motion and UI ideas. Small studies I can pull into real work later.',
+        meta: [{ k: 'Kind', v: 'Interaction archive' }, { k: 'Stack', v: 'Next.js, TypeScript, SCSS, GSAP' }, { k: 'Count', v: '10 studies, as of Nov 11' }],
+        media: 'Artifacts · a few studies, running',
+        points: ['Scroll, hover, touch and 3D-inspired transforms', 'Keyboard focus and reduced motion handled in each one'],
+        links: [ext('Case study', site + '/work/artifacts')] },
+      { key: 'morrow', group: 'Experiments & studies', name: 'Morrow Studio',
+        why: 'An editorial studio site I built to learn structured content with Sanity.',
+        meta: [{ k: 'Kind', v: 'Editorial site and CMS' }, { k: 'Stack', v: 'Next.js, Sanity' }, { k: 'Content', v: '10 case studies' }],
+        media: 'Morrow Studio · editorial layouts and live preview',
+        points: ['Reusable components, structured content and live previews', '58 tests, 132 responsive checks, 12 accessibility scans, my own count as of Nov 11'],
+        links: [ext('Case study', site + '/work/morrow-studio')] },
+      { key: 'nowplaying', group: 'Experiments & studies', name: 'Spotify Now Playing',
+        why: 'What I’m listening to, live, with no framework. Separate from the numbers in chapter 01.',
+        meta: [{ k: 'Kind', v: 'Live widget' }, { k: 'Stack', v: 'JavaScript, Node, Vercel' }, { k: 'Data', v: 'Spotify API' }],
+        media: 'Now Playing · live demo',
+        points: ['Live artwork, an equalizer, previous and recent tracks', 'Ambient artwork background and a Lagos clock', 'Polling that pauses when the tab isn’t visible', 'Paused and offline states, accessible overlays, reduced motion'],
+        links: [ext('Case study', site + '/work/now-playing'), inn('Back to the music', '#music')] },
+      { key: 'portfolio', group: 'Client & portfolio', name: 'balogunoluwasogo.com',
+        why: 'The portfolio, rebuilt around how I work: between design and engineering.',
+        meta: [{ k: 'Kind', v: 'Personal site' }, { k: 'Headline', v: 'Design Engineer' }, { k: 'New this year', v: 'Case studies, Writing' }],
+        media: 'Portfolio · TL;DR toggles and article media',
+        points: ['TL;DR toggles on case studies (this page borrows the idea)', 'Interactive media inside articles', 'An AXA Mansard case study'],
+        links: [ext('Visit', site)] },
+      { key: 'acetrail', group: 'Client & portfolio', name: 'Ace Trail Tutors',
+        why: 'Responsive education experiences, from design through implementation.',
+        meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Scope', v: 'Design to build' }, { k: 'Year', v: 'Not all 2026' }],
+        media: 'Ace Trail Tutors · case study assets',
+        points: ['Design-to-implementation work on responsive education pages'],
+        links: [ext('Case study', site + '/work/acetrail')] },
+      { key: 'triangle', group: 'Client & portfolio', name: 'Triangle',
+        why: 'A polished Webflow implementation.',
+        meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Stack', v: 'Webflow' }, { k: 'Year', v: 'Not all 2026' }],
+        media: 'Triangle · case study assets',
+        points: ['From design to a polished Webflow build'], links: [] },
+      { key: 'atik', group: 'Client & portfolio', name: 'All That Is Kim',
+        why: 'Design and landing-page implementation.',
+        meta: [{ k: 'Kind', v: 'Client work' }, { k: 'Scope', v: 'Design and build' }, { k: 'Year', v: 'Not all 2026' }],
+        media: 'All That Is Kim · case study assets',
+        points: ['Designed it, then built the landing page'], links: [] }
+    ];
+    const total = X.length;
+    const go = (i) => this.setState({ idx: (i + total) % total, n: n + 1, step: 0 });
+    const ex = X[idx];
+    const G = ['Products', 'Experiments & studies', 'Client & portfolio'];
+    const step = s.step || 0;
+    const sad = !!s.sad;
+    const S = sad
+      ? [['01', 'Paste a job link'], ['02', 'Nothing usable comes back'], ['Fallback', 'Fill it in by hand, nothing lost']]
+      : [['01', 'Paste a job link'], ['02', 'Suggested fields appear'], ['03', 'Edit what’s wrong, then save']];
+    const belt = s.belt || 0;
+    const BC = ['#FFFFFF', '#C7321F', '#111110'];
+    return {
+      copy: () => this.copyLink('built'),
+      copyLabel: s.copied ? 'Link copied' : 'Copy link',
+      anim: n % 2 ? 'w-in-a' : 'w-in-b',
+      keys: (e) => { if (e.target && e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); } },
+      groups: G.map((g) => ({
+        label: g === 'Client & portfolio' ? 'Client & portfolio · not all from 2026' : g,
+        items: X.map((x, i) => ({ x, i })).filter((o) => o.x.group === g).map((o) => ({ n: '0' + (o.i + 1), name: o.x.name, on: o.i === idx, pick: () => go(o.i) }))
+      })),
+      ex: { n: '0' + (idx + 1), group: ex.group, name: ex.name, why: ex.why, meta: ex.meta, media: ex.media, points: ex.points, links: ex.links, hasLinks: ex.links.length > 0, isJobtrackr: ex.key === 'jobtrackr', isDojang: ex.key === 'dojang' },
+      stepNum: step + 1,
+      steps: S.map((x, i) => ({ k: x[0], t: x[1], on: i <= step, alt: sad && i === 2 })),
+      stepBtn: step < 2 ? 'Next step' : 'Start over',
+      nextStep: () => this.setState({ step: step < 2 ? step + 1 : 0 }),
+      happy: !sad, sad,
+      toHappy: () => this.setState({ sad: false, step: 0 }),
+      toSad: () => this.setState({ sad: true, step: 0 }),
+      belts: ['White belt', 'Red belt', 'Black belt'].map((label, i) => ({ label, on: i === belt, pick: () => this.setState({ belt: i }) })),
+      beltColor: BC[belt],
+      prev: () => go(idx - 1), next: () => go(idx + 1),
+      prevName: X[(idx - 1 + total) % total].name,
+      nextName: X[(idx + 1) % total].name
+    };
+  }
+}
+</script>
+</body>
+</html>

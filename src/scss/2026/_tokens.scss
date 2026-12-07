@@ -1,0 +1,42 @@
+// "2026, in retrospect" tokens. The page reuses the site's ground, ink and muted; each
+// chapter's panel palette is a documented exception to the colour rule, scoped to src/2026
+// (CLAUDE.md, "2026 experience"). Values come from
+// docs/handoff/2026-wrapped/reference/wrapped.reference.css.
+
+@use '../tokens' as site;
+
+$ground: site.$color-ground;
+$ink: site.$color-ink;
+$muted: site.$color-muted;
+$faint: #95979b;
+$line: #e9e9e8;
+$line2: #ebeae5;
+$panel: #f3f2ee;
+$panel2: #ecebe6;
+$font: site.$font-sans;
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$ease2: cubic-bezier(0.2, 0, 0, 1);
+$pad: 64px;
+$pad-mobile: 20px;
+$gap: 24px;
+$gap-mobile: 16px;
+$bp-desktop: site.$bp-desktop;
+
+// The top bar's difference-blend colours, shared with the case studies' sticky name.
+$bar: site.$color-ink-difference;
+$bar-muted: site.$color-muted-difference;
+
+// Chapter palettes. panel / fg are the figure panels; the rest tune text and controls on them.
+$music: (panel: #22090c, fg: #f7e6da, accent: #ff6a2a, tab-on: #f7e6da, tab-off: #b48e80, btn-h: #f7e6da, btn-hc: #22090c, muted: #c9aa9c, deck: #160709);
+$watching: (panel: #1531f5, fg: #ffffff, accent: #ffd43b, tab-on: #ffffff, tab-off: #aeb8ff, btn-h: #ffffff, btn-hc: #1531f5, muted: #d2d9ff, screen: #0a1ca8);
+$screen: (panel: #0c0a09, fg: #f4ede1, accent: #f6c44a, tab-on: #f4ede1, tab-off: #8f877a, btn-h: #f6c44a, btn-hc: #0c0a09, muted: #aba396, title: #fff3d6, pale: #f6dfa4);
+// slow: the slow end of the run route's pace colour (accent is the fast end).
+$fitness: (panel: #ecebe6, fg: #111110, accent: #d23a22, slow: #eeae45, muted: #65635d, dark: #141412, dark-fg: #f3f2ee);
+$built: (panel: #ecebe6, muted: #65635d);
+$writing: (panel: #f6f3eb, muted: #65635d);
+$rabbit: (panel: #0b0f20, fg: #e9ecff, accent: #a9b8ff, btn-h: #e9ecff, btn-hc: #0b0f20, muted: #9ca4cb, dim: #6c7398, dot: #3a4166, text: #c9ceea, miss: #ff9b8a);
+$recap: (highlight: #ff6a2a, posted: #cfcbc0);
+
+// The record in the Opening year and the sleeves' label colour.
+$record-label: #ff6a2a;

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>06 Work &amp; learning — 2026, in retrospect</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0}
+</style>
+</helmet>
+<section id="work" class="w-root cs wo" aria-labelledby="work-title" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8">
+  <div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker">
+        
+        <button class="copy-btn" type="button" onClick="{{ copy }}"><span aria-live="polite">{{ copyLabel }}</span></button>
+      </div>
+      <h2 class="t-display" id="work-title">Work &amp; learning</h2>
+      <p class="t-sub">I got promoted, kept working on systems people actually depend on, and went back to school.</p>
+    </div>
+    <dl class="cs-meta">
+      <div><dt>Employer</dt><dd>AXA Mansard</dd></div>
+      <div><dt>Role</dt><dd>Intermediate Software Engineer, since September</dd></div>
+      <div><dt>Study</dt><dd>Master of IT, Miva Open University</dd></div>
+      <div><dt>Certificates</dt><dd>Google Cybersecurity, Google AI</dd></div>
+    </dl>
+  </div>
+
+  <div class="cs-body">
+    <figure class="cs-fig">
+      <div class="g12 wo-ms" role="group" aria-label="Milestones in 2026" style="position: relative; margin-top: 40px; padding-top: 30px; border-top: 2px solid #EBEAE5">
+        <span class="wo-ms__fill" aria-hidden="true" style="position: absolute; top: -2px; left: 0; height: 2px; background: #111110; width: {{ fillPct }}%; transition: width .7s cubic-bezier(0.22, 1, 0.36, 1)"></span>
+        <span aria-hidden="true" class="t-label" style="position: absolute; top: -32px; left: 0; font-size: 0.8125rem">Jan</span>
+        <span aria-hidden="true" class="t-label" style="position: absolute; top: -32px; right: 0; font-size: 0.8125rem">Dec</span>
+        <sc-for list="{{ pins }}" as="p" hint-placeholder-count="3">
+          <button class="wo-ms__b" type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" aria-label="{{ p.aria }}" style="grid-column: {{ p.col }}; grid-row: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; min-height: 44px; color: {{ p.color }}; transition: color .25s">
+            <span aria-hidden="true" style="position: absolute; top: -41px; left: -9px; width: 18px; height: 18px; border-radius: 50%; background: {{ p.dot }}; box-shadow: inset 0 0 0 2px #111110; transform: scale({{ p.scale }}); transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), background .25s"></span>
+            <span style="font-size: 0.9375rem">{{ p.when }}</span>
+            <span style="font-weight: 500; font-size: clamp(1.125rem, 1.6vw, 1.5rem); letter-spacing: -0.015em; line-height: 1.1">{{ p.short }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div class="wo-detail w-swap" style="animation-name: {{ anim }}" aria-live="polite">
+        <div class="wo-detail__h">
+          <p class="t-label">{{ cur.when }}</p>
+          <p class="t-h" style="margin-top: 12px">{{ cur.title }}</p>
+          <p class="t-label" style="margin-top: 8px">{{ cur.sub }}</p>
+        </div>
+        <div class="wo-detail__b">
+          <p class="t-body">{{ cur.body }}</p>
+          <div class="wo-tags">
+            <sc-for list="{{ cur.tags }}" as="t" hint-placeholder-count="3"><span>{{ t }}</span></sc-for>
+          </div>
+        </div>
+      </div>
+      <p class="t-cap cs-fig__cap">Tap a milestone.</p>
+    </figure>
+
+    <div class="cs-text">
+      <p class="t-label cs-text__label">The day job</p>
+      <h3 class="t-h cs-text__h">Enterprise insurance applications.</h3>
+      <div class="cs-text__b tl-x">
+        <p class="t-body">Systems integration, multi-step forms, administrative workflows, digital employee profiles, claims and operational improvements. I contributed to production releases and worked with other teams to get them out the door.</p>
+        <p class="t-body">The full version is the <a class="link-u" href="https://www.balogunoluwasogo.com/work/axa-mansard" target="_blank" rel="noopener">AXA Mansard case study</a> on my site.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#writing" style="--c: #B5B2AA"><span class="cs-foot__dot" aria-hidden="true"></span>Writing</a>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2450}}'>
+class Component extends DCLogic {
+  copyLink(id) {
+    const url = location.href.split('#')[0] + '#' + id;
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); };
+    try { navigator.clipboard.writeText(url).then(done, done); } catch (e) { done(); }
+  }
+  componentWillUnmount() { clearTimeout(this.ct); }
+  renderVals() {
+    const s = this.state || {};
+    const month = s.month || 9;
+    const n = s.n || 0;
+    const P = [
+      { m: 5, when: 'May', title: 'Back to school', sub: 'Master of Information Technology, Software Engineering · Miva Open University',
+        body: 'Started in May, still in progress.', tags: ['Software Engineering', 'Miva Open University'] },
+      { m: 9, when: 'September', title: 'Intermediate Software Engineer', sub: 'AXA Mansard · promoted',
+        body: 'Promoted at AXA Mansard, where most of my year went into enterprise insurance applications and the releases that ship them.', tags: ['Systems integration', 'Multi-step forms', 'Admin workflows', 'Claims'] },
+      { m: 11, when: 'November', title: 'Google Cybersecurity Professional Certificate', sub: 'Coursera · completed',
+        body: 'Completed in November.', tags: ['Security'] }
+    ];
+    const near = P.reduce((b, p) => Math.abs(p.m - month) < Math.abs(b.m - month) ? p : b, P[0]);
+    const pct = (m) => ((m - 0.5) / 12 * 100).toFixed(2);
+    return {
+      copy: () => this.copyLink('work'),
+      copyLabel: s.copied ? 'Link copied' : 'Copy link',
+      cur: near,
+      anim: n % 2 ? 'w-in-a' : 'w-in-b',
+      monthVal: month,
+      fillPct: ((near.m - 1) / 12 * 100).toFixed(2),
+      onMonth: (e) => { const m = parseInt(e.target.value, 10); const nn = P.reduce((b, p) => Math.abs(p.m - m) < Math.abs(b.m - m) ? p : b, P[0]); this.setState({ month: m, n: nn.m !== near.m ? n + 1 : n }); },
+      pins: P.map((p) => ({ col: ({ 5: '5 / span 4', 9: '9 / span 2', 11: '11 / span 2' })[p.m], short: ({ 5: 'Back to school', 9: 'Promoted', 11: 'Certificate' })[p.m], when: p.when, on: p.m === near.m, color: p.m === near.m ? '#111110' : '#95979B', dot: p.m === near.m ? '#111110' : '#FAFAF8', scale: p.m === near.m ? 1.15 : 1, aria: p.when + ': ' + p.title, pick: () => this.setState({ month: p.m, n: p.m !== near.m ? n + 1 : n }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

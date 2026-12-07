@@ -1,0 +1,171 @@
+// 04 · Fitness & sports.
+
+@use 'sass:map';
+@use 'tokens' as *;
+
+.fi { --pbg: #{map.get($fitness, panel)}; --pfg: #{map.get($fitness, fg)}; --accent: #{map.get($fitness, accent)}; --pmuted: #{map.get($fitness, muted)}; }
+.fi { --slow: #{map.get($fitness, slow)}; }
+// The run card: now / chart / splits / efforts on the left, the route standing tall on the right.
+.fi-run { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 48px; align-items: start; }
+.fi-run__now, .fi-run__chart, .fi-run__splits, .fi-run__efforts { grid-column: 1 / span 7; }
+.fi-run__map { grid-column: 9 / span 4; grid-row: 1 / span 4; align-self: stretch; display: flex; flex-direction: column; gap: 20px; }
+.fi-run .t-label + * { margin-top: 12px; }
+.fi-clock { font-weight: 500; font-size: clamp(4rem, 9.6vw, 9.5rem); line-height: .82; letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.fi-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(17, 17, 16, .15); }
+.fi-split b { display: block; font-weight: 500; font-size: 1.75rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.fi-run .fi-scrub { display: block; margin-top: 28px; }
+.fi-range { accent-color: var(--accent); }
+
+// Pace chart: faster is higher, as on Strava. Axis labels are HTML so they never stretch.
+.fi-chart { padding-left: 44px; }
+.fi-chart__plot { position: relative; height: 200px; }
+.fi-chart__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fi-chart__plot svg * { vector-effect: non-scaling-stroke; }
+.fi-chart__grid { stroke: rgba(17, 17, 16, .08); stroke-width: 1; }
+.fi-chart__area { fill: rgba(17, 17, 16, .05); }
+.fi-chart__line { fill: none; stroke: rgba(17, 17, 16, .28); stroke-width: 1.5; stroke-linejoin: round; }
+.fi-chart__area--done { fill: rgba(210, 58, 34, .14); }
+.fi-chart__line--done { stroke: var(--accent); stroke-width: 2; }
+.fi-chart__y { position: absolute; right: 100%; padding-right: 10px; transform: translateY(-50%); font-size: .75rem; color: var(--pmuted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fi-chart__x { position: relative; height: 28px; }
+.fi-chart__x span { position: absolute; top: 10px; transform: translateX(-50%); font-size: .75rem; color: var(--pmuted); white-space: nowrap; }
+.fi-chart__x span:first-child { transform: none; }
+.fi-chart__x span[data-end] { transform: translateX(-100%); }
+.fi-chart__cursor { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--ink); pointer-events: none; }
+.fi-chart__cursor span { position: absolute; left: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--pbg); transform: translateY(-50%); }
+
+// Route: drawn north up, coloured fast (accent) to slow as the run reaches it.
+.fi-route { display: block; width: 100%; flex: 1; min-height: 0; max-height: 720px; }
+.fi-route polyline { fill: none; stroke-linejoin: round; }
+.fi-route__lane { stroke: rgba(17, 17, 16, .1); stroke-width: 7; stroke-linecap: round; }
+.fi-route__done { stroke: color-mix(in oklab, var(--accent) calc((1 - var(--p)) * 100%), var(--slow)); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 1; }
+.fi-route__done[data-off='true'] { visibility: hidden; }
+.fi-route__start { fill: var(--pbg); stroke: var(--ink); stroke-width: 2.5; }
+.fi-route__end { fill: var(--ink); }
+.fi-route__text { font-family: var(--font); font-size: 15px; fill: var(--pmuted); }
+.fi-runner { fill: var(--ink); stroke: var(--pbg); stroke-width: 3; }
+.fi-route__key { display: flex; flex-direction: column; gap: 8px; }
+.fi-run .fi-route__key > * { margin-top: 0; }
+.fi-legend { display: inline-flex; align-items: center; gap: 10px; font-size: .875rem; }
+.fi-legend i { width: 72px; height: 6px; background: linear-gradient(90deg, var(--accent), var(--slow)); }
+
+// Splits (Strava's): the bar is relative speed; the kilometre being scrubbed is lit.
+.fi-splits, .fi-efforts { display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.fi-splits { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 24px; }
+.fi-splits li { display: flex; flex-direction: column; gap: 6px; }
+// Labels stay on one line so every value sits on the same baseline.
+.fi-splits .t-label { white-space: nowrap; }
+.fi-splits b, .fi-efforts b { font-weight: 500; font-size: 1.5rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .2s; }
+.fi-splits i { display: block; width: var(--w); height: 4px; background: rgba(17, 17, 16, .18); transition: background .2s; }
+.fi-splits li[data-on='true'] b { color: var(--accent); }
+.fi-splits li[data-on='true'] i { background: var(--accent); }
+.fi-efforts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fi-efforts li { display: flex; flex-direction: column; gap: 4px; }
+.fi-efforts__note { font-size: .875rem; color: var(--pmuted); }
+.fi-efforts__note[data-pr='true'] { color: var(--accent); }
+@media (max-width: #{$bp-desktop - 1px}) {
+  .fi-run { row-gap: 40px; }
+  .fi-run > * { grid-column: 1 / -1; grid-row: auto; }
+  .fi-run__map { order: 1; }
+  .fi-run__chart { order: 2; }
+  .fi-run__splits { order: 3; }
+  .fi-run__efforts { order: 4; }
+  .fi-route { height: 440px; flex: none; }
+  .fi-route__text { font-size: 20px; }
+  .fi-split b { font-size: 1.25rem; white-space: nowrap; }
+  .fi-chart__plot { height: 160px; }
+  .fi-chart [data-minor] { display: none; }
+  .fi-splits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fi-splits b, .fi-efforts b { font-size: 1.25rem; }
+  .fi-efforts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .fi-splits b, .fi-splits i { transition: none; } }
+
+// Gallery: one sideways row with snap; the run spans two columns.
+.fi-gal { display: grid; grid-auto-flow: column; grid-template-rows: 440px; grid-auto-columns: clamp(200px, 18vw, 250px); gap: 12px; margin: 0; padding: 4px 2px 24px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; scroll-behavior: smooth; }
+.fi-gal::-webkit-scrollbar { display: none; }
+.fi-gal__item { display: contents; }
+.fi-tile { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; grid-row: 1; scroll-snap-align: start; text-align: left; color: var(--ink); }
+.fi-tile[data-hl='true'] { grid-column: span 2; }
+.fi-tile__m { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #1a1917; color: #e9e7e1; transition: transform .6s var(--ease); }
+.fi-tile__m img, .fi-tile__m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fi-tile__m::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .035) 0 10px, transparent 10px 20px); }
+.fi-tile[data-hl='true'] .fi-tile__m { background: map.get($fitness, accent); }
+.fi-tile__badge { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; padding: 4px 9px; border-radius: 999px; background: rgba(17, 17, 16, .55); color: #f3f2ee; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.fi-tile__ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: .8125rem; color: rgba(233, 231, 225, .55); text-align: center; padding: 16px; }
+.fi-tile:hover .fi-tile__m { transform: scale(.98); }
+.fi-tile__c { display: flex; flex-direction: column; gap: 2px; font-size: .9375rem; line-height: 1.3; }
+.fi-tile__c b { font-weight: 500; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fi-tile__c span { color: var(--muted); font-size: .8125rem; }
+.fi-tile:focus-visible { outline-offset: 4px; }
+// The shelf's foot is Film & TV's (count and ‹ › buttons), on the light ground.
+.sc-foot.fi-foot { border-top-color: var(--line); }
+.fi-social { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; }
+.fi-social__links { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 760px) {
+  .fi-gal { gap: 10px; }
+  .fi-tile__c b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
+
+// Viewer (uses the shared dialog).
+.fi-mm { position: relative; aspect-ratio: 9 / 16; max-height: calc(100vh - 48px); background: #1a1917; color: #e9e7e1; overflow: hidden; }
+.fi-mm[data-kind='photo'] { aspect-ratio: 4 / 5; }
+// The media column is the box's full height: rising into place would push it past the bottom and flash
+// the box's scrollbar on every step, so it only fades.
+.fi-dlg .fi-mm.w-swap { animation-name: fi-fade; }
+@keyframes fi-fade { from { opacity: 0; } }
+.fi-mm::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .035) 0 10px, transparent 10px 20px); }
+.fi-mm img, .fi-mm video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000000; }
+.fi-mm__ph { font-size: .9375rem; }
+.fi-dlg { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); background: map.get($fitness, dark); color: map.get($fitness, dark-fg); box-shadow: 0 40px 120px rgba(0, 0, 0, .55), 0 0 0 1px rgba(243, 242, 238, .1); }
+.fi-dlg .sc-dlg__kick span { border-color: rgba(243, 242, 238, .25); color: #e9e7e1; }
+.sc-dlg__close.fi-dlg__close { color: map.get($fitness, dark-fg); background: rgba(20, 20, 18, .6); }
+.sc-dlg__h.fi-dlg__h { color: #a8a69f; }
+.fi-dlg__links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.w-root .fi-dlg__links a { color: map.get($fitness, dark-fg); min-height: 44px; display: inline-flex; align-items: center; }
+.sc-dlg__nav.fi-dlg__nav { border-top-color: rgba(243, 242, 238, .14); }
+.fi-dlg__nav button { color: map.get($fitness, dark-fg); }
+.fi-dlg .sc-dlg__nav button:hover b { color: #ff7a5c; }
+@media (max-width: 760px) { .fi-mm { aspect-ratio: 4 / 5; } }
+
+// Plate loader. The plates are content colours (competition plate colours).
+.fi-load { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-items: center; }
+.fi-load__l { grid-column: 1 / span 4; }
+.fi-load__r { grid-column: 6 / span 7; }
+.fi-total { font-weight: 500; font-size: clamp(5rem, 10vw, 10rem); line-height: .82; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.fi-total small { font-size: .3em; letter-spacing: -.01em; margin-left: .1em; }
+.fi-bar { position: relative; display: flex; align-items: center; justify-content: center; gap: 3px; height: 230px; }
+.fi-bar::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 10px; margin-top: -5px; background: #8e8b83; border-radius: 5px; }
+.fi-sleeve { position: relative; width: 56px; height: 22px; background: #b5b2aa; border-radius: 3px; }
+.fi-gap { position: relative; flex: 1; max-width: 240px; }
+.fi-side { display: flex; align-items: center; gap: 3px; min-width: 140px; }
+.fi-side--l { justify-content: flex-end; }
+.fi-plate { position: relative; width: 22px; border-radius: 4px; display: grid; place-items: center; animation: fi-plate .45s var(--ease) both; }
+@keyframes fi-plate { from { opacity: 0; transform: scaleY(.6); } }
+@media (prefers-reduced-motion: reduce) { .fi-plate { animation: none; } }
+.fi-plate span { font-size: .625rem; color: #ffffff; writing-mode: vertical-rl; transform: rotate(180deg); }
+.fi-plate[data-kg='25'] { height: 210px; background: #c7321f; }
+.fi-plate[data-kg='20'] { height: 190px; background: #2456c7; }
+.fi-plate[data-kg='15'] { height: 160px; background: #e3b21c; }
+.fi-plate[data-kg='15'] span { color: #111110; }
+.fi-plate[data-kg='10'] { height: 130px; background: #2d8a4e; }
+.fi-plate[data-kg='5'] { height: 96px; width: 16px; background: #f3f2ee; box-shadow: inset 0 0 0 1px #b5b2aa; }
+.fi-plate[data-kg='5'] span { color: #111110; }
+.fi-adds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.fi-adds .btn:disabled { opacity: .35; cursor: not-allowed; background: none; color: inherit; transform: none; }
+.fi-msg { min-height: 28px; margin-top: 16px; font-size: 1.25rem; letter-spacing: -.01em; }
+.fi-belt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; }
+.fi-belt__line { height: 10px; background: linear-gradient(90deg, #ffffff 0 20%, #e3b21c 20% 40%, #2d8a4e 40% 60%, #2456c7 60% 75%, #c7321f 75% 90%, #111110 90%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.fi-belt__text { margin-top: 20px; }
+@media (max-width: #{$bp-desktop - 1px}) {
+  .fi-load__l, .fi-load__r { grid-column: 1 / -1; }
+  .fi-bar { height: 170px; }
+  .fi-plate { width: 16px; }
+  .fi-plate[data-kg='25'] { height: 160px; }
+  .fi-plate[data-kg='20'] { height: 145px; }
+  .fi-plate[data-kg='15'] { height: 122px; }
+  .fi-plate[data-kg='10'] { height: 100px; }
+  .fi-plate[data-kg='5'] { height: 74px; width: 12px; }
+  .fi-sleeve { width: 24px; }
+  .fi-side { min-width: 90px; }
+}

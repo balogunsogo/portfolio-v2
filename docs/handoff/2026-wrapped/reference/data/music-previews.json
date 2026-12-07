@@ -1,0 +1,25 @@
+{
+  "_note": "Apple Music / iTunes Search API results, fetched 5 Dec 2026. previewUrl = Apple's official ~30s preview, streamed from Apple's CDN. Do not re-host. null = not found, look it up by hand. Artwork: call https://itunes.apple.com/lookup?id=<trackId> at build time and use artworkUrl100 (swap 100x100 for 600x600).",
+  "spotify": {
+    "songs": [
+      { "rank": 1, "title": "Back Outside", "artist": "BNXN, Sarz", "plays": 157, "trackId": null, "appleUrl": null, "previewUrl": null },
+      { "rank": 2, "title": "Ordinary Things", "artist": "Victony", "trackId": 1851616770, "appleUrl": "https://music.apple.com/us/album/ordinary-things/1851616439?i=1851616770", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/61/fa/ee61fa3c-18fb-fce4-34ea-c080ca5c99fe/mzaf_6903718648405325602.plus.aac.p.m4a" },
+      { "rank": 3, "title": "Jogodo", "artist": "Wizkid & Asake", "trackId": 1867908454, "appleUrl": "https://music.apple.com/us/album/jogodo/1867908237?i=1867908454", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/42/7a/82427aaa-0012-28f2-a1d7-f4dc58b7aa16/mzaf_8312211163811258783.plus.aac.p.m4a" },
+      { "rank": 4, "title": "Tornado", "artist": "Ayra Starr", "trackId": 6774511486, "appleUrl": "https://music.apple.com/us/album/tornado/6774511484?i=6774511486", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/2f/b9/d72fb944-d3eb-2fe8-7294-fdc239c27721/mzaf_17049565473746080581.plus.aac.p.m4a" },
+      { "rank": 5, "title": "WORSHIP", "artist": "Asake & DJ Snake", "trackId": 1882144650, "appleUrl": "https://music.apple.com/us/album/worship/1882144646?i=1882144650", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/08/a2/6f08a28c-34f6-dc98-8192-04f025942919/mzaf_6670976430343236694.plus.aac.p.m4a" }
+    ],
+    "firstSongOfYear": { "title": "Blacka Rhythm", "artist": "Seyi Vibez", "trackId": null, "previewUrl": null }
+  },
+  "youtubeMusic": {
+    "songs": [
+      { "rank": 1, "title": "COPING MECHANISM", "artist": "Omah Lay & ELMAH", "minutes": 34, "trackId": 1880890120, "appleUrl": "https://music.apple.com/us/album/coping-mechanism/1880890112?i=1880890120", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/dc/ad/1edcad80-f730-6605-ae0a-438090548e09/mzaf_1822984479506147206.plus.aac.p.m4a" },
+      { "rank": 2, "title": "Aimoye", "artist": "Kayode", "trackId": null, "appleUrl": null, "previewUrl": null },
+      { "rank": 3, "title": "WORSHIP", "artist": "Asake & DJ Snake", "trackId": 1882144650, "appleUrl": "https://music.apple.com/us/album/worship/1882144646?i=1882144650", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/08/a2/6f08a28c-34f6-dc98-8192-04f025942919/mzaf_6670976430343236694.plus.aac.p.m4a" },
+      { "rank": 4, "title": "Fi Kan We Kan", "artist": "BNXN & Rema", "trackId": 1769509836, "appleUrl": "https://music.apple.com/us/album/fi-kan-we-kan/1769509835?i=1769509836", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/fe/7d/7afe7d1f-ed04-2305-8f8c-efd6cbb9f96b/mzaf_1976358664102578857.plus.aac.p.m4a" },
+      { "rank": 5, "title": "Buju - Italy (Refix) ft Blaq Diamond", "artist": "BNXN fka Buju", "trackId": null, "appleUrl": null, "previewUrl": null }
+    ]
+  },
+  "artists": {
+    "Asake": { "appleUrl": "https://music.apple.com/us/artist/asake/1436064480", "artistId": 1436064480 }
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>07 Writing — 2026, in retrospect</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../wrapped.reference.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../../../../../src/assets/fonts/PPNeueMontreal-Regular.otf) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+body{margin:0}
+</style>
+</helmet>
+<section id="writing" class="w-root cs wr" aria-labelledby="write-title" style="font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111110; background: #FAFAF8">
+  <div class="cs-hero">
+    <div class="cs-hero__head">
+      <div class="cs-kicker">
+        
+        <button class="copy-btn" type="button" onClick="{{ copy }}"><span aria-live="polite">{{ copyLabel }}</span></button>
+      </div>
+      <h2 class="t-display" id="write-title">Writing</h2>
+      <p class="t-sub">Five essays from November, on design, engineering and the things I built.</p>
+    </div>
+    <dl class="cs-meta">
+      <div><dt>Published</dt><dd>4–30 November</dd></div>
+      <div><dt>Where</dt><dd>balogunoluwasogo.com/writing</dd></div>
+      <div><dt>Reading time</dt><dd>32 minutes, all five</dd></div>
+      <div><dt>Also on</dt><dd>Medium</dd></div>
+    </dl>
+  </div>
+
+  <div class="cs-body">
+    <div class="wr-index">
+      <ol class="wr-list" aria-label="Articles">
+        <sc-for list="{{ articles }}" as="a" hint-placeholder-count="5">
+          <li><button type="button" aria-pressed="{{ a.on }}" onClick="{{ a.pick }}" onMouseEnter="{{ a.pick }}" onFocus="{{ a.pick }}" style="grid-template-columns: minmax(0, 1fr)"><span class="t">{{ a.title }}</span><span class="d">{{ a.date }} · {{ a.about }}</span></button></li>
+        </sc-for>
+      </ol>
+      <article class="wr-read w-swap" style="animation-name: {{ anim }}" aria-live="polite">
+        <p class="t-label">{{ cur.date }} · {{ cur.about }}</p>
+        <h3 class="wr-read__h">{{ cur.title }}</h3>
+        <p class="t-body">{{ cur.body }}</p>
+        <div class="wr-tags">
+          <sc-for list="{{ cur.topics }}" as="t" hint-placeholder-count="3"><span>{{ t }}</span></sc-for>
+        </div>
+        <a class="link-u" href="{{ cur.href }}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center">Read it ↗</a>
+      </article>
+    </div>
+  </div>
+
+  <div class="cs-foot">
+    <div class="cs-foot__next">
+      <p class="t-label">Next</p>
+      <a class="cs-foot__link t-sub" href="#rabbit-holes" style="--c: #A9B8FF"><span class="cs-foot__dot" aria-hidden="true"></span>Rabbit holes</a>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  copyLink(id) {
+    const url = location.href.split('#')[0] + '#' + id;
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); };
+    try { navigator.clipboard.writeText(url).then(done, done); } catch (e) { done(); }
+  }
+  componentWillUnmount() { clearTimeout(this.ct); }
+  renderVals() {
+    const s = this.state || {};
+    const idx = s.idx || 0;
+    const n = s.n || 0;
+    const site = 'https://www.balogunoluwasogo.com';
+    const A = [
+      { title: 'Metrics, Not Just for Metrics’ Sake', date: '30 November', about: '5 min read', href: site + '/writing/metrics-not-just-for-metrics-sake',
+        body: 'Why I built JobTrackr’s Insights module, and what I actually want to learn from the numbers.', topics: ['JobTrackr', 'Insights', 'Product'] },
+      { title: 'The Challenge of Explaining What I Do', date: '20 November', about: '2 min read', href: site + '/writing/the-challenge-of-explaining-what-i-do',
+        body: 'On starting in design, finding my way into software engineering, and trying to fit it all into one job title.', topics: ['Career', 'Design', 'Engineering'] },
+      { title: 'Making a Fighting Game Feel Right in the Browser', date: '14 November', about: '9 min read', href: site + '/writing/making-a-fighting-game-feel-right-in-the-browser',
+        body: 'How $100 in expiring Claude credits turned into DOJANG, a playable 3D Taekwondo game, and the iterations that followed.', topics: ['Dojang', 'Game feel', 'Three.js'] },
+      { title: 'Building Job URL Extraction into JobTrackr', date: '8 November', about: '10 min read', href: site + '/writing/building-job-url-extraction-into-jobtrackr',
+        body: 'How a small improvement to adding job applications turned into a series of product decisions, engineering challenges, and lessons from shipping.', topics: ['JobTrackr', 'Product decisions', 'Shipping'] },
+      { title: 'The Space Between Design and Engineering', date: '4 November', about: '6 min read', href: site + '/writing/space-between-design-and-engineering',
+        body: 'Some thoughts on how learning to build software changed the way I think about design.', topics: ['Design engineering', 'Process'] }
+    ];
+    return {
+      copy: () => this.copyLink('writing'),
+      copyLabel: s.copied ? 'Link copied' : 'Copy link',
+      anim: n % 2 ? 'w-in-a' : 'w-in-b',
+      cur: A[idx],
+      articles: A.map((a, i) => ({ n: i + 1, title: a.title, date: a.date, about: a.about, on: i === idx, pick: () => { if (i !== idx) this.setState({ idx: i, n: n + 1 }); } }))
+    };
+  }
+}
+</script>
+</body>
+</html>

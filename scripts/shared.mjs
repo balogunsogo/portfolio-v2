@@ -95,4 +95,5 @@ export function run(name, args, { wait = true } = {}) {
 export const sassArgs = [
   'src/scss/main.scss:dist/assets/css/main.css',
   'src/scss/home.scss:dist/assets/css/home.css',
+  'src/scss/2026.scss:dist/assets/css/2026.css',
 ];

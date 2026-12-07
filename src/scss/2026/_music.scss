@@ -1,0 +1,156 @@
+// 01 · Music. The vinyl, its sheen, the preview progress ring and the list rules are
+// decoration exceptions.
+
+@use 'sass:map';
+@use 'tokens' as *;
+
+.mu {
+  --pbg: #{map.get($music, panel)}; --pfg: #{map.get($music, fg)}; --accent: #{map.get($music, accent)};
+  --tab-on: #{map.get($music, tab-on)}; --tab-off: #{map.get($music, tab-off)};
+  --btn-h: #{map.get($music, btn-h)}; --btn-hc: #{map.get($music, btn-hc)}; --pmuted: #{map.get($music, muted)};
+}
+.mu-units { margin-top: 4px; }
+.mu-big { display: flex; flex-direction: column; gap: 24px; }
+.mu-big__v { font-weight: 500; font-size: clamp(2.5rem, 6.5vw, 6.5rem); line-height: .84; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mu-big__u { font-size: 1.25rem; color: map.get($music, muted); }
+.mu-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 40px; align-items: end; }
+.mu-split > :first-child { grid-column: 1 / span 7; }
+.mu-split > :last-child { grid-column: 9 / span 4; }
+.mu-lead { margin-bottom: 20px; }
+.mu-note { margin-top: 14px; height: 32px; }
+.mu-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.mu-cell { aspect-ratio: 1; cursor: crosshair; transition: background .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i) * 6ms); }
+.mu-grid[data-lit='false'] .mu-cell { background: rgba(247, 230, 218, .12) !important; }
+// The listening-time panel's background: the last hovered cover, blurred and faded across
+// the whole panel, under a vignette in the panel colour so the text stays clear.
+.mu-hero-bg { position: absolute; inset: 0; pointer-events: none; }
+.mu-hero-bg span { position: absolute; inset: -12px; background: center / cover no-repeat; filter: blur(3px); opacity: 0; transition: opacity .8s var(--ease); }
+.mu-hero-bg span[data-on='true'] { opacity: .55; }
+.mu-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(34, 9, 12, .7), rgba(34, 9, 12, .25) 45%, rgba(34, 9, 12, .55)), linear-gradient(to top, rgba(34, 9, 12, .6), transparent 40%); }
+[data-mu-hero] > :not(.mu-hero-bg) { position: relative; }
+@media (prefers-reduced-motion: reduce) { .mu-hero-bg span { transition: none; } }
+.mu-cell.is-flip { animation: w-in .45s var(--ease) both; }
+// Everyone else's covers sit back so Asake's 12 read as the highlighted share.
+.mu-cell[data-other='true'] { filter: grayscale(.75) brightness(.55); }
+.mu-cell[data-other='true']:hover { filter: none; }
+.mu-grid[data-lit='false'] .mu-cell { filter: none; }
+
+// The turntable deck.
+.mu-deck-panel { background: map.get($music, deck); }
+.mu-deck-panel__in { position: relative; z-index: 1; }
+.mu-bg { position: absolute; inset: 0; pointer-events: none; }
+// The current row's art, as on the listening panel: lightly blurred and faded, under a
+// deck-coloured gradient that keeps the record, names and list readable.
+.mu-bg span { position: absolute; inset: -12px; background-position: center; background-size: cover; filter: blur(3px); opacity: 0; transition: opacity .8s var(--ease); }
+.mu-bg span[data-on='true'] { opacity: .55; }
+.mu-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(22, 7, 9, .55), rgba(22, 7, 9, .3) 40%, rgba(22, 7, 9, .7)), linear-gradient(to top, rgba(22, 7, 9, .6), transparent 45%); }
+@media (prefers-reduced-motion: reduce) { .mu-bg span { transition: none; } }
+.mu-deck { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 40px; align-items: center; }
+.mu-deck > :first-child { grid-column: 1 / span 6; }
+.mu-deck > :last-child { grid-column: 8 / span 5; }
+.mu-tt-wrap { position: relative; width: 100%; max-width: 520px; }
+.mu-tt { position: relative; width: 100%; aspect-ratio: 1; touch-action: none; cursor: grab; user-select: none; }
+.mu-tt:active { cursor: grabbing; }
+.mu-tt-in { position: absolute; inset: 0; }
+.mu-glow { position: absolute; inset: -4%; border-radius: 50%; background: radial-gradient(circle, var(--ic, #{map.get($music, accent)}) 0, transparent 66%); opacity: .22; filter: blur(20px); transition: background .6s var(--ease); }
+.mu-disc { position: absolute; inset: 6%; border-radius: 50%; background: repeating-radial-gradient(circle, #0f0203 0 2px, #1d0709 2px 4px); box-shadow: 0 30px 60px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .05); transition: transform 1s var(--ease); }
+.mu-tt[data-drag='true'] .mu-disc { transition: none; }
+.mu-sheen { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 10%, rgba(255, 255, 255, .09) 14%, transparent 20% 55%, rgba(255, 255, 255, .07) 60%, transparent 66%); }
+// The record spins only while a preview is really playing (the audio's playing / pause /
+// ended events set data-playing). Pausing holds the angle.
+@keyframes mu-spin { to { rotate: 360deg; } }
+.mu-disc, .mu-label { animation: mu-spin 1.8s linear infinite paused; }
+.mu-tt[data-playing='true'] .mu-disc, .mu-tt[data-playing='true'] .mu-label { animation-play-state: running; }
+.mu-mark { position: absolute; top: 5%; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ic, #{map.get($music, accent)}); }
+.mu-ticks { position: absolute; inset: 0; border-radius: 50%; }
+.mu-tick { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.mu-tick span { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; display: grid; place-items: center; color: map.get($music, tab-off); transform: rotate(var(--a)) translateY(-49%) rotate(calc(var(--a) * -1)); }
+.mu-tick span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mu-tick[data-on='true'] span { color: var(--accent); }
+.mu-label { position: absolute; inset: 0; margin: auto; width: 32%; height: 32%; border-radius: 50%; color: #ffffff; text-shadow: 0 1px 8px rgba(0, 0, 0, .45); display: grid; place-items: center; text-align: center; padding: 5%; pointer-events: none; transition: background .5s var(--ease), color .5s var(--ease); }
+.mu-label[data-art='true'] b { opacity: 0; }
+.mu-label b { font-weight: 500; font-size: clamp(.75rem, 1.1vw, 1.0625rem); line-height: 1.05; letter-spacing: -.01em; overflow-wrap: anywhere; }
+// Preview: a round button over the label, and a thin ring for progress.
+.w-root .mu-play { position: absolute; left: 50%; top: 50%; width: 32%; aspect-ratio: 1; min-width: 44px; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; color: #ffffff; }
+.mu-play[hidden] { display: none; }
+.mu-play__icon { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(17, 17, 16, .55); transition: background .2s ease, transform .35s var(--ease); }
+.mu-play:hover .mu-play__icon, .mu-play:focus-visible .mu-play__icon { background: rgba(17, 17, 16, .78); transform: scale(1.06); }
+.mu-play__icon::before { content: ''; width: 14px; height: 16px; margin-left: 3px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.mu-play[aria-pressed='true'] .mu-play__icon::before { margin-left: 0; width: 12px; height: 14px; clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+.mu-play[aria-pressed='true'] .mu-play__icon { background: rgba(17, 17, 16, .35); }
+.mu-ring { position: absolute; left: 50%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-90deg); overflow: visible; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+.mu-ring[data-on='true'] { opacity: 1; }
+.mu-ring circle { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 100; stroke-linecap: round; }
+.mu-status { min-height: 22px; margin-top: 4px; }
+.mu-attr { display: block; margin-top: 4px; font-size: .8125rem; }
+// Reduced motion: the audio stays; the drop, the spin and the sleeve pull go.
+@media (prefers-reduced-motion: reduce) { .mu-disc, .mu-label { animation: none !important; } }
+.mu-hint { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
+// One line: music.ts sets a long name smaller until it fits; without JS it is cut with an ellipsis.
+.mu-name { font-weight: 500; font-size: clamp(2.25rem, 3.6vw, 3.5rem); line-height: 1.02; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-by { font-size: 1.25rem; color: map.get($music, muted); margin-top: 8px; }
+.mu-listen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.mu-listen .btn { border-color: rgba(247, 230, 218, .4); }
+.mu-listen svg { width: 12px; height: 12px; }
+.mu-list { margin-top: 32px; border-top: 1px solid rgba(247, 230, 218, .16); }
+.mu-list button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; width: 100%; text-align: left; min-height: 48px; padding: 12px 0; border-bottom: 1px solid rgba(247, 230, 218, .16); color: map.get($music, tab-off); transition: color .2s, padding .35s var(--ease); }
+.mu-list button:hover, .mu-list button[aria-pressed='true'] { color: map.get($music, fg); padding-left: 8px; }
+.mu-list .b { font-size: .875rem; max-width: 20ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(247, 230, 218, .16); }
+.mu-facts b { display: block; font-weight: 500; font-size: 2.25rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.mu-facts span { display: block; font-size: .9375rem; color: map.get($music, muted); margin-top: 8px; }
+.cs-fig > .mu-deck-cap { grid-column: 1 / -1; }
+
+// Genres.
+.mu-genres { row-gap: 48px; }
+.mu-genres__rank { grid-column: 1 / span 5; }
+.mu-genres__share { grid-column: 7 / span 6; }
+.mu-genres__label { margin-bottom: 12px; }
+.mu-ladder li { display: grid; grid-template-columns: minmax(0, 1fr); align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.mu-ladder li b { font-weight: 500; letter-spacing: -.02em; line-height: 1.05; }
+.mu-ladder li:nth-child(1) b { font-size: clamp(2.25rem, 3.4vw, 3.5rem); }
+.mu-ladder li:nth-child(2) b { font-size: clamp(1.9rem, 2.8vw, 2.8rem); }
+.mu-ladder li:nth-child(3) b { font-size: clamp(1.6rem, 2.3vw, 2.3rem); }
+.mu-ladder li:nth-child(4) b { font-size: clamp(1.4rem, 1.9vw, 1.9rem); }
+.mu-ladder li:nth-child(5) b { font-size: clamp(1.25rem, 1.6vw, 1.6rem); }
+.mu-share__v { font-weight: 500; font-size: clamp(3rem, 5vw, 5rem); line-height: .9; letter-spacing: -.045em; margin-top: 16px; }
+.mu-share__name { margin-top: 8px; }
+.mu-share__note { margin-top: 12px; }
+.mu-bar { display: flex; height: 56px; gap: 2px; margin-top: 24px; }
+.mu-seg { position: relative; height: 100%; transition: flex-grow .8s var(--ease), opacity .2s; cursor: pointer; border: 0; padding: 0; }
+.mu-bar:hover .mu-seg { opacity: .45; }
+.mu-bar .mu-seg:hover, .mu-bar .mu-seg:focus-visible, .mu-seg[aria-pressed='true'] { opacity: 1; }
+
+// Album sleeves: the record slides out from behind, then settles centred on its sleeve.
+.mu-sleeves { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); padding-right: 7%; }
+.mu-sleeves li { position: relative; }
+.mu-sleeve { position: relative; aspect-ratio: 1; display: block; width: 100%; text-align: left; }
+.mu-sleeve:hover, .mu-sleeve:focus-visible, .mu-sleeve[aria-pressed='true'] { z-index: 3; }
+.mu-sleeve__v { position: absolute; inset: 5%; z-index: 0; border-radius: 50%; background: repeating-radial-gradient(circle, #0e0203 0 2px, #1a0507 2px 4px); transition: box-shadow .4s; animation-duration: 1.05s; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; will-change: transform; }
+.mu-sleeve__v::after { content: ''; position: absolute; inset: 31%; border-radius: 50%; background: var(--vart, var(--art, #{$record-label})); box-shadow: 0 0 0 2px rgba(0, 0, 0, .35); }
+.mu-sleeve__v::before { content: ''; position: absolute; left: 50%; top: 50%; width: 5%; height: 5%; margin: -2.5% 0 0 -2.5%; border-radius: 50%; background: $ground; z-index: 1; }
+.mu-sleeve__f { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; background: var(--art, var(--sb)); color: #ffffff; text-shadow: 0 1px 10px rgba(0, 0, 0, .45); box-shadow: 0 18px 40px rgba(17, 17, 16, .18); transition: transform .6s var(--ease), filter .6s var(--ease); }
+.mu-sleeve[data-out='true'] .mu-sleeve__f { filter: brightness(.82); }
+.mu-sleeve__f b { font-weight: 500; font-size: clamp(1rem, 1.5vw, 1.375rem); line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; }
+@keyframes mu-pull {
+  0% { transform: translateX(0) rotate(0deg) scale(1); z-index: 0; }
+  46% { transform: translateX(72%) rotate(160deg) scale(.96); z-index: 0; }
+  50% { z-index: 2; }
+  100% { transform: translateX(0) rotate(360deg) scale(1.04); z-index: 2; box-shadow: 0 26px 50px rgba(17, 17, 16, .38); }
+}
+@keyframes mu-tuck {
+  0% { transform: translateX(0) rotate(360deg) scale(1.04); z-index: 2; }
+  50% { z-index: 2; }
+  54% { transform: translateX(72%) rotate(200deg) scale(.96); z-index: 0; }
+  100% { transform: translateX(0) rotate(0deg) scale(1); z-index: 0; }
+}
+// Reduced motion: no pull. The record appears on its sleeve straight away.
+@media (prefers-reduced-motion: reduce) { .mu-sleeve__v { animation-duration: .01s !important; } }
+
+@media (max-width: #{$bp-desktop - 1px}) {
+  .mu-split > :first-child, .mu-split > :last-child, .mu-deck > :first-child, .mu-deck > :last-child { grid-column: 1 / -1; }
+  .mu-tt-wrap { max-width: 360px; margin: 0 auto; }
+  // Sideways, with snap: two sleeves and a peek of the next.
+  .mu-sleeves { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--gap)) / 2.25); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 28px; margin-bottom: -28px; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+  .mu-sleeves li { scroll-snap-align: start; }
+}
