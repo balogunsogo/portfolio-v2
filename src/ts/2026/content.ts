@@ -422,7 +422,7 @@ export const fitness = {
   shownOf: (shown: number, total: number): string => `${shown} of ${total} · tap one to watch`,
   scrollLeft: 'Scroll gallery left',
   scrollRight: 'Scroll gallery right',
-  socialNote: 'More on my socials. Not everything’s here.',
+  socialNote: 'More on my socials.',
   social: [
     { label: 'Instagram · @balogunoluwasogo ↗', href: `${INSTAGRAM}/`, external: true },
     { label: 'TikTok · @balogun_sogo ↗', href: TIKTOK, external: true },

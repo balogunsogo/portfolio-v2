@@ -16,7 +16,7 @@ export interface Config {
 }
 
 export const config: Config = {
-  status: 'draft',
+  status: 'live',
   asOf: null,
   recapDate: '2026-12-03',
 };
