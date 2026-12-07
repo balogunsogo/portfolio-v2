@@ -99,7 +99,7 @@
 .mu-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(247, 230, 218, .16); }
 .mu-facts b { display: block; font-weight: 500; font-size: 2.25rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .mu-facts span { display: block; font-size: .9375rem; color: map.get($music, muted); margin-top: 8px; }
-.cs-fig > .mu-deck-cap { grid-column: 1 / -1; width: 838px; max-width: 100%; }
+.cs-fig > .mu-deck-cap { grid-column: 1 / -1; }
 
 // Genres.
 .mu-genres { row-gap: 48px; }

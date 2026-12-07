@@ -32,7 +32,7 @@ body { margin: 0; background: $ground; }
 .t-body { font-size: 1.25rem; line-height: 1.4; letter-spacing: -.008em; text-wrap: pretty; max-width: 36rem; }
 .t-body + .t-body { margin-top: 1em; }
 .t-label, .t-cap { font-size: 1rem; line-height: 1.4; color: var(--muted); }
-.t-cap { text-wrap: pretty; max-width: 36rem; }
+.t-cap { text-wrap: pretty; }
 .t-mid { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; font-weight: 500; }
 @media (max-width: #{$bp-desktop - 1px}) {
   .t-display { font-size: clamp(3.5rem, 16.41vw, 7rem); line-height: .9; }
