@@ -8,9 +8,9 @@ const SITE_ORIGIN = 'https://www.balogunoluwasogo.com';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
- * Folders served on their own subdomain by a host rewrite in vercel.json. Their pages use the
+ * Folders served on their own subdomain by middleware.js at the repo root. Their pages use the
  * subdomain as canonical and are listed in that folder's own sitemap.xml and robots.txt
- * (which the rewrite serves at the subdomain root), never in the main sitemap: a sitemap may
+ * (which the middleware serves at the subdomain root), never in the main sitemap: a sitemap may
  * only list URLs on its own host. A page is listed only once its config says 'live' and its
  * robots noindex meta is gone; until then it is left out.
  */
