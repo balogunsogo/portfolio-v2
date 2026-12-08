@@ -613,7 +613,7 @@ const igr = `${INSTAGRAM}/reel/`;
 export const recap = {
   title: 'That’s the year, roughly.',
   indexAria: 'Recap by chapter',
-  calendar: { label: 'Some dates worth keeping', heading: 'Selected, not everything.', body: ['Click a marked day, or a month with a dot, to read it.'], tldrHides: 'body' } as TextBlock,
+  calendar: { label: 'Some dates worth keeping', heading: 'Selected dates.', body: ['Click a marked day, or a month with a dot, to read it.'], tldrHides: 'body' } as TextBlock,
   weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
   legend: [['date', 'Date'], ['hl', 'Highlight'], ['post', 'Posted'], ['month', 'Whole month']] as [string, string][],
   prev: 'Previous date', next: 'Next date',

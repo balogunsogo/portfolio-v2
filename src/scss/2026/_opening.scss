@@ -4,6 +4,13 @@
 
 .op { padding-top: 180px; }
 .op-year { display: flex; align-items: center; font-weight: 500; font-size: clamp(7rem, 27vw, 26rem); line-height: .8; letter-spacing: -.06em; margin-left: -.04em; user-select: none; }
+// Below desktop the year fills the line, ink to ink: sized from the hero's width (container
+// units, never vw), divided by the year's measured ink width in em (2's ink to 6's ink). The
+// left pull is the 2's measured side bearing, so the ink starts on the margin.
+@media (max-width: #{$bp-desktop - 1px}) {
+  .op .cs-hero__head { container-type: inline-size; }
+  .op-year { font-size: calc(100cqw / 2.079); margin-left: -.028em; }
+}
 .op-digit { display: inline-block; animation: op-in 1.1s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
 @keyframes op-in { from { opacity: 0; transform: translateY(30%); } }
 // The year's 0: a zero-shaped window of media (see opening.ts). One digit wide (.622em, less
