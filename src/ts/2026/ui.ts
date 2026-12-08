@@ -39,7 +39,7 @@ export function hero(id: string, title: string, sub: string, meta: MetaRow[] = [
       <h2 class="t-display" id="${esc(titleId)}">${esc(title)}</h2>
       <p class="t-sub">${esc(sub)}</p>
     </div>${meta.length ? `
-    <dl class="cs-meta">${meta.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl>` : ''}
+    <dl class="cs-meta">${meta.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v).replace(/\//g, '/<wbr>')}</dd></div>`).join('')}</dl>` : ''}
   </div>`;
 }
 
