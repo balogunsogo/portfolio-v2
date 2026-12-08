@@ -76,7 +76,7 @@ export const music = {
   units: [
     { key: 'min', label: 'Minutes', unit: 'minutes on Spotify' },
     { key: 'h', label: 'Hours', unit: 'hours and minutes on Spotify' },
-    { key: 'd', label: 'Days', unit: 'days, hours and minutes, back to back' },
+    { key: 'd', label: 'Days', unit: 'days, hours and minutes' },
   ] as const,
   gridLead: `Asake got ${asakeMinutes.toLocaleString('en-US')} of them.`,
   gridAria: '100 squares, 12 highlighted: Asake is about 12% of my Spotify minutes',
