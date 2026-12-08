@@ -103,10 +103,31 @@ export function init(root: HTMLElement): void {
   const flash = root.querySelector<HTMLElement>('[data-wa-static]');
   let flashes = 0;
 
+  // A channel name whose longest word is wider than the screen (Mrwhosetheboss on a phone) is
+  // set smaller until it fits; names with spaces still wrap. The photo is sized in em, so it
+  // scales with the name.
+  const fitName = (): void => {
+    const name = root.querySelector<HTMLElement>('[data-region="screen"] .wa-name');
+    if (!name) return;
+    name.style.fontSize = '';
+    if (name.scrollWidth <= name.clientWidth) return;
+    name.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(name).fontSize) * name.clientWidth / name.scrollWidth)}px`;
+  };
+  const screen = region(root, 'screen');
+  if (screen && 'ResizeObserver' in window) {
+    let lastWidth = 0;
+    new ResizeObserver(([entry]) => {
+      const width = Math.round(entry.contentRect.width);
+      if (width !== lastWidth) { lastWidth = width; fitName(); }
+    }).observe(screen);
+  }
+  void document.fonts?.ready.then(fitName);
+
   const go = (i: number): void => {
     const n = watching.channels.length;
     s.ch = (i + n) % n;
     render(region(root, 'screen'), screenView(s.ch));
+    fitName();
     root.querySelectorAll<HTMLElement>('[data-act="channel"]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.arg) === s.ch)));
     if (flash) {
       flashes++;
