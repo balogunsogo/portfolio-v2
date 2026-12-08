@@ -48,7 +48,9 @@ export const site = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sogobalogun/', external: true },
     { label: 'GitHub', href: 'https://github.com/balogunsogo', external: true },
     { label: 'Contra', href: 'https://contra.com/balogun_oluwasogo', external: true },
+    { label: 'Email', href: 'mailto:balogunoluwasogo@gmail.com' },
   ] as Link[],
+  elsewhere: 'Elsewhere',
 };
 
 // ---------- 01 music ----------

@@ -59,7 +59,7 @@ export function foot(label: string, href: string, text: string, color: string, a
   return `<div class="cs-foot">
     <div class="cs-foot__next">
       <p class="t-label">${esc(label)}</p>
-      <a class="cs-foot__link t-sub" href="${esc(href)}" style="--c: ${esc(color)}"><span class="cs-foot__dot" aria-hidden="true"></span>${esc(text)}</a>
+      <a class="cs-foot__link" href="${esc(href)}" style="--c: ${esc(color)}"><span class="cs-foot__dot" aria-hidden="true"></span>${esc(text)}</a>
     </div>${aside}
   </div>`;
 }
@@ -132,13 +132,19 @@ export function lagosTime(): string {
   }
 }
 
-/** Keeps every [data-lagos-time] element on the current Lagos time. */
+/** Keeps every [data-lagos-time] element on the current Lagos time, and turns the footer
+ * clock's hands (as the main site's clock.ts does, around the viewBox's centre). */
 export function startClock(): void {
   const tick = (): void => {
     const time = lagosTime();
-    document.querySelectorAll<HTMLElement>('[data-lagos-time]').forEach((el) => {
+    document.querySelectorAll<Element>('[data-lagos-time]').forEach((el) => {
       if (el.textContent !== time) el.textContent = time;
     });
+    const [h, m] = time.split(':').map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return;
+    const turn = (deg: number): string => `rotate(${deg} 48 48)`;
+    document.querySelectorAll('[data-clock-hour]').forEach((el) => el.setAttribute('transform', turn(((h % 12) + m / 60) * 30)));
+    document.querySelectorAll('[data-clock-minute]').forEach((el) => el.setAttribute('transform', turn(m * 6)));
   };
   tick();
   window.setInterval(tick, 15000);

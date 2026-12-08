@@ -62,8 +62,18 @@ function detail(i: number): string {
 export function markup(): string {
   const aside = `
     <div class="cs-foot__aside">
-      <p class="t-label">${esc(site.place)} · <span data-lagos-time></span></p>
-      <p class="cs-foot__links">${site.footLinks.map((l) => `<a href="${esc(l.href)}"${linkAttrs(l)}>${esc(l.label)}</a>`).join('')}</p>
+      <div class="cs-foot__meta">
+        <svg class="w-clock" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <circle class="w-clock__face" cx="48" cy="48" r="47.5"></circle>
+          <text class="w-clock__readout" x="25" y="48" data-lagos-time>--:--</text>
+          <text class="w-clock__readout" x="71" y="48">GMT+1</text>
+          <line class="w-clock__hand w-clock__hand--hour" x1="48" y1="48" x2="48" y2="24" data-clock-hour></line>
+          <line class="w-clock__hand" x1="48" y1="48" x2="48" y2="8" data-clock-minute></line>
+          <circle class="w-clock__pivot" cx="48" cy="48" r="2.5"></circle>
+        </svg>
+        <p class="sr-only">${esc(site.place)} · <span data-lagos-time></span> GMT+1</p>
+      </div>
+      <nav aria-label="${esc(site.elsewhere)}"><ul class="cs-foot__links" role="list">${site.footLinks.map((l) => `<li><a href="${esc(l.href)}"${linkAttrs(l)}>${esc(l.label)}</a></li>`).join('')}</ul></nav>
     </div>`;
   return `<div class="cs-hero">
     <div class="cs-hero__head">
