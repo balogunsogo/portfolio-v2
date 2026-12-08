@@ -4,7 +4,7 @@
 
 import { config } from './config.js';
 import { MONTHS, isoParts, longDate, recap, recapRows, site, type Moment } from './content.js';
-import { ICON, esc, foot, linkAttrs, mount, on, region, render } from './ui.js';
+import { ICON, esc, foot, linkAttrs, mount, on, reducedMotion, region, render } from './ui.js';
 
 const YEAR = Number(site.year);
 
@@ -107,6 +107,19 @@ export function init(root: HTMLElement): void {
     root.querySelectorAll<HTMLElement>('[data-act="moment"]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.arg) === j)));
     root.querySelectorAll<HTMLElement>('[data-cl-month]').forEach((m) => { m.dataset.on = String(Number(m.dataset.clMonth) === j); });
     render(region(root, 'detail'), detail(j));
+    showMonth(j);
+  };
+  // Below desktop the months scroll sideways: when the arrows reach a date in a month that isn't
+  // fully in view, the row (never the page) slides that month to the left edge, where it snaps.
+  const showMonth = (k: number): void => {
+    const row = region(root, 'months');
+    const month = row?.querySelector(`[data-act="moment"][data-arg="${k}"]`)?.closest<HTMLElement>('.cl-month');
+    if (!row || !month || row.scrollWidth <= row.clientWidth) return;
+    const r = row.getBoundingClientRect();
+    const m = month.getBoundingClientRect();
+    if (m.left >= r.left && m.right <= r.right) return;
+    const pad = parseFloat(getComputedStyle(row).scrollPaddingLeft) || 0;
+    row.scrollTo({ left: row.scrollLeft + m.left - r.left - pad, behavior: reducedMotion() ? 'auto' : 'smooth' });
   };
   on(root, 'click', '[data-act]', (el) => {
     if (el.dataset.act === 'moment') pick(Number(el.dataset.arg));
