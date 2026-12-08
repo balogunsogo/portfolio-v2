@@ -59,6 +59,9 @@ body { margin: 0; background: $ground; }
 .cs-text__label { grid-column: 1 / span 4; grid-row: 1; }
 .cs-text__h { grid-column: 1 / span 6; grid-row: 2; }
 .cs-text__b { grid-column: 7 / span 5; grid-row: 2; }
+// A one-line body sits on the heading's last baseline instead of its top. When stacked below
+// desktop, the two are in different rows and this has no effect.
+.cs-text--baseline > .cs-text__h, .cs-text--baseline > .cs-text__b { align-self: last baseline; }
 .cs-fig { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 16px; }
 .cs-fig > * { grid-column: 1 / -1; }
 .cs-panel { position: relative; background: var(--pbg, var(--panel)); color: var(--pfg, var(--ink)); padding: clamp(24px, 4.4vw, 64px); overflow: hidden; }

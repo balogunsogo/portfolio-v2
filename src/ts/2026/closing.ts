@@ -76,7 +76,7 @@ export function markup(): string {
       <a class="cl-row" href="${esc(r.href)}" style="--c: ${r.c}"><span class="v">${esc(r.v)}</span><span class="l">${esc(r.l)}</span></a>`).join('')}
     </nav>
     <div class="cs-section">
-      <div class="cs-text">
+      <div class="cs-text cs-text--baseline">
         <p class="t-label cs-text__label">${esc(recap.calendar.label)}</p>
         <h3 class="t-h cs-text__h">${esc(recap.calendar.heading)}</h3>
         <p class="t-body cs-text__b">${esc(recap.calendar.body[0])}</p>
