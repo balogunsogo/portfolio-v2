@@ -33,7 +33,7 @@ export function markup(): string {
   const d = work.dayJob;
   return `${hero('work', work.title, work.sub, work.meta)}
   <div class="cs-body">
-    <figure class="cs-fig">
+    <figure class="cs-fig wo-fig">
       <div class="g12 wo-ms" role="group" aria-label="${esc(work.timelineAria)}">
         <span class="wo-ms__fill" aria-hidden="true" style="width: ${fill(work.first)}%" data-wo-fill></span>
         <span class="t-label wo-ms__end wo-ms__end--start" aria-hidden="true">${esc(work.start)}</span>
