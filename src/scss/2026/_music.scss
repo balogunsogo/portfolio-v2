@@ -20,6 +20,10 @@
 .mu-note { margin-top: 14px; height: 32px; }
 .mu-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
 .mu-cell { aspect-ratio: 1; cursor: crosshair; transition: background .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i) * 6ms); }
+// Each square's cover (--bg) paints once the grid is near the viewport (music.ts sets data-near;
+// a <noscript> style in index.html paints it without JS), so the covers don't load with the page.
+.mu-cell { background: rgba(247, 230, 218, .12); }
+.mu-grid[data-near] .mu-cell { background: var(--bg); }
 .mu-grid[data-lit='false'] .mu-cell { background: rgba(247, 230, 218, .12) !important; }
 // The listening-time panel's background: the last hovered cover, blurred and faded across
 // the whole panel, under a vignette in the panel colour so the text stays clear.
@@ -149,6 +153,7 @@
 
 @media (max-width: #{$bp-desktop - 1px}) {
   .mu-split > :first-child, .mu-split > :last-child, .mu-deck > :first-child, .mu-deck > :last-child { grid-column: 1 / -1; }
+  .mu-genres__rank, .mu-genres__share { grid-column: 1 / -1; }
   .mu-tt-wrap { max-width: 360px; margin: 0 auto; }
   // Sideways, with snap: two sleeves and a peek of the next.
   .mu-sleeves { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--gap)) / 2.25); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 28px; margin-bottom: -28px; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }

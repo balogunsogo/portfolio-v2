@@ -25,7 +25,7 @@ function screenView(ch: number): string {
   const m = channelFor(c.name);
   return `<div class="w-swap wa-show">
             ${videos(c.name)}
-            <p class="wa-name">${m ? `<img class="wa-avatar" src="${esc(m.avatar)}" alt="" width="240" height="240" decoding="async">` : ''}<span>${esc(c.name)}</span></p>${c.top ? `
+            <p class="wa-name">${m ? `<img class="wa-avatar" src="${esc(m.avatar)}" alt="" width="240" height="240" loading="lazy" decoding="async">` : ''}<span>${esc(c.name)}</span></p>${c.top ? `
             <span class="wa-badge">${esc(watching.badge)}</span>` : ''}
             <p class="wa-open"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(watching.openChannel)}</a></p>
           </div>`;
@@ -103,10 +103,38 @@ export function init(root: HTMLElement): void {
   const flash = root.querySelector<HTMLElement>('[data-wa-static]');
   let flashes = 0;
 
+  // Every channel name shares one size: the largest at which each name's longest word fits the
+  // screen (Mrwhosetheboss sets it on a phone). Names with spaces still wrap. Each name is
+  // measured in the current one's place; the photo is sized in em, so it scales with the name.
+  const fitName = (): void => {
+    const name = root.querySelector<HTMLElement>('[data-region="screen"] .wa-name');
+    const text = name?.querySelector('span');
+    if (!name || !text) return;
+    name.style.fontSize = '';
+    const shown = text.textContent;
+    let scale = 1;
+    for (const c of watching.channels) {
+      text.textContent = c.name;
+      if (name.scrollWidth > name.clientWidth) scale = Math.min(scale, name.clientWidth / name.scrollWidth);
+    }
+    text.textContent = shown;
+    if (scale < 1) name.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(name).fontSize) * scale)}px`;
+  };
+  const screen = region(root, 'screen');
+  if (screen && 'ResizeObserver' in window) {
+    let lastWidth = 0;
+    new ResizeObserver(([entry]) => {
+      const width = Math.round(entry.contentRect.width);
+      if (width !== lastWidth) { lastWidth = width; fitName(); }
+    }).observe(screen);
+  }
+  void document.fonts?.ready.then(fitName);
+
   const go = (i: number): void => {
     const n = watching.channels.length;
     s.ch = (i + n) % n;
     render(region(root, 'screen'), screenView(s.ch));
+    fitName();
     root.querySelectorAll<HTMLElement>('[data-act="channel"]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.arg) === s.ch)));
     if (flash) {
       flashes++;

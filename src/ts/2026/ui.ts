@@ -23,6 +23,8 @@ export const ICON = {
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>',
   shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>',
   replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>',
 };
 
 /** target/rel for a content link. */
@@ -37,7 +39,7 @@ export function hero(id: string, title: string, sub: string, meta: MetaRow[] = [
       <h2 class="t-display" id="${esc(titleId)}">${esc(title)}</h2>
       <p class="t-sub">${esc(sub)}</p>
     </div>${meta.length ? `
-    <dl class="cs-meta">${meta.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl>` : ''}
+    <dl class="cs-meta">${meta.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v).replace(/\//g, '/<wbr>')}</dd></div>`).join('')}</dl>` : ''}
   </div>`;
 }
 
@@ -53,11 +55,10 @@ export function textBlock(block: TextBlock, body?: string): string {
 }
 
 /** The "Next" block at the foot of a chapter. */
-export function foot(label: string, href: string, text: string, color: string, aside = ''): string {
+export function foot(href: string, text: string, aside = ''): string {
   return `<div class="cs-foot">
     <div class="cs-foot__next">
-      <p class="t-label">${esc(label)}</p>
-      <a class="cs-foot__link t-sub" href="${esc(href)}" style="--c: ${esc(color)}"><span class="cs-foot__dot" aria-hidden="true"></span>${esc(text)}</a>
+      <a class="cs-foot__link" href="${esc(href)}">${esc(text)}</a>
     </div>${aside}
   </div>`;
 }
@@ -130,13 +131,19 @@ export function lagosTime(): string {
   }
 }
 
-/** Keeps every [data-lagos-time] element on the current Lagos time. */
+/** Keeps every [data-lagos-time] element on the current Lagos time, and turns the footer
+ * clock's hands (as the main site's clock.ts does, around the viewBox's centre). */
 export function startClock(): void {
   const tick = (): void => {
     const time = lagosTime();
-    document.querySelectorAll<HTMLElement>('[data-lagos-time]').forEach((el) => {
+    document.querySelectorAll<Element>('[data-lagos-time]').forEach((el) => {
       if (el.textContent !== time) el.textContent = time;
     });
+    const [h, m] = time.split(':').map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return;
+    const turn = (deg: number): string => `rotate(${deg} 48 48)`;
+    document.querySelectorAll('[data-clock-hour]').forEach((el) => el.setAttribute('transform', turn(((h % 12) + m / 60) * 30)));
+    document.querySelectorAll('[data-clock-minute]').forEach((el) => el.setAttribute('transform', turn(m * 6)));
   };
   tick();
   window.setInterval(tick, 15000);

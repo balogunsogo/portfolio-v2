@@ -15,7 +15,7 @@ import { esc, isDesktop, mount, on, reducedMotion, region, render } from './ui.j
 // sits at 758 (half-leading -200 plus the 958 ascent). Pictures whose edges are as pale as
 // the page are skipped, so the zero never loses its outline.
 const ZERO = { advance: 622, baseline: 758, cx: 312, cy: 399, rx: 220, ry: 334 };
-const CYCLE_MS = 2000;
+const CYCLE_MS = 1000;
 /** The picture the markup starts on: dark, so the zero reads at once. */
 const FIRST = 'M$NEY Live in London';
 
@@ -186,7 +186,8 @@ export function init(root: HTMLElement): void {
   const queue = (): void => { if (!frame) frame = requestAnimationFrame(update); };
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
-  update();
+  // The first reading waits for a frame, so starting up never forces a layout of its own.
+  queue();
 
   // Keyboard focus brings the row to the middle, where scrolling shows its preview.
   // A mouse click is left alone: it follows the link.
@@ -195,7 +196,7 @@ export function init(root: HTMLElement): void {
     row.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
   });
 
-  // The zero's pictures: a new one every 2 seconds while the hero is on screen and the tab
+  // The zero's pictures: a new one every second while the hero is on screen and the tab
   // is visible. Reduced motion starts paused; the button pauses and plays either way.
   const disc = root.querySelector<HTMLElement>('[data-disc]');
   const imgs = disc ? [...disc.querySelectorAll<SVGImageElement>('.op-win__img')] : [];

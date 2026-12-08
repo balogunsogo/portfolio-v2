@@ -157,7 +157,7 @@ function sleeves(): string {
 export function markup(): string {
   const s = initial();
   const b = big(s.unit, derived.spotifyMinutes);
-  const cells = Array.from({ length: 100 }, (_, i) => `<span class="mu-cell" data-cell="${i}"${i >= derived.asakeSquares ? ' data-other="true"' : ''} style="--i: ${i}; background: ${cellBg(i, 0)}"></span>`).join('');
+  const cells = Array.from({ length: 100 }, (_, i) => `<span class="mu-cell" data-cell="${i}"${i >= derived.asakeSquares ? ' data-other="true"' : ''} style="--i: ${i}; --bg: ${cellBg(i, 0)}"></span>`).join('');
   const cur = rows(s)[s.idx];
   return `${hero('music', music.title, music.sub, music.meta)}
   <div class="cs-body">
@@ -207,7 +207,7 @@ export function markup(): string {
           <div class="mu-facts" data-region="facts">${facts(s)}</div>
         </div>
       </div>
-      <p class="t-cap cs-fig__cap mu-deck-cap">${esc(music.deckCaption)}${m() ? `<span class="mu-attr">${esc(music.player.attribution)}</span>` : ''}</p>
+      <p class="t-cap cs-fig__cap mu-deck-cap">${esc(music.deckCaption)}${m() && music.player.attribution ? `<span class="mu-attr">${esc(music.player.attribution)}</span>` : ''}</p>
     </figure>
 
     ${textBlock(music.genres)}
@@ -271,6 +271,15 @@ export function init(root: HTMLElement): void {
     if (bigEl) bigEl.textContent = b.v;
     if (unitEl) unitEl.textContent = b.u;
   };
+  // The hundred covers download once the grid is within a screen of view, not with the page.
+  if (grid && 'IntersectionObserver' in window) {
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      grid.dataset.near = 'true';
+    }, { rootMargin: '100% 0px' });
+    near.observe(grid);
+  } else grid?.setAttribute('data-near', 'true');
   const heroPanel = root.querySelector<HTMLElement>('[data-mu-hero]');
   if (!reducedMotion() && heroPanel && 'IntersectionObserver' in window) {
     count = '0';
@@ -311,7 +320,7 @@ export function init(root: HTMLElement): void {
     const i = Number(cell.dataset.cell);
     const f = (flips.get(i) ?? 0) + 1;
     flips.set(i, f);
-    cell.style.background = cellBg(i, f);
+    cell.style.setProperty('--bg', cellBg(i, f));
     showBg(cellArt(i, f, true));
     cell.classList.remove('is-flip');
     void cell.offsetWidth;

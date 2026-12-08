@@ -40,3 +40,7 @@ $recap: (highlight: #ff6a2a, posted: #cfcbc0);
 
 // The record in the Opening year and the sleeves' label colour.
 $record-label: #ff6a2a;
+
+// The footer link ("Back to the top ↑") measured in em at its letter-spacing, so its size can
+// be capped to keep it on one line. Re-measure if that copy changes.
+$foot-em: 6.47;

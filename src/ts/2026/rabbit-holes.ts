@@ -87,7 +87,7 @@ export function markup(): string {
         <p class="sr-only" aria-live="polite" data-ra-say></p>
         <div data-region="detail">${detail(CUE)}</div>
       </div>
-      <p class="t-cap cs-fig__cap">${esc(rabbit.caption)}</p>
+      <p class="t-cap cs-fig__cap">${esc(rabbit.caption)}<span class="ra-cap-game"> ${esc(rabbit.captionGame)}</span></p>
     </figure>
   </div>`;
 }

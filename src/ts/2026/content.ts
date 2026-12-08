@@ -48,7 +48,9 @@ export const site = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sogobalogun/', external: true },
     { label: 'GitHub', href: 'https://github.com/balogunsogo', external: true },
     { label: 'Contra', href: 'https://contra.com/balogun_oluwasogo', external: true },
+    { label: 'Email', href: 'mailto:balogunoluwasogo@gmail.com' },
   ] as Link[],
+  elsewhere: 'Elsewhere',
 };
 
 // ---------- 01 music ----------
@@ -76,14 +78,14 @@ export const music = {
   units: [
     { key: 'min', label: 'Minutes', unit: 'minutes on Spotify' },
     { key: 'h', label: 'Hours', unit: 'hours and minutes on Spotify' },
-    { key: 'd', label: 'Days', unit: 'days, hours and minutes, back to back' },
+    { key: 'd', label: 'Days', unit: 'days, hours and minutes' },
   ] as const,
   gridLead: `Asake got ${asakeMinutes.toLocaleString('en-US')} of them.`,
   gridAria: '100 squares, 12 highlighted: Asake is about 12% of my Spotify minutes',
   gridNote: 'Top 0.5% of Asake listeners, no. 126,825.',
   twoApps: { label: 'Two apps', heading: 'Counted separately, on purpose.', body: ['I listen on both Spotify and YouTube Music, so I’ve kept their numbers apart. Asake and BNXN came out on top on both anyway.'], tldrHides: 'block' } as TextBlock,
   deckHint: 'Tap a row, or drag the record to scrub',
-  deckCaption: 'Each pick opens the track on the platform you’re viewing first, with the others beside it. Play counts only appear where the apps showed them.',
+  deckCaption: 'Previews and artwork from Apple Music',
   platforms: { spotify: 'Spotify', ytm: 'YouTube Music' } as Record<MusicPlatform, string>,
   lists: { artists: 'Artists', songs: 'Songs', albums: 'Albums' } as Record<MusicList, string>,
   data: {
@@ -162,7 +164,7 @@ export const music = {
     playing: 'Playing',
     paused: 'Paused',
     unavailable: 'Preview unavailable',
-    attribution: 'Previews and artwork from Apple Music',
+    attribution: '',
     photo: 'Photo:',
   },
   rightNow: {
@@ -357,7 +359,7 @@ export const fitness = {
   meta: [
     { k: 'Latest run', v: '11.80 km, 1:15:21 moving' },
     { k: '5K PR', v: '29:23, down from 33:14' },
-    { k: 'Lifting goal', v: '200 kg beltless, set Sep 1' },
+    { k: 'Lifting goal', v: '200 kg beltless' },
     { k: 'Taekwondo', v: 'Since 2015' },
   ] as MetaRow[],
   run: { label: 'Dec 6 · morning run · new 5K PR', km: 11.8, seconds: 4521, finish: '1:15:21', pace: '6:23 /km', place: 'Lagos · 11.80 km' },
@@ -418,6 +420,8 @@ export const fitness = {
   viewerPlaceholder: (kind: 'image' | 'video', date: string): string => `${kind === 'image' ? 'Photos' : 'The clip'} from ${date} goes here`,
   openViewer: (date: string, title: string): string => `${date}, ${title}. Open viewer.`,
   original: 'Original post',
+  playClip: 'Play the clip',
+  pauseClip: 'Pause the clip',
   // The gallery's foot, as Film & TV's shelf.
   shownOf: (shown: number, total: number): string => `${shown} of ${total} · tap one to watch`,
   scrollLeft: 'Scroll gallery left',
@@ -436,7 +440,7 @@ export const fitness = {
   addAria: 'Add plates',
   undo: 'Undo',
   loadGoal: 'Load the goal',
-  msgGoal: '200 kg. That’s the number I’m chasing. Not lifted yet.',
+  msgGoal: 'That’s the number I’m chasing',
   msgEmpty: 'Empty bar. Add some plates.',
   msgLeft: (kg: number): string => `${kg} kg to go.`,
   taekwondo: { label: 'Taekwondo', heading: 'Since 2015. Less of it lately.', since: '2015', before: 'It turned into something else this year: a fighting game in the browser. That’s in ', link: 'the next chapter', after: '.' },
@@ -519,7 +523,7 @@ export const work = {
     { k: 'Employer', v: 'AXA Mansard' },
     { k: 'Role', v: 'Intermediate Software Engineer, since September' },
     { k: 'Study', v: 'Master of IT, Miva Open University' },
-    { k: 'Certificates', v: 'Google Cybersecurity, Google AI' },
+    { k: 'Certificates', v: 'Google Cybersecurity, Google AI, McKinsey Forward Program' },
   ] as MetaRow[],
   timelineAria: 'Milestones in 2026',
   start: 'Jan', end: 'Dec',
@@ -529,8 +533,8 @@ export const work = {
       body: 'Started in May, still in progress.', tags: ['Software Engineering', 'Miva Open University'] },
     { month: 9, when: 'September', short: 'Promoted', col: '9 / span 2', title: 'Intermediate Software Engineer', sub: 'AXA Mansard · promoted',
       body: 'Promoted at AXA Mansard, where most of my year went into enterprise insurance applications and the releases that ship them.', tags: ['Systems integration', 'Multi-step forms', 'Admin workflows', 'Claims'] },
-    { month: 11, when: 'November', short: 'Certificates', col: '11 / span 2', title: 'Two Google Professional Certificates', sub: 'Google AI and Google Cybersecurity · completed',
-      body: 'Google AI finished on November 2, Google Cybersecurity on November 22.', tags: ['AI', 'Security'] },
+    { month: 11, when: 'November', short: 'Certificates', col: '11 / span 2', title: 'Three certificates', sub: 'Google AI, Google Cybersecurity and the McKinsey Forward Program · completed',
+      body: 'Google AI finished on November 2 and Google Cybersecurity on November 22. The McKinsey Forward Program certificate came in on December 7.', tags: ['AI', 'Security', 'McKinsey Forward'] },
   ] as Milestone[],
   caption: 'Tap a milestone.',
   dayJob: {
@@ -591,7 +595,9 @@ export const rabbit = {
   /** The right-hand column's order, by index into `holes`, so the curves cross. */
   outOrder: [4, 0, 3, 1, 5, 2],
   open: 'Open ',
-  caption: 'Areas I spent time in. Join each one to where it went: drag across, or tap one on each side.',
+  // The second sentence describes the matching game, so it shows only from 1024px, where the game is.
+  caption: 'Areas I spent time in.',
+  captionGame: 'Join each one to where it went: drag across, or tap one on each side.',
   /** The pair already joined, as a cue: an index into `holes`, joined to its own outcome. */
   cue: 0,
   matched: (n: number, total: number) => (n === total ? `All ${total} matched` : `${n} of ${total} matched`),
@@ -613,7 +619,7 @@ const igr = `${INSTAGRAM}/reel/`;
 export const recap = {
   title: 'That’s the year, roughly.',
   indexAria: 'Recap by chapter',
-  calendar: { label: 'Some dates worth keeping', heading: 'Selected, not everything.', body: ['Click a marked day, or a month with a dot, to read it.'], tldrHides: 'body' } as TextBlock,
+  calendar: { label: 'Some dates worth keeping', heading: 'Selected dates.', body: ['Click a marked day, or a month with a dot, to read it.'], tldrHides: 'body' } as TextBlock,
   weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
   legend: [['date', 'Date'], ['hl', 'Highlight'], ['post', 'Posted'], ['month', 'Whole month']] as [string, string][],
   prev: 'Previous date', next: 'Next date',
@@ -650,7 +656,6 @@ export const recap = {
     { month: 11, day: 2, text: 'Dojang gets new arenas: Championship Arena, Courtyard, Community Gym', kind: 'date', href: 'https://dojang.balogunoluwasogo.com', go: 'Play Dojang' },
     { month: 11, day: 6, text: '11.80 km morning run, with a new 5K PR: 29:23', kind: 'hl', href: '#fitness', go: 'Fitness & sports' },
   ] as Moment[],
-  startAgain: 'Start again',
   backToTop: 'Back to the top ↑',
 };
 

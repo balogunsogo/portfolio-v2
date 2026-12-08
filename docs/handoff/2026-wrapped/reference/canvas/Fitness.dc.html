@@ -27,7 +27,7 @@ body{margin:0}
     <dl class="cs-meta">
       <div><dt>Running PR</dt><dd>5.03 km in 33:16</dd></div>
       <div><dt>Pace</dt><dd>6:36 per km</dd></div>
-      <div><dt>Lifting goal</dt><dd>200 kg beltless, set Sep 1</dd></div>
+      <div><dt>Lifting goal</dt><dd>200 kg beltless</dd></div>
       <div><dt>Taekwondo</dt><dd>Since 2015</dd></div>
     </dl>
   </div>
@@ -286,7 +286,7 @@ class Component extends DCLogic {
     const sum = plates.reduce((a, b) => a + b, 0);
     const total = 20 + 2 * sum;
     const left = 200 - total;
-    const msg = total === 200 ? '200 kg. That’s the number I’m chasing. Not lifted yet.' : total === 20 ? 'Empty bar. Add some plates.' : left + ' kg to go.';
+    const msg = total === 200 ? 'That’s the number I’m chasing' : total === 20 ? 'Empty bar. Add some plates.' : left + ' kg to go.';
     return {
       copy: () => this.copyLink('fitness'),
       copyLabel: s.copied ? 'Link copied' : 'Copy link',

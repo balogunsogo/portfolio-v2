@@ -26,8 +26,18 @@
   .wo-detail__when, .wo-detail__h, .wo-detail__b { grid-column: 1 / -1; grid-row: auto; }
   .wo-detail__b { margin-top: 16px; }
 }
+// Phones: a vertical list. A rail runs down the left through each milestone's dot, and each row
+// reads month, then title, evenly spaced (the months already give the order). "Jan" and "Dec"
+// go, and the caption sits right under the list, above the detail.
 @media (max-width: 760px) {
-  .wo-ms { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
-  .wo-ms .wo-ms__b { grid-column: auto !important; }
-  .wo-ms__fill { display: none; }
+  .wo-ms { display: flex; flex-direction: column; margin-top: 0; padding-top: 0; border-top: 0; }
+  .wo-ms::before { content: ''; position: absolute; left: 8px; top: 28px; bottom: 28px; width: 2px; background: var(--line2); }
+  .wo-ms__fill, .wo-ms__end { display: none; }
+  .wo-ms .wo-ms__b { grid-column: auto !important; flex-direction: row; align-items: baseline; gap: 12px; width: 100%; min-height: 56px; padding: 16px 0 16px 36px; }
+  .wo-ms__dot { top: 50%; left: 0; margin-top: -9px; }
+  .wo-ms__when { flex: none; min-width: 5.5em; }
+  .wo-fig > .wo-ms { order: 1; }
+  .wo-fig > .cs-fig__cap { order: 2; }
+  .wo-fig > [data-region='detail'] { order: 3; }
+  .wo-fig .wo-detail { margin-top: 24px; }
 }
