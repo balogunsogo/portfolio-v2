@@ -55,11 +55,10 @@ export function textBlock(block: TextBlock, body?: string): string {
 }
 
 /** The "Next" block at the foot of a chapter. */
-export function foot(label: string, href: string, text: string, color: string, aside = ''): string {
+export function foot(href: string, text: string, aside = ''): string {
   return `<div class="cs-foot">
     <div class="cs-foot__next">
-      <p class="t-label">${esc(label)}</p>
-      <a class="cs-foot__link" href="${esc(href)}" style="--c: ${esc(color)}"><span class="cs-foot__dot" aria-hidden="true"></span>${esc(text)}</a>
+      <a class="cs-foot__link" href="${esc(href)}">${esc(text)}</a>
     </div>${aside}
   </div>`;
 }

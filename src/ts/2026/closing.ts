@@ -104,7 +104,7 @@ export function markup(): string {
       </div>
     </div>
   </div>
-  ${foot(recap.startAgain, '#top', recap.backToTop, '#FF6A2A', aside)}`;
+  ${foot('#top', recap.backToTop, aside)}`;
 }
 
 export function init(root: HTMLElement): void {

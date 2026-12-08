@@ -69,13 +69,16 @@ body { margin: 0; background: $ground; }
 // The footer follows the case studies' (src/scss/_case.scss, .case-foot): the label, the link at
 // their display size, and the home page's analog Lagos clock beside the links, stacked.
 .cs-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 160px; font-size: 1rem; line-height: 1.4; }
-.cs-foot__next { grid-column: 1 / span 8; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; container-type: inline-size; }
+.cs-foot__next { grid-column: 1 / span 8; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; container-type: inline-size; }
 // The case studies' display size, capped so "Back to the top ↑" keeps to one line in its column
 // (the cap is the column's width over the line's measured width in em).
 .cs-foot__link { display: inline-flex; align-items: baseline; gap: 0; white-space: nowrap; font-weight: 500; font-size: min(clamp(6rem, calc(85vw / 9), 11.5rem), calc(100cqw / #{$foot-em})); line-height: .88; letter-spacing: -.045em; margin-left: -.03em; }
-// The dot has no width until hover or focus, so the link's text starts on the page edge.
-.cs-foot__dot { display: inline-block; width: 0; height: .5em; border-radius: 50%; background: var(--c, var(--ink)); transition: width .4s var(--ease), margin .4s var(--ease); margin-right: 0; }
-.cs-foot__link:hover .cs-foot__dot, .cs-foot__link:focus-visible .cs-foot__dot { width: .5em; margin-right: .3em; }
+.cs-foot__link { color: var(--ink); transition: color .2s ease; }
+// Desktop: the link's baseline sits on the last link's (Email): that baseline is 12.25px above
+// the footer's bottom, and the link's own baseline is .088em above its box's bottom.
+@media (min-width: $bp-desktop) { .cs-foot__link { margin-bottom: calc(12.25px - .088em); } }
+.cs-foot__link:hover { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .cs-foot__link { transition: none; } }
 .cs-foot__aside { grid-column: 9 / span 4; align-self: end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
 .cs-foot__links { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .cs-foot__links a { display: inline-block; padding: 6px 0; color: var(--ink); transition: color .2s ease; }
@@ -97,7 +100,8 @@ body { margin: 0; background: $ground; }
   .cs-text__label, .cs-text__h, .cs-text__b { grid-column: 1 / -1; grid-row: auto; }
   .cs-text__b { padding-top: 6px; }
   .cs-foot { display: flex; flex-direction: column; gap: 48px; margin-top: 104px; font-size: .9375rem; }
-  .cs-foot__next { gap: 12px; }
+  // Full width: the link's size is read from this column's width.
+  .cs-foot__next { align-self: stretch; gap: 12px; }
   .cs-foot__link { font-size: min(clamp(3.5rem, calc(640vw / 39), 7rem), calc(100cqw / #{$foot-em})); line-height: .9; min-height: 44px; }
   .cs-foot__aside { align-self: stretch; column-gap: 16px; }
   // As the case studies' footer: the links 4px apart, each keeping 6px of tap padding.

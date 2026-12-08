@@ -656,7 +656,6 @@ export const recap = {
     { month: 11, day: 2, text: 'Dojang gets new arenas: Championship Arena, Courtyard, Community Gym', kind: 'date', href: 'https://dojang.balogunoluwasogo.com', go: 'Play Dojang' },
     { month: 11, day: 6, text: '11.80 km morning run, with a new 5K PR: 29:23', kind: 'hl', href: '#fitness', go: 'Fitness & sports' },
   ] as Moment[],
-  startAgain: 'Start again',
   backToTop: 'Back to the top ↑',
 };
 
