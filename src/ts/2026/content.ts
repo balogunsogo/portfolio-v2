@@ -357,7 +357,7 @@ export const fitness = {
   meta: [
     { k: 'Latest run', v: '11.80 km, 1:15:21 moving' },
     { k: '5K PR', v: '29:23, down from 33:14' },
-    { k: 'Lifting goal', v: '200 kg beltless, set Sep 1' },
+    { k: 'Lifting goal', v: '200 kg beltless' },
     { k: 'Taekwondo', v: 'Since 2015' },
   ] as MetaRow[],
   run: { label: 'Dec 6 · morning run · new 5K PR', km: 11.8, seconds: 4521, finish: '1:15:21', pace: '6:23 /km', place: 'Lagos · 11.80 km' },

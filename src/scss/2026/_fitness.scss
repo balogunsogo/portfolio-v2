@@ -126,7 +126,12 @@
 .sc-dlg__nav.fi-dlg__nav { border-top-color: rgba(243, 242, 238, .14); }
 .fi-dlg__nav button { color: map.get($fitness, dark-fg); }
 .fi-dlg .sc-dlg__nav button:hover b { color: #ff7a5c; }
-@media (max-width: 760px) { .fi-mm { aspect-ratio: 4 / 5; } }
+// Phones: Film & TV's layout. One column, the media in a 16:10 band across the top (the clip
+// letterboxed inside it), the details below.
+@media (max-width: 760px) {
+  .fi-dlg { grid-template-columns: minmax(0, 1fr); }
+  .fi-mm, .fi-mm[data-kind='photo'] { aspect-ratio: 16 / 10; max-height: none; }
+}
 
 // Plate loader. The plates are content colours (competition plate colours).
 .fi-load { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-items: center; }
