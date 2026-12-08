@@ -103,15 +103,22 @@ export function init(root: HTMLElement): void {
   const flash = root.querySelector<HTMLElement>('[data-wa-static]');
   let flashes = 0;
 
-  // A channel name whose longest word is wider than the screen (Mrwhosetheboss on a phone) is
-  // set smaller until it fits; names with spaces still wrap. The photo is sized in em, so it
-  // scales with the name.
+  // Every channel name shares one size: the largest at which each name's longest word fits the
+  // screen (Mrwhosetheboss sets it on a phone). Names with spaces still wrap. Each name is
+  // measured in the current one's place; the photo is sized in em, so it scales with the name.
   const fitName = (): void => {
     const name = root.querySelector<HTMLElement>('[data-region="screen"] .wa-name');
-    if (!name) return;
+    const text = name?.querySelector('span');
+    if (!name || !text) return;
     name.style.fontSize = '';
-    if (name.scrollWidth <= name.clientWidth) return;
-    name.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(name).fontSize) * name.clientWidth / name.scrollWidth)}px`;
+    const shown = text.textContent;
+    let scale = 1;
+    for (const c of watching.channels) {
+      text.textContent = c.name;
+      if (name.scrollWidth > name.clientWidth) scale = Math.min(scale, name.clientWidth / name.scrollWidth);
+    }
+    text.textContent = shown;
+    if (scale < 1) name.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(name).fontSize) * scale)}px`;
   };
   const screen = region(root, 'screen');
   if (screen && 'ResizeObserver' in window) {
