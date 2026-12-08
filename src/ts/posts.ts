@@ -9,6 +9,13 @@ export interface Post {
 
 export const posts: readonly Post[] = [
   {
+    slug: 'what-if-my-entire-year-had-a-wrapped',
+    title: 'What If My Entire Year Had a Wrapped?',
+    description: 'Bringing the fragments of my year together, and having some fun building the experience.',
+    published: '2026-12-08',
+    readingMinutes: 6, // 1,267 words of body copy, at about 200 words a minute.
+  },
+  {
     slug: 'metrics-not-just-for-metrics-sake',
     title: 'Metrics, Not Just for Metrics’ Sake',
     description: 'Why I built JobTrackr’s Insights module, and what I actually want to learn from the numbers.',
