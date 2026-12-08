@@ -438,7 +438,7 @@ export const fitness = {
   addAria: 'Add plates',
   undo: 'Undo',
   loadGoal: 'Load the goal',
-  msgGoal: '200 kg. That’s the number I’m chasing. Not lifted yet.',
+  msgGoal: 'That’s the number I’m chasing',
   msgEmpty: 'Empty bar. Add some plates.',
   msgLeft: (kg: number): string => `${kg} kg to go.`,
   taekwondo: { label: 'Taekwondo', heading: 'Since 2015. Less of it lately.', since: '2015', before: 'It turned into something else this year: a fighting game in the browser. That’s in ', link: 'the next chapter', after: '.' },
