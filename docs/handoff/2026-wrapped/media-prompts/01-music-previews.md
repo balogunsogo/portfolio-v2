@@ -21,7 +21,7 @@ Run this only after the base build from `../PROMPT.md` is merged.
    - the Now Playing blurred background;
    - the Asake 4,350-minute grid, where each cell is different Asake art and hovering swaps it;
    - the album sleeves, where the record pulled from a sleeve carries the same art.
-4. **Attribution:** show a small "Previews and artwork from Apple Music" line in the figure caption.
+4. **Attribution:** show a small "" line in the figure caption.
 5. **Behaviour rules:**
    - No autoplay.
    - Stop on `visibilitychange` (hidden) and when the chapter leaves the viewport.

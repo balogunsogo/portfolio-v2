@@ -207,7 +207,7 @@ export function markup(): string {
           <div class="mu-facts" data-region="facts">${facts(s)}</div>
         </div>
       </div>
-      <p class="t-cap cs-fig__cap mu-deck-cap">${esc(music.deckCaption)}${m() ? `<span class="mu-attr">${esc(music.player.attribution)}</span>` : ''}</p>
+      <p class="t-cap cs-fig__cap mu-deck-cap">${esc(music.deckCaption)}${m() && music.player.attribution ? `<span class="mu-attr">${esc(music.player.attribution)}</span>` : ''}</p>
     </figure>
 
     ${textBlock(music.genres)}

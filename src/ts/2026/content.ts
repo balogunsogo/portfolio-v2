@@ -83,7 +83,7 @@ export const music = {
   gridNote: 'Top 0.5% of Asake listeners, no. 126,825.',
   twoApps: { label: 'Two apps', heading: 'Counted separately, on purpose.', body: ['I listen on both Spotify and YouTube Music, so I’ve kept their numbers apart. Asake and BNXN came out on top on both anyway.'], tldrHides: 'block' } as TextBlock,
   deckHint: 'Tap a row, or drag the record to scrub',
-  deckCaption: 'Each pick opens the track on the platform you’re viewing first, with the others beside it. Play counts only appear where the apps showed them.',
+  deckCaption: 'Previews and artwork from Apple Music',
   platforms: { spotify: 'Spotify', ytm: 'YouTube Music' } as Record<MusicPlatform, string>,
   lists: { artists: 'Artists', songs: 'Songs', albums: 'Albums' } as Record<MusicList, string>,
   data: {
@@ -162,7 +162,7 @@ export const music = {
     playing: 'Playing',
     paused: 'Paused',
     unavailable: 'Preview unavailable',
-    attribution: 'Previews and artwork from Apple Music',
+    attribution: '',
     photo: 'Photo:',
   },
   rightNow: {
@@ -519,7 +519,7 @@ export const work = {
     { k: 'Employer', v: 'AXA Mansard' },
     { k: 'Role', v: 'Intermediate Software Engineer, since September' },
     { k: 'Study', v: 'Master of IT, Miva Open University' },
-    { k: 'Certificates', v: 'Google Cybersecurity, Google AI' },
+    { k: 'Certificates', v: 'Google Cybersecurity, Google AI, McKinsey Forward Program' },
   ] as MetaRow[],
   timelineAria: 'Milestones in 2026',
   start: 'Jan', end: 'Dec',
