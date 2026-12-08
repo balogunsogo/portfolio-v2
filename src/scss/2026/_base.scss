@@ -61,7 +61,6 @@ body { margin: 0; background: $ground; }
 .cs-text__b { grid-column: 7 / span 5; grid-row: 2; }
 .cs-fig { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 16px; }
 .cs-fig > * { grid-column: 1 / -1; }
-.cs-fig > .cs-fig__cap { grid-column: 1 / span 6; }
 .cs-panel { position: relative; background: var(--pbg, var(--panel)); color: var(--pfg, var(--ink)); padding: clamp(24px, 4.4vw, 64px); overflow: hidden; }
 .cs-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 160px; padding-top: 24px; border-top: 1px solid var(--line); }
 .cs-foot__next { grid-column: 1 / span 8; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -81,7 +80,6 @@ body { margin: 0; background: $ground; }
   .cs-section { gap: 36px; }
   .cs-text__label, .cs-text__h, .cs-text__b { grid-column: 1 / -1; grid-row: auto; }
   .cs-text__b { padding-top: 6px; }
-  .cs-fig > .cs-fig__cap { grid-column: 1 / -1; }
   .cs-foot { margin-top: 104px; }
   .cs-foot__next, .cs-foot__aside { grid-column: 1 / -1; }
   .cs-foot__aside { text-align: left; margin-top: 24px; }
