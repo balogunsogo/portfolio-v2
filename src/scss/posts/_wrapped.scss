@@ -1,0 +1,477 @@
+@use 'sass:map';
+@use '../tokens' as *;
+@use '../case';
+// The Wrapped's own tokens, so the excerpts below stay in step with the 2026 page. Compile-time
+// only: this essay never loads 2026.css or the 2026 scripts.
+@use '../2026/tokens' as w;
+
+// "What If My Entire Year Had a Wrapped?" (sixth essay). Everything is scoped to .wx-essay.
+// The music player and the calendar are excerpts of the 2026 page, so inside them its styling
+// applies (the eighth design-rule exception in CLAUDE.md): the music panel's palette, pill
+// buttons, hairlines and vinyl record, and the recap calendar's orange highlights, dots and
+// selection ring. The run route is the only other drawn line.
+
+$wx-off: #8f8c85; // the number Strava got, which isn't used
+$wx-panel-ink: map.get(w.$music, fg);
+$wx-panel-muted: map.get(w.$music, muted);
+$wx-panel-off: map.get(w.$music, tab-off);
+$wx-hairline: rgba(247, 230, 218, 0.16);
+
+.wx-essay {
+  .wx-title { margin-left: -$lsb-w-medium; }
+
+  .wx-link {
+    text-decoration: underline;
+    text-decoration-color: #b5b2aa;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    &:hover { color: $color-ink; text-decoration-color: currentColor; }
+  }
+
+  // The manuscript's one italic phrase, set upright in the emphasis weight (no italics).
+  .wx-em { font-style: normal; font-weight: $weight-medium; }
+
+  // Media 01 was recorded on the page's own ground, not on black.
+  .wx-frame { background: $color-ground; }
+
+  .wx-cta-row { margin-top: -40px; @include desktop { margin-top: -48px; } }
+  .wx-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: -$lsb-stem-medium;
+    font-size: 28px;
+    font-weight: $weight-medium;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    @include desktop { display: inline-block; min-height: 0; margin-top: 8px; font-size: 48px; }
+  }
+}
+
+// ------------------------------------------------------------------ Two distances, one run
+.wx-essay {
+  .wx-dist__plate { display: flex; flex-direction: column; gap: 24px; padding: 20px 16px 24px; background: $plate-clip; }
+  .wx-dist__nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; margin: 0; }
+  .wx-dist__item { display: flex; flex-direction: column; gap: 6px; }
+  .wx-dist__item dt, .wx-dist__note { margin: 0; font-size: 13px; line-height: 1.4; color: $color-muted; }
+  .wx-dist__v {
+    margin: 0 0 0 (-$lsb-one);
+    font-size: 48px;
+    font-weight: $weight-medium;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    font-variant-numeric: proportional-nums;
+    span { font-size: 0.42em; letter-spacing: -0.02em; }
+  }
+  .wx-dist__item--off .wx-dist__v { color: $wx-off; }
+  .wx-dist__map { display: flex; justify-content: center; }
+  .wx-dist__route {
+    display: block;
+    width: auto;
+    height: 340px;
+    overflow: visible;
+    polyline { fill: none; stroke: $color-ink; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  }
+  .wx-dist__start { fill: $plate-clip; stroke: $color-ink; stroke-width: 2.5; }
+  .wx-dist__end { fill: $color-ink; }
+  .wx-dist__label { fill: $color-muted; font-family: $font-sans; font-size: 24px; }
+
+  @include desktop {
+    .wx-dist__plate { @include case.case-grid; align-items: center; padding: 56px 64px; }
+    .wx-dist__nums { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 48px; }
+    .wx-dist__item { gap: 10px; }
+    .wx-dist__item dt, .wx-dist__note { font-size: 16px; }
+    .wx-dist__v { font-size: 120px; line-height: 0.88; letter-spacing: -0.035em; span { font-size: 0.4em; } }
+    .wx-dist__map { grid-column: 9 / span 4; }
+    .wx-dist__route { height: 472px; }
+    .wx-dist__label { font-size: 22px; }
+  }
+}
+
+// ------------------------------------------------------------------ Interactive 01: canvas and shipped
+.wx-essay {
+  .wx-compare__frame { display: flex; flex-direction: column; gap: 12px; }
+  .wx-compare__img { display: block; width: 100%; height: auto; background: $color-ground; }
+
+  // With the script, the two versions share one frame and cross-fade.
+  [data-wx-compare][data-ready] {
+    .wx-compare__frame { display: grid; gap: 0; }
+    .wx-compare__version {
+      grid-area: 1 / 1;
+      opacity: 1;
+      transition: opacity 0.35s w.$ease, visibility 0.35s;
+      &[data-on='false'] { opacity: 0; visibility: hidden; }
+    }
+    [data-wx-caption][hidden] { display: none; }
+  }
+
+  .wx-compare .writing-control[aria-pressed='true'] { cursor: default; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-essay [data-wx-compare][data-ready] .wx-compare__version { transition: none; }
+}
+
+// Tablets use the phone layouts; these caps stop the phone captures, the covers and the months
+// from growing across the whole plate. They have no effect at phone widths.
+@include below-desktop {
+  .wx-essay {
+    .wx-compare__frame { max-width: 26rem; margin: 0 auto; }
+    .wx-mu__body { max-width: $measure; margin: 0 auto; }
+    .wx-cal__months { max-width: 28rem; }
+    .wx-cal__detail { max-width: $measure; }
+  }
+}
+
+// ------------------------------------------------------------------ Interactive 02: the music player
+// Ported from src/scss/2026/_music.scss (the deck panel, record, list and grid), at article width.
+.wx-essay {
+  .wx-mu-plate { @include below-desktop { padding: 8px 8px 4px; } }
+  .wx-mu {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 16px 24px;
+    background: map.get(w.$music, panel);
+    color: $wx-panel-ink;
+    @include desktop { padding: 36px 48px 48px; }
+  }
+
+  .wx-mu__bg { position: absolute; inset: 0; pointer-events: none; }
+  .wx-mu__bg span {
+    position: absolute;
+    inset: -12px;
+    background: center / cover no-repeat;
+    filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.8s w.$ease;
+    &[data-on='true'] { opacity: 0.55; }
+  }
+  .wx-mu__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(22, 7, 9, 0.55), rgba(22, 7, 9, 0.3) 40%, rgba(22, 7, 9, 0.7)),
+      linear-gradient(to top, rgba(22, 7, 9, 0.6), transparent 45%);
+  }
+  .wx-mu__in { position: relative; }
+  .wx-mu__label { margin-bottom: 20px; font-size: 14px; line-height: 1.4; color: $wx-panel-muted; @include desktop { margin-bottom: 36px; font-size: 16px; } }
+
+  .wx-mu__body {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    @include desktop {
+      @include case.case-grid;
+      align-items: center;
+      .wx-mu__covers { grid-area: 1 / 1 / auto / span 3; }
+      .wx-mu__deck { grid-area: 1 / 4 / auto / span 5; }
+      .wx-mu__now { grid-area: 1 / 9 / auto / span 4; }
+    }
+  }
+
+  // The record.
+  .wx-mu__tt-wrap { position: relative; width: 100%; max-width: 280px; margin: 0 auto; @include desktop { max-width: 400px; } }
+  .wx-mu__tt { position: relative; width: 100%; aspect-ratio: 1; touch-action: none; cursor: grab; user-select: none; }
+  .wx-mu__tt[data-drag='true'] { cursor: grabbing; }
+  .wx-mu__tt-in { position: absolute; inset: 0; }
+  .wx-mu__glow {
+    position: absolute;
+    inset: -4%;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--ic, #{map.get(w.$music, accent)}) 0, transparent 66%);
+    opacity: 0.22;
+    filter: blur(20px);
+    transition: background 0.6s w.$ease;
+  }
+  .wx-mu__disc {
+    position: absolute;
+    inset: 6%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, #0f0203 0 2px, #1d0709 2px 4px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: transform 1s w.$ease;
+  }
+  .wx-mu__tt[data-drag='true'] .wx-mu__disc { transition: none; }
+  .wx-mu__sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 10%, rgba(255, 255, 255, 0.09) 14%, transparent 20% 55%, rgba(255, 255, 255, 0.07) 60%, transparent 66%);
+  }
+  .wx-mu__mark { position: absolute; top: 5%; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ic, #{map.get(w.$music, accent)}); }
+  .wx-mu__rl {
+    position: absolute;
+    inset: 0;
+    width: 32%;
+    height: 32%;
+    margin: auto;
+    border-radius: 50%;
+    background: center / cover no-repeat;
+    pointer-events: none;
+  }
+  // The disc and label spin only while the audio is actually playing (music.ts sets data-playing).
+  .wx-mu__disc, .wx-mu__rl { animation: wx-spin 1.8s linear infinite paused; }
+  .wx-mu__tt[data-playing='true'] .wx-mu__disc, .wx-mu__tt[data-playing='true'] .wx-mu__rl { animation-play-state: running; }
+
+  .wx-mu__ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 36%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    &[data-on='true'] { opacity: 1; }
+    circle { fill: none; stroke: map.get(w.$music, accent); stroke-width: 1.5; stroke-dasharray: 100; stroke-linecap: round; }
+  }
+
+  .wx-mu__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 32%;
+    min-width: 44px;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    &[hidden] { display: none; }
+    &:focus-visible { outline: 2px solid $wx-panel-ink; outline-offset: 4px; }
+  }
+  .wx-mu__play-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(17, 17, 16, 0.55);
+    transition: background 0.2s ease, transform 0.35s w.$ease;
+    &::before { content: ''; width: 14px; height: 16px; margin-left: 3px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  }
+  .wx-mu__play:hover .wx-mu__play-icon, .wx-mu__play:focus-visible .wx-mu__play-icon { background: rgba(17, 17, 16, 0.78); transform: scale(1.06); }
+  .wx-mu__play[aria-pressed='true'] .wx-mu__play-icon {
+    background: rgba(17, 17, 16, 0.35);
+    &::before { width: 12px; height: 14px; margin-left: 0; clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+  }
+
+  .wx-mu__hint { margin-top: 14px; font-size: 14px; line-height: 1.4; text-align: center; color: $wx-panel-muted; @include desktop { margin-top: 20px; font-size: 15px; } }
+  .wx-mu__status { min-height: 20px; margin-top: 2px; font-size: 14px; line-height: 1.4; text-align: center; @include desktop { font-size: 15px; } }
+
+  // Now playing and the list.
+  .wx-mu__name {
+    overflow: hidden;
+    font-size: 32px;
+    font-weight: $weight-medium;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    @include desktop { font-size: 40px; }
+  }
+  .wx-mu__by { margin-top: 6px; font-size: 16px; line-height: 1.3; color: $wx-panel-muted; @include desktop { margin-top: 8px; font-size: 18px; } }
+  .wx-mu__listen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; @include desktop { margin-top: 20px; } }
+  .wx-mu__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(247, 230, 218, 0.4);
+    border-radius: 999px;
+    font-size: 14px;
+    color: $wx-panel-ink;
+    transition: background 0.2s ease, color 0.2s ease;
+    svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    &:hover { background: $wx-panel-ink; color: map.get(w.$music, panel); }
+    &:focus-visible { outline: 2px solid $wx-panel-ink; outline-offset: 3px; }
+    @include desktop { padding: 0 16px; font-size: 15px; }
+  }
+  .wx-mu__list {
+    margin: 20px 0 0;
+    padding: 0;
+    border-top: 1px solid $wx-hairline;
+    list-style: none;
+    font-size: 16px;
+    @include desktop { margin-top: 28px; }
+  }
+  .wx-mu__list button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: baseline;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid $wx-hairline;
+    background: none;
+    font: inherit;
+    color: $wx-panel-off;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s, padding 0.35s w.$ease;
+    &:hover:not(:disabled), &[aria-pressed='true'] { padding-left: 8px; color: $wx-panel-ink; }
+    &:disabled { cursor: default; }
+    &:focus-visible { outline: 2px solid $wx-panel-ink; outline-offset: 2px; }
+  }
+  .wx-mu__by-s { max-width: 20ch; overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+
+  // The covers: Asake's twelve lit, the rest from Liked Songs, greyed. They paint once the grid
+  // is near the viewport (music.ts sets data-near; a <noscript> style paints them without JS).
+  .wx-mu__covers { display: flex; flex-direction: column; gap: 12px; @include desktop { gap: 14px; } }
+  .wx-mu__gt { font-size: 14px; line-height: 1.4; color: $wx-panel-muted; @include desktop { font-size: 15px; } }
+  .wx-mu__grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+  .wx-mu__cell {
+    aspect-ratio: 1;
+    background: rgba(247, 230, 218, 0.12) center / cover no-repeat;
+    cursor: crosshair;
+    &[data-other] { filter: grayscale(0.75) brightness(0.55); }
+    &[data-other]:hover { filter: none; }
+    &.is-flip { animation: wx-flip 0.45s w.$ease both; }
+  }
+  .wx-mu__grid[data-near] .wx-mu__cell { background-image: var(--bg); }
+}
+
+@keyframes wx-spin { to { rotate: 360deg; } }
+@keyframes wx-flip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-essay {
+    .wx-mu__bg span, .wx-mu__glow, .wx-mu__disc, .wx-mu__play-icon, .wx-mu__ring, .wx-mu__list button, .wx-mu__btn { transition: none; }
+    .wx-mu__disc, .wx-mu__rl, .wx-mu__cell { animation: none !important; }
+  }
+}
+
+// ------------------------------------------------------------------ Interactive 03: October and November
+// Ported from src/scss/2026/_closing.scss. Desktop: the two months beside the details. Phones: the
+// months stack and the details sit under the month of the picked date (calendar.ts moves them).
+.wx-essay {
+  .wx-cal-plate { @include below-desktop { padding: 8px; } @include desktop { padding-bottom: 48px; } }
+  .wx-cal { display: flex; flex-direction: column; gap: 28px; padding: 20px 8px 16px; background: $color-ground; }
+  .wx-cal__legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0 4px; font-size: 13px; line-height: 1.4; color: $color-muted; }
+  .wx-cal__key { display: inline-flex; align-items: center; gap: 8px; }
+  .wx-cal__key::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: $color-ink; }
+  .wx-cal__key--hl::before { background: map.get(w.$recap, highlight); }
+  .wx-cal__key--post::before { background: map.get(w.$recap, posted); }
+  .wx-cal__key--month::before { background: none; box-shadow: inset 0 0 0 1.5px $color-ink; }
+
+  .wx-cal__months { display: flex; flex-direction: column; gap: 28px; }
+  .wx-cal__month { position: relative; }
+  .wx-cal__month::before { content: ''; position: absolute; inset: -6px -4px; border: 1px solid transparent; pointer-events: none; transition: border-color 0.25s ease; }
+  .wx-cal__month[data-on='true']::before { border-color: $color-ink; }
+  .wx-cal__month-h {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0 0 2px 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    font-weight: $weight-medium;
+    letter-spacing: -0.01em;
+    color: $color-ink;
+    text-align: left;
+  }
+  button.wx-cal__month-h:not(:disabled) { cursor: pointer; }
+  .wx-cal__month-h--ev::after { content: ''; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px $color-ink; transition: background 0.2s ease; }
+  .wx-cal__month-h--ev:hover:not(:disabled)::after, .wx-cal__month-h[aria-pressed='true']::after { background: $color-ink; }
+  .wx-cal__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .wx-cal__wd { padding-bottom: 6px; text-align: center; color: w.$faint; }
+  .wx-cal__day { display: grid; place-items: center; aspect-ratio: 1; color: $color-muted; }
+  .wx-cal__ev {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $color-ink;
+    font: inherit;
+    font-weight: $weight-medium;
+    color: $color-ground;
+    transition: transform 0.3s w.$ease, box-shadow 0.2s ease;
+    &:not(:disabled) { cursor: pointer; }
+    &:hover:not(:disabled) { transform: scale(1.14); }
+    &[aria-pressed='true'] { box-shadow: 0 0 0 2px $color-ground, 0 0 0 3.5px $color-ink; }
+  }
+  .wx-cal__ev--hl { background: map.get(w.$recap, highlight); color: $color-ink; }
+  .wx-cal__ev--post { background: map.get(w.$recap, posted); color: $color-ink; }
+  .wx-cal__ev:focus-visible, .wx-cal__month-h:focus-visible { outline: 2px solid $color-ink; outline-offset: 5px; }
+
+  .wx-cal__detail { display: flex; flex-direction: column; gap: 16px; margin: 4px 4px 0; padding-top: 20px; border-top: 1px solid $color-ink; }
+  .wx-cal__in { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .wx-cal__date { font-size: 40px; font-weight: $weight-medium; line-height: 0.95; letter-spacing: -0.04em; }
+  .wx-cal__text { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; text-wrap: pretty; }
+  .wx-cal__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: $color-muted;
+    text-decoration: underline;
+    text-decoration-color: #d9d7d0;
+    text-underline-offset: 5px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.35s w.$ease; }
+    &:hover { color: $color-ink; text-decoration-color: currentColor; svg { transform: translateX(4px); } }
+  }
+  .wx-cal__nav { display: flex; gap: 8px; }
+  .wx-cal__btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: none;
+    color: $color-ink;
+    transition: background 0.2s, color 0.2s;
+    svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    &:not(:disabled) { cursor: pointer; }
+    &:hover:not(:disabled) { background: $color-ink; color: $color-ground; }
+    &:disabled { opacity: 0.4; }
+    &:focus-visible { outline: 2px solid $color-ink; outline-offset: 3px; }
+  }
+
+  @include desktop {
+    .wx-cal { @include case.case-grid; row-gap: 32px; align-items: start; padding: 40px; }
+    .wx-cal__legend { grid-area: 1 / 9 / auto / span 4; padding: 0; }
+    .wx-cal__months { grid-area: 1 / 1 / span 2 / span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding-top: 8px; }
+    .wx-cal__side { grid-area: 2 / 9 / auto / span 4; }
+    .wx-cal__month::before { inset: -12px; }
+    .wx-cal__month-h { min-height: 32px; margin: 0 0 8px; }
+    .wx-cal__days { font-size: 12px; }
+    .wx-cal__detail { gap: 28px; margin: 0; }
+    .wx-cal__in { min-height: 232px; gap: 14px; }
+    .wx-cal__date { font-size: clamp(36px, calc(4.567vw - 9.8px), 56px); white-space: nowrap; }
+    .wx-cal__text { font-size: 22px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-essay {
+    .wx-cal__month::before, .wx-cal__month-h--ev::after, .wx-cal__ev, .wx-cal__link, .wx-cal__link svg, .wx-cal__btn { transition: none; }
+    .wx-cal__ev:hover:not(:disabled), .wx-cal__link:hover svg { transform: none; }
+  }
+}
