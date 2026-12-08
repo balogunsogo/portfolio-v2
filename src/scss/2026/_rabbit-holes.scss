@@ -64,7 +64,7 @@
 .ra-detail__link:hover svg { transform: translateX(4px); }
 @media (max-width: #{$bp-desktop - 1px}) {
   .ra-map { display: block; }
-  .ra-map__head--out, .ra-wire, .ra-col--out, .ra-detail, .ra-bar { display: none; }
+  .ra-map__head--out, .ra-wire, .ra-col--out, .ra-detail, .ra-bar, .ra-cap-game { display: none; }
   .ra-row::after { display: none; }
   .ra-row { opacity: 1; }
   .ra .ra-row__btn { height: auto; min-height: 72px; padding: 18px 0; }

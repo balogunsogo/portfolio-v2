@@ -593,7 +593,9 @@ export const rabbit = {
   /** The right-hand column's order, by index into `holes`, so the curves cross. */
   outOrder: [4, 0, 3, 1, 5, 2],
   open: 'Open ',
-  caption: 'Areas I spent time in. Join each one to where it went: drag across, or tap one on each side.',
+  // The second sentence describes the matching game, so it shows only from 1024px, where the game is.
+  caption: 'Areas I spent time in.',
+  captionGame: 'Join each one to where it went: drag across, or tap one on each side.',
   /** The pair already joined, as a cue: an index into `holes`, joined to its own outcome. */
   cue: 0,
   matched: (n: number, total: number) => (n === total ? `All ${total} matched` : `${n} of ${total} matched`),
