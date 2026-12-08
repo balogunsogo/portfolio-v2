@@ -126,12 +126,39 @@
 .sc-dlg__nav.fi-dlg__nav { border-top-color: rgba(243, 242, 238, .14); }
 .fi-dlg__nav button { color: map.get($fitness, dark-fg); }
 .fi-dlg .sc-dlg__nav button:hover b { color: #ff7a5c; }
-// Phones: Film & TV's layout. One column, the media in a 16:10 band across the top (the clip
-// letterboxed inside it), the details below.
+// Phones play the clip with a button and a progress line over it (fitness.ts); desktop keeps the
+// native controls.
+.fi-mm__play, .fi-mm__bar { display: none; }
+// Phones: the viewer is the clip, full width in its own shape (9:16, or 4:5 for photos), with
+// the link and Previous / Next over its bottom edge on a dark gradient. A screen too short for
+// that narrows the viewer so the whole clip still fits. The date, tags and title go (the title
+// stays for screen readers, as the dialog's name).
 @media (max-width: 760px) {
-  .fi-dlg { grid-template-columns: minmax(0, 1fr); }
-  .fi-mm, .fi-mm[data-kind='photo'] { aspect-ratio: 16 / 10; max-height: none; }
+  .fi-dlg { display: block; justify-self: center; width: min(100%, calc(100vh * 9 / 16)); width: min(100%, calc(100dvh * 9 / 16)); max-height: none; overflow: hidden; }
+  .fi-dlg:has(.fi-mm[data-kind='photo']) { width: min(100%, calc(100vh * 4 / 5)); width: min(100%, calc(100dvh * 4 / 5)); }
+  .fi-mm { aspect-ratio: 9 / 16; max-height: none; }
+  .fi-mm[data-kind='photo'] { aspect-ratio: 4 / 5; }
+  .fi-mm img, .fi-mm video { object-fit: cover; }
+  .fi-mm__play { position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(12, 12, 11, .55); color: #ffffff; transition: opacity .25s ease; }
+  .fi-mm__play svg { width: 26px; height: 26px; }
+  .fi-mm__play svg:last-child, .fi-mm__play[data-playing='true'] svg:first-child { display: none; }
+  .fi-mm__play[data-playing='true'] svg:last-child { display: block; }
+  // While playing, the button fades out of the way; a tap on the clip pauses it.
+  .fi-mm__play[data-playing='true'] { opacity: 0; }
+  .fi-mm__play[data-playing='true']:focus-visible { opacity: 1; }
+  .fi-mm__bar { position: absolute; top: 0; left: 0; right: 0; z-index: 1; display: block; height: 3px; background: rgba(255, 255, 255, .25); }
+  .fi-mm__bar i { display: block; height: 100%; background: #ffffff; transform: scaleX(0); transform-origin: left; }
+  .fi-dlg .sc-dlg__body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; gap: 4px; padding: 64px 16px 8px; background: linear-gradient(to top, rgba(0, 0, 0, .82), rgba(0, 0, 0, .5) 60%, transparent); pointer-events: none; }
+  .fi-dlg .sc-dlg__body a, .fi-dlg .sc-dlg__body button { pointer-events: auto; }
+  .fi-dlg .sc-dlg__main { gap: 0; }
+  .fi-dlg .sc-dlg__kick, .fi-dlg .sc-dlg__p, .fi-dlg .fi-dlg__h { display: none; }
+  .fi-dlg .sc-dlg__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fi-dlg__links { margin-top: 0; }
+  .sc-dlg__nav.fi-dlg__nav { padding-top: 4px; border-top-color: rgba(243, 242, 238, .2); }
+  .fi-dlg .sc-dlg__nav small { color: rgba(243, 242, 238, .7); }
+  .fi-dlg .sc-dlg__count { color: rgba(243, 242, 238, .7); }
 }
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .fi-mm__play { transition: none; } }
 
 // Plate loader. The plates are content colours (competition plate colours).
 .fi-load { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-items: center; }

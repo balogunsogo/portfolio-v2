@@ -35,7 +35,11 @@ function viewerMedia(item: FitnessItem): string {
   const m = mediaOf(item);
   // Opt-in playback: nothing downloads until the viewer presses play. The clips carry no audio.
   if (m.src && item.kind === 'video') {
-    return `<video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ''} controls playsinline muted preload="none" aria-label="${esc(item.title)}"></video>`;
+    // Phones swap the native controls for a play button and a progress line over the clip,
+    // because the viewer's own controls sit along the clip's bottom edge there.
+    return `<video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ''} controls playsinline muted preload="none" aria-label="${esc(item.title)}"></video>
+          <button class="fi-mm__play" type="button" data-act="view-play" data-playing="false" aria-label="${esc(fitness.playClip)}">${ICON.play}${ICON.pause}</button>
+          <span class="fi-mm__bar" aria-hidden="true"><i></i></span>`;
   }
   if (m.src) return `<img src="${esc(m.src)}" alt="${esc(item.alt ?? '')}" decoding="async">`;
   return `<span class="fi-tile__ph fi-mm__ph">${esc(fitness.viewerPlaceholder(item.kind, item.date))}</span>`;
@@ -181,7 +185,46 @@ export function init(root: HTMLElement): void {
         else if (e.key === 'ArrowLeft') { e.preventDefault(); stepView(-1); }
       },
     });
+    syncClip();
   };
+
+  // Phones: the clip fills the viewer with its controls over it, so the native video controls
+  // give way to a play / pause button, a tap on the clip and a progress line along its top.
+  const phone = window.matchMedia('(max-width: 760px)');
+  const clip = (): HTMLVideoElement | null => host?.querySelector<HTMLVideoElement>('.fi-mm video') ?? null;
+  const showState = (): void => {
+    const v = clip();
+    const btn = host?.querySelector<HTMLElement>('[data-act="view-play"]');
+    if (!v || !btn) return;
+    const playing = !v.paused && !v.ended;
+    btn.dataset.playing = String(playing);
+    btn.setAttribute('aria-label', playing ? fitness.pauseClip : fitness.playClip);
+  };
+  const syncClip = (): void => {
+    const v = clip();
+    if (!v) return;
+    v.controls = !phone.matches;
+    showState();
+  };
+  const toggleClip = (): void => {
+    const v = clip();
+    if (!v) return;
+    if (v.paused || v.ended) void v.play().catch(showState);
+    else v.pause();
+  };
+  phone.addEventListener('change', syncClip);
+  if (host) {
+    // Media events don't bubble, so they're caught on the way down.
+    for (const type of ['play', 'pause', 'ended']) host.addEventListener(type, showState, true);
+    host.addEventListener('timeupdate', (e) => {
+      const v = e.target as HTMLVideoElement;
+      const bar = host.querySelector<HTMLElement>('.fi-mm__bar i');
+      if (bar && v.duration) bar.style.transform = `scaleX(${v.currentTime / v.duration})`;
+    }, true);
+    host.addEventListener('click', (e) => {
+      if (e.target instanceof HTMLVideoElement && !e.target.controls) toggleClip();
+    });
+  }
   // As in Film & TV: the next picture is decoded before it is shown, only the inside of the box
   // changes, and the neighbours are warmed up after each step so the next one is instant.
   const decoded = new Map<string, Promise<void>>();
@@ -215,6 +258,7 @@ export function init(root: HTMLElement): void {
       const hadFocus = host.contains(document.activeElement);
       render(host.querySelector<HTMLElement>('[data-fi-in]'), viewerInner(items, next));
       if (box) box.scrollTop = 0;
+      syncClip();
       if (hadFocus && !host.contains(document.activeElement)) box?.focus({ preventScroll: true });
       warm(next);
     };
@@ -257,6 +301,7 @@ export function init(root: HTMLElement): void {
       case 'view': openView(Number(arg)); break;
       case 'view-close': modal?.close(); break;
       case 'view-step': stepView(Number(arg)); break;
+      case 'view-play': toggleClip(); break;
       case 'plate': {
         const kg = Number(arg);
         if (loader(plates).total + 2 * kg <= fitness.target) { plates = plates.concat(kg); drawBar(); }
