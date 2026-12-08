@@ -186,7 +186,8 @@ export function init(root: HTMLElement): void {
   const queue = (): void => { if (!frame) frame = requestAnimationFrame(update); };
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
-  update();
+  // The first reading waits for a frame, so starting up never forces a layout of its own.
+  queue();
 
   // Keyboard focus brings the row to the middle, where scrolling shows its preview.
   // A mouse click is left alone: it follows the link.

@@ -25,7 +25,7 @@ function posterImg(title: string, lazy: boolean): string {
 function marquee(title: string, rolling: boolean): string {
   const t = find(title);
   return `<p class="sc-now">${esc(screen.genreNames[t.tag])}</p>
-          <div class="sc-trailer-slot" data-art="${!!posterFor(t.title)}"${posterFor(t.title) ? ` style="--poster: url('${esc(posterFor(t.title)?.poster ?? '')}')"` : ''}>${posterImg(t.title, false) || `<p>${esc(screen.trailerSlot(t.title))}</p>`}</div>
+          <div class="sc-trailer-slot" data-art="${!!posterFor(t.title)}"${posterFor(t.title) ? ` style="--poster: url('${esc(posterFor(t.title)?.poster ?? '')}')"` : ''}>${posterImg(t.title, true) || `<p>${esc(screen.trailerSlot(t.title))}</p>`}</div>
           <p class="sc-title" data-rolling="${rolling}">${esc(t.title)}</p>
           <div class="sc-src">${t.sources.map((src) => `<span>${esc(src)}</span>`).join('')}<button class="sc-pick" type="button" aria-label="${esc(screen.pick)}" title="${esc(screen.pick)}" data-act="shuffle"${rolling ? ' aria-disabled="true"' : ''}>${ICON.shuffle}</button></div>
           <a class="sc-trailer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.title} official trailer`)}" target="_blank" rel="noopener">${esc(screen.findTrailer)}</a>`;

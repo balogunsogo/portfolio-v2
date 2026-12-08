@@ -4,7 +4,9 @@
 // and Film & TV media (src/2026/data/media.music.json, media.screen.json) are inlined as one
 // <script type="application/json" data-media> block between <!-- media --> markers.
 // The same changes are applied to dist/2026/index.html, so a build always ships HTML that
-// matches content.ts. Runs after tsc in `npm run build` and `npm run dev`; also by hand:
+// matches content.ts. Every module main.js imports, directly or not, is listed as a
+// <link rel="modulepreload"> between <!-- modulepreload --> markers, so the browser fetches them
+// all at once instead of one import level at a time. Runs after tsc in `npm run build` and `npm run dev`; also by hand:
 //   node scripts/prerender-2026.mjs
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,7 +25,20 @@ const RANKS = [
   [/class="[^"]*\bmu-rank\b/, 'the "01" rank'],
 ];
 
-function apply(html, sections, mediaBlock) {
+/** main.js's static imports, all the way down, in the order they're first reached. */
+function moduleGraph(js) {
+  const seen = [];
+  const visit = (name) => {
+    const source = readFileSync(join(js, name), 'utf8');
+    for (const [, dep] of source.matchAll(/\b(?:from|import)\s*['"]\.\/([\w-]+\.js)['"]/g)) {
+      if (!seen.includes(dep)) { seen.push(dep); visit(dep); }
+    }
+  };
+  visit('main.js');
+  return seen;
+}
+
+function apply(html, sections, mediaBlock, preloadBlock) {
   let out = html;
   for (const [id, markup, gen] of sections) {
     const re = new RegExp(String.raw`(<section id="${id}"[^>]*?)(?: data-gen="[^"]*")?>\r?\n<!-- gen:${id} -->[\s\S]*?<!-- /gen:${id} -->`);
@@ -32,7 +47,10 @@ function apply(html, sections, mediaBlock) {
   }
   const media = /<!-- media -->[\s\S]*?<!-- \/media -->/;
   if (!media.test(out)) throw new Error('src/2026/index.html has no <!-- media --> slot');
-  return out.replace(media, () => mediaBlock);
+  out = out.replace(media, () => mediaBlock);
+  const preload = /<!-- modulepreload -->[\s\S]*?<!-- \/modulepreload -->/;
+  if (!preload.test(out)) throw new Error('src/2026/index.html has no <!-- modulepreload --> slot');
+  return out.replace(preload, () => preloadBlock);
 }
 
 export async function prerender2026() {
@@ -71,11 +89,14 @@ export async function prerender2026() {
   // "<" is escaped so the JSON can never close its script element.
   const mediaBlock = `<!-- media -->\n  <script type="application/json" data-media>${JSON.stringify(pageMedia).replace(/</g, '\\u003c')}</script>\n  <!-- /media -->`;
 
+  const preloads = moduleGraph(js).map((f) => `  <link rel="modulepreload" href="/assets/js/2026/${f}">`);
+  const preloadBlock = ['<!-- modulepreload -->', ...preloads, '  <!-- /modulepreload -->'].join('\n');
+
   const written = [];
   for (const file of [join(root, 'src/2026/index.html'), join(root, 'dist/2026/index.html')]) {
     if (!existsSync(file)) continue;
     const before = readFileSync(file, 'utf8');
-    const after = apply(before, sections, mediaBlock);
+    const after = apply(before, sections, mediaBlock, preloadBlock);
     if (after !== before) {
       writeFileSync(file, after);
       written.push(file.slice(root.length + 1).replace(/\\/g, '/'));

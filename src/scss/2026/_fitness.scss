@@ -82,7 +82,9 @@
 @media (prefers-reduced-motion: reduce) { .fi-splits b, .fi-splits i { transition: none; } }
 
 // Gallery: one sideways row with snap; the run spans two columns.
-.fi-gal { display: grid; grid-auto-flow: column; grid-template-rows: 440px; grid-auto-columns: clamp(200px, 18vw, 250px); gap: 12px; margin: 0; padding: 4px 2px 24px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; scroll-behavior: smooth; }
+// Snap points line up with the 2px padding, so the browser never nudges the row on load (a load-time
+// scroll ends Chrome's LCP recording). The arrows ask for smooth scrolling themselves.
+.fi-gal { display: grid; grid-auto-flow: column; grid-template-rows: 440px; grid-auto-columns: clamp(200px, 18vw, 250px); gap: 12px; margin: 0; padding: 4px 2px 24px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 2px; scrollbar-width: none; }
 .fi-gal::-webkit-scrollbar { display: none; }
 .fi-gal__item { display: contents; }
 .fi-tile { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; grid-row: 1; scroll-snap-align: start; text-align: left; color: var(--ink); }

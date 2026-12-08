@@ -20,7 +20,10 @@
 .sc-trailer-slot p { font-size: 1rem; color: map.get($screen, muted); max-width: 32ch; }
 // With a poster: the poster at full height over a blurred, darkened copy of itself.
 .sc-trailer-slot[data-art='true'] { position: relative; overflow: hidden; padding: 0; }
-.sc-trailer-slot[data-art='true']::before { content: ''; position: absolute; inset: -32px; background: var(--poster) center / cover no-repeat; filter: blur(28px) brightness(.4); }
+// The blurred copy behind the poster loads once the chapter starts (main.ts sets data-started a
+// screen before it's in view): a CSS background would otherwise download with the page.
+.sc-trailer-slot[data-art='true']::before { content: ''; position: absolute; inset: -32px; filter: blur(28px) brightness(.4); }
+[data-started] .sc-trailer-slot[data-art='true']::before { background: var(--poster) center / cover no-repeat; }
 .sc-trailer-slot .sc-img { position: relative; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .sc-title { font-weight: 500; font-size: clamp(2.75rem, 6.6vw, 7rem); line-height: .9; letter-spacing: -.04em; margin: 16px auto 20px; max-width: 15ch; text-wrap: balance; color: map.get($screen, title); }
 .sc-title[data-rolling='true'] { opacity: .55; filter: blur(1px); }

@@ -25,7 +25,7 @@ function screenView(ch: number): string {
   const m = channelFor(c.name);
   return `<div class="w-swap wa-show">
             ${videos(c.name)}
-            <p class="wa-name">${m ? `<img class="wa-avatar" src="${esc(m.avatar)}" alt="" width="240" height="240" decoding="async">` : ''}<span>${esc(c.name)}</span></p>${c.top ? `
+            <p class="wa-name">${m ? `<img class="wa-avatar" src="${esc(m.avatar)}" alt="" width="240" height="240" loading="lazy" decoding="async">` : ''}<span>${esc(c.name)}</span></p>${c.top ? `
             <span class="wa-badge">${esc(watching.badge)}</span>` : ''}
             <p class="wa-open"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(watching.openChannel)}</a></p>
           </div>`;

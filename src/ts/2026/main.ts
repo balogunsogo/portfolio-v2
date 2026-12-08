@@ -62,18 +62,48 @@ function initRail(rail: HTMLElement): void {
   CHAPTERS.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
 }
 
-function boot(): void {
-  initDraft();
-  CHAPTERS.forEach(([id, chapter]) => {
+/** Starts a chapter once; a failure leaves its no-JS copy in place and the others working. */
+function start(id: string, chapter: { init: (root: HTMLElement) => void }, section: HTMLElement): void {
+  if (section.dataset.started) return;
+  section.dataset.started = 'true';
+  try {
+    chapter.init(section);
+  } catch (error) {
+    console.error(`2026: the ${id} chapter failed to start`, error);
+  }
+  // A controller that re-rendered a clock gets it filled straight away.
+  document.dispatchEvent(new Event('w26:clock'));
+}
+
+/** The opening starts at once. Every other chapter's first state is already in the HTML, so its
+ * controller starts when the chapter comes within a screen of the viewport (or something in it
+ * takes focus), which keeps the work at load to what's on screen. */
+function startChapters(): void {
+  const later: [HTMLElement, string, { init: (root: HTMLElement) => void }][] = [];
+  CHAPTERS.forEach(([id, chapter], i) => {
     const section = document.getElementById(id);
     if (!section) return;
-    try {
-      chapter.init(section);
-    } catch (error) {
-      // One chapter failing leaves its no-JS copy in place and the others working.
-      console.error(`2026: the ${id} chapter failed to start`, error);
-    }
+    if (i === 0 || !('IntersectionObserver' in window)) start(id, chapter, section);
+    else later.push([section, id, chapter]);
   });
+  if (!later.length) return;
+  const byEl = new Map(later.map(([section, id, chapter]) => [section as Element, () => start(id, chapter, section)]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      byEl.get(e.target)?.();
+    });
+  }, { rootMargin: '100% 0px' });
+  later.forEach(([section]) => {
+    io.observe(section);
+    section.addEventListener('focusin', () => { io.unobserve(section); byEl.get(section)?.(); }, { once: true });
+  });
+}
+
+function boot(): void {
+  initDraft();
+  startChapters();
   const shell = document.querySelector<HTMLElement>('[data-w26]');
   if (shell) initCopyLinks(shell);
   const bar = document.querySelector<HTMLElement>('[data-top-bar]');
