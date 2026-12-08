@@ -149,6 +149,7 @@
 
 @media (max-width: #{$bp-desktop - 1px}) {
   .mu-split > :first-child, .mu-split > :last-child, .mu-deck > :first-child, .mu-deck > :last-child { grid-column: 1 / -1; }
+  .mu-genres__rank, .mu-genres__share { grid-column: 1 / -1; }
   .mu-tt-wrap { max-width: 360px; margin: 0 auto; }
   // Sideways, with snap: two sleeves and a peek of the next.
   .mu-sleeves { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--gap)) / 2.25); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 28px; margin-bottom: -28px; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
